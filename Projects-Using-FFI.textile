@@ -22,3 +22,4 @@
 * "ruby-portaudio":http://github.com/jvoorhis/ruby-portaudio
 * "simple_krb5":http://github.com/timfel/simple_krb5
 * "rrd-ffi":http://github.com/morellon/rrd-ffi
+* "virtualbox":http://github.com/mitchellh/virtualbox
