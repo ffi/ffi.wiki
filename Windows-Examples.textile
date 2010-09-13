@@ -321,6 +321,8 @@ h2(#advanced). Advanced
 Bringing windows to the foreground is tricky, since no single call seems to always force it to the foreground.
 http://betterlogic.com/roger/?p=2950 describes how.
 
+Note that for windows' core working you use a @  ffi_convention :stdcall@ but with normal DLL's it appears you do not see "here":http://groups.google.com/group/ruby-ffi/browse_thread/thread/e2df39cdfe96a3c7/034f686b0dfa7145?lnk=gst&q=stdcall#034f686b0dfa7145
+
 h2(#gotchas). Gotcha's
 
 * For all functions that take string arguments, the Windows API provides “short name” macros that expand to function names with a suffix indicating ASCII or Unicode. ASCII versions are suffixed with a “A”, and Unicode versions are suffixed with a “W”. For example, the Windows API @FindWindow@ function gets defined as either @FindWindowA@ (ASCII) or @FindWindowW@ (Unicode).
