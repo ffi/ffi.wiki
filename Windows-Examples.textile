@@ -18,8 +18,8 @@ h3{color:#000099}. Move the Mouse
  *    cl /O2 /G6 /Femvmouse.exe mvmouse.c /link User32.lib
  */
 
-#include <stdio.h>
-#include <windows.h>
+#include &lt;stdio.h&gt;
+#include &lt;windows.h&gt;
 
 int main (int argc, const char **argv)
 {
