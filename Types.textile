@@ -36,4 +36,6 @@ For function argument type only:
 * @:buffer_inout@ - Similar to @:pointer@, but may be optimized for Buffers.
 * @:varargs@ - see [[examples]] for an example
 
+Apparently there are "most types":http://github.com/ffi/ffi/issues#issue/24 available as well.
+
 [1] "this thread":http://groups.google.com/group/ruby-ffi/browse_thread/thread/4762fc77130339b1 explains some of the different sizes on 64 versus 32-bit, but you shouldn't have to worry about it.
