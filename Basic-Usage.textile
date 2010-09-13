@@ -2,8 +2,7 @@ Ruby programs can call C library functions via the FFI mechanism.
 
 h2. Basics: require 'ffi' and attach_function
 
-The @require 'ffi'@ directive will load and initialize the FFI library.  
-You then need to use @extend FFI::Library@ in a module you wish to attach native functions to, and finally, use attach_function to link C functions into the module.
+The @require 'ffi'@ directive will load and initialize the FFI library. You then need to use @extend FFI::Library@ in a module you wish to attach native functions to, and finally, use attach_function to link C functions into the module.
 
 h2. Hello, World using FFI
 
@@ -18,15 +17,12 @@ end
 Hello.puts("Hello, World")
 </pre>
 
-The interesting part above is the @attach_function@ call.  It requests that a C function named @puts@ which takes a :string argument and returns an :int, be attached to the Hello module.
-
-h2. More on attach_function
-
-attach_function locates the C function in a specific external library, or any library used by the current process.  To use it, you need to supply the name of the function to load, the parameter types the function takes, and the return type of the function. 
+The interesting part above is the @attach_function@ call.  It requests that a C function named @puts@ which takes a :string argument and returns an :int, be attached to the Hello module. 
+@attach_function@ locates the C function in a specific external library, or any library used by the current process (i.e. libc in the example).  To use it, you need to supply the name of the function to load, the parameter types the function takes, and the return type of the function. 
 
 h2. Parameter and return types
 
-The following types are supported by FFI
+Here below there is a partial list of the types supported by FFI. For a more exhaustive list you may look at [[Types]] page.
 
 * :char and :uchar - 8 bit signed and unsigned values
 * :short and :ushort - 16 bit signed and unsigned values
@@ -35,7 +31,6 @@ The following types are supported by FFI
 * :long and :ulong - native cpu word (32 bit or 64bit) signed and unsigned values.  Equivalent to C 'long' type.
 * :string - C string, NULL terminated.
 * :pointer - a C pointer
-
 
 h2. External links
 
