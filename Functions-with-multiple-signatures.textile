@@ -15,11 +15,11 @@ module Win
   def SendMessage(handle, msg, w_param, l_param)
     case l_param
       when Fixnum
-        PostMessageLong(handle, msg, w_param, l_param)
+        SendMessageLong(handle, msg, w_param, l_param)
       else
-        PostMessagePointer(handle, msg, w_param, l_param)
+        SendMessagePointer(handle, msg, w_param, l_param)
     end  
 end
 </pre>
 
-Type checking can be as elaborate as you want to. In the example above I only do light checking, routing calls with FixNum lParam to SendMessageLong and throwing everything else to pointer-typed PostMessagePointer. You can, for example, check if lParam responds to :address (key interface of any FFI::Pointer subclass or any custom pointer class) to make sure that it quacks like :pointer, before routing call to PostMessagePointer. 
+Type checking can be as elaborate as you want to. In the example above I only do light checking, routing calls with FixNum lParam to SendMessageLong and throwing everything else to pointer-typed SendMessagePointer. You can, for example, check if lParam responds to :address (key interface of any FFI::Pointer subclass or any custom pointer class) to make sure that it quacks like :pointer, before routing call to SendMessagePointer. 
