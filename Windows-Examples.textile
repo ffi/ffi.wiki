@@ -166,8 +166,6 @@ end
 <br style="clear: both" />
 </div>
 
-# note this code is bad and should be updated http://gist.github.com/256660
-
 
 h2(#intermediate). Intermediate
 
@@ -219,10 +217,10 @@ module Win
 
   ffi_lib 'user32'
   ffi_convention :stdcall
-
+  
   MOUSEEVENTF_MOVE = 1
   INPUT_MOUSE = 0
-
+  
   class MouseInput < FFI::Struct
     layout :dx, :long,
            :dy, :long,
@@ -238,7 +236,7 @@ module Win
     layout :type, :ulong,
            :evt, InputEvent
   end
-
+  
   # UINT SendInput(UINT nInputs, LPINPUT pInputs, int cbSize);
   attach_function :SendInput, [ :uint, :pointer, :int ], :uint
 end
@@ -268,3 +266,5 @@ The above FFI code takes a shortcut in the name of saving wiki page space.  The 
 h2(#advanced). Advanced
 
 h2(#gotchas). Gotcha's
+
+* For all functions that take string arguments, the Windows API provides “short name” macros that expand to function names with a suffix indicating ASCII or Unicode. ASCII versions are suffixed with a “A”, and Unicode versions are suffixed with a “W”. For example, the Windows API @FindWindow@ function gets defined as either @FindWindowA@ (ASCII) or @FindWindowW@ (Unicode).
