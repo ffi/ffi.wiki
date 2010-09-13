@@ -13,7 +13,7 @@ end
 
 h2. Using one of three alternate libraries
 
-Passed an array of library names ffi_lib will use the first library it successfully finds and loads or fail if none can be loaded.
+Passed an array of library names ffi_lib will use the first library it successfully loads or fail if none can be loaded.
 
 <pre>
 require 'ffi'
