@@ -1,10 +1,19 @@
-[[Why use FFI]] - Some good reason to start playing with Ruby-FFI
-[[Basic usage]] - Basic concept underlying Ruby-FFI
-[[Enums]] - Using enums with FFI
-[[Examples]] - Real-world(ish) examples
-[[Types]] - A list of the supported types (like :int, etc.)
-[[Automatic Struct Layout]] - How to calculate FFI::Struct layouts for any platform, automatically.
-[[Projects Using FFI]] - A list of projects using FFI
-[[Presentations]] - Talks and Presentations about FFI and related projects
-"Mailing list":http://groups.google.com/group/ruby-ffi - Ask for support here!
-"rdoc":http://rdoc.info/projects/ffi/ffi - detailed documentation here
+h1. Introduction
+
+* [[Why use FFI]] - Some good reasons to start playing with Ruby-FFI
+* [[Basic usage]] - Basic concepts underlying Ruby-FFI
+* [[Examples]] - Real-world(ish) examples
+* [[Presentations]] - Talks and Presentations about FFI and related projects
+
+h1. Help
+
+* "Mailing list":http://groups.google.com/group/ruby-ffi - Ask for support here!
+* "rdoc":http://rdoc.info/projects/ffi/ffi - detailed documentation here
+* [[Enums]] - Using enums with FFI
+* [[Types]] - A list of the supported types (like :int, etc.)
+* [[Automatic Struct Layout]] - How to calculate FFI::Struct layouts for any platform, automatically.
+
+h1. Initiatives
+
+* [[Projects Using FFI]] - A list of projects using FFI
+* [[Proposal for standard 1.0 API]] - consolidating the lessons learned
