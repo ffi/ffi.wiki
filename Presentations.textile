@@ -1,8 +1,8 @@
-h2. MountainWest Rubyconf 2009 - jeremy hinegardner
+h2. MountainWest Rubyconf 2009 - by Jeremy Hinegardner
 
-* http://www.slideshare.net/copiousfreetime/ffi-building-cross-engine-ruby-extensions presentation on slideshare
-* http://mwrc2009.confreaks.com/13-mar-2009-16-10-ffi-jeremy-hinegardner.html confreaks recording of the presentation
+* "Presentation on slideshare":http://www.slideshare.net/copiousfreetime/ffi-building-cross-engine-ruby-extensions
+* "Confreaks' recording of the presentation":http://mwrc2009.confreaks.com/13-mar-2009-16-10-ffi-jeremy-hinegardner.html
 
-h2. RubyKaigi 2009
+h2. RubyKaigi 2009 - John Mettraux
 
-* http://www.slideshare.net/jmettraux/edo-cabinet edo cabinet by John Mettraux
+* "Edo cabinet":http://www.slideshare.net/jmettraux/edo-cabinet
