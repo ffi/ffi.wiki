@@ -29,3 +29,4 @@ h2. Types
 * @:buffer_out@ - 
 * @:buffer_inout@ - 
 * @:varargs@ - 
+* @:bool@ - 
