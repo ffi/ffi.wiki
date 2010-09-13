@@ -164,6 +164,13 @@ module Week
     # Compare to both enum value and enum symbol
     return true if (day == Day[:monday] or day == :monday)
   end
+
+  def self.is_tuesday(day)
+     # Convert day to integer before use
+     day = Day[day] unless Day.symbols.include? day
+     # Now, use day as integer
+    return true if day == Day[:monday]
+  end
 end
 
 # How you would call the function:
@@ -173,7 +180,8 @@ p Week.is_work_day(:monday)
 p Week.is_work_day(2)
 
 p Week.is_monday(:monday) # This works
-p Week.is_monday(Week::Day[:monday]) # This also works
 p Week.is_monday(2) # This also works
 
+p Week.is_tuesday(:tuesday) # This works
+p Week.is_tuesday(3) # This also works
 </pre>
