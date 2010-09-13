@@ -61,13 +61,21 @@ And here's the application code:
 h3. Char arrays
 
 <pre><code>
+
+from C
+
  struct { 
   uint8 Value; 
   uint8 String[SIZE_OF_ARRAY]; 
  } MyArray_t; 
 
+to Ruby
+
  class MyArray_t < FFI::Struct 
   layout  :Value,  :uint8, 
          :String, [:uint8, SIZE_OF_ARRAY] 
 end 
+
+use via:
+my_array_struct[:String].to_ptr.read_string 
 </code></pre>
