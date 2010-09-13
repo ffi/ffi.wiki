@@ -77,7 +77,13 @@ MemoryPointer.new(baz.first.size * baz.size) do |p|
 end
 </code></pre>
 
-h4. Refrence
+h4. String pointer
+
+a pointer into a ruby string:
+
+@FFI::MemoryPointer.from_string('some string')@
+
+h4. Reference
 
 How to manage out parameter?
 See: Example 
