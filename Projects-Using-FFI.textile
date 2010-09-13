@@ -24,3 +24,6 @@
 * "rrd-ffi":http://github.com/morellon/rrd-ffi
 * "virtualbox":http://github.com/mitchellh/virtualbox
 * "ruby-gsl-ng":http://github.com/v01d/ruby-gsl-ng
+* "ffi-pcap":http://github.com/sophsec/ffi-pcap
+* "ffi-libc":http://github.com/postmodern/ffi-libc
+* "ffi-msgpack":http://github.com/postmodern/ffi-msgpack
