@@ -23,10 +23,15 @@ h2. Types
 * @:float@ - 32-bit floating point
 * @:double@ - 64-bit floating point (double-precision)
 * @:pointer@ - pointer - platform-specific size
-* @:void@ - used ONLY as a return-value specifier for functions returning <tt>void</tt>
 * @:string@ - C-style (NULL-terminated) character string
-* @:buffer_in@ - 
-* @:buffer_out@ - 
-* @:buffer_inout@ - 
-* @:varargs@ - 
 * @:bool@ - 
+* [[Enums]] - You can use an enum group (or its symbol) as a type
+
+For function return type only:
+* @:void@ - For functions that return nothing (return type <tt>void</tt>).
+
+For function argument type only:
+* @:buffer_in@ - Similar to @:pointer@, but optimized for Buffers that the function can only read (not write).
+* @:buffer_out@ - Similar to @:pointer@, but optimized for Buffers that the function can only write (not read).
+* @:buffer_inout@ - Similar to @:pointer@, but may be optimized for Buffers.
+* @:varargs@ - 
