@@ -12,3 +12,4 @@
 * "rufus-tokyo":http://github.com/jmettraux/rufus-tokyo
 * "ffi-tk":http://github.com/manveru/ffi-tk
 * "Ruby-GIR-FFI":http://github.com/mvz/ruby-gir-ffi
+* "libnotify":http://github.com/splattael/libnotify
