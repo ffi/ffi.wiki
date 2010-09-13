@@ -170,6 +170,10 @@ e.g.
  end
 </code></pre>
 
+h3. Booleans
+
+Currently if you want to pass a boolean value through a struct, you basically have to use an int or char, set it to something to represent true, something else to represent false, then "re-interpret" this value where needed (like if struct[:boolean] == 0; else; (was positive); end).
+
 h3. Gotchas
 
 multidimentional arrays aren't yet "fully supported":http://github.com/ffi/ffi/issues/#issue/18
