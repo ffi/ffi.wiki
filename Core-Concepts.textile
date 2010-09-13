@@ -41,6 +41,8 @@ As mentioned earlier, FFI plays multiple roles in your Ruby environment. It prov
 
 One such consideration is memory management. When you're writing Ruby code you usually don't think about memory management. It's just taken care of for most of your use cases. However, when you're leveraging FFI, even though you're still developing in Ruby, you have to begin thinking more about these low-level issues.
 
+As a result of FFI supporting multiple Ruby implementations, you may also need to consider the memory management capabilities of a specific Ruby implementation. For example, in a Ruby implementation such as JRuby which uses a copying/moving "garbage collector":http://en.wikipedia.org/wiki/Garbage_collection_%28computer_science%29 (GC) there are two types of heap memory - Ruby heap, and native heap with the Ruby heap being managed by the Ruby implementations GC.
+
 %(todo){color:#990000;background-color:#ffe6e6}TODO% concrete rules-of-thumb to payoff the above intro
 
 * Every FFI instance lives on the heap; there is no concept of a C stack in FFI. Instances live either on the native heap (objects like @FFI::MemoryPointer@ and other @Pointer@ instances) or the Ruby heap (everything else).
