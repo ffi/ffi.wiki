@@ -3,6 +3,7 @@
 * "Nokogiri":http://github.com/tenderlove/nokogiri
 * "NiceFFI":http://github.com/jacius/nice-ffi/
 * "Ruby-SDL-FFI":http://github.com/jacius/ruby-sdl-ffi/
+* "Rubygame":http://rubygame.org/
 * "ffi-inliner":http://github.com/remogatto/ffi-inliner
 * "ffi-opengl":http://github.com/remogatto/ffi-opengl
 * "ffi-life":http://github.com/remogatto/ffi-life
