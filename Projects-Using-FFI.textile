@@ -11,3 +11,4 @@
 * "Johnson FFI port":http://github.com/jbarnette/johnson/tree/ffi
 * "rufus-tokyo":http://github.com/jmettraux/rufus-tokyo
 * "ffi-tk":http://github.com/manveru/ffi-tk
+* "Ruby-GIR-FFI":http://github.com/mvz/ruby-gir-ffi
