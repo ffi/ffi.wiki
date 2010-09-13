@@ -1,5 +1,17 @@
 h1. an example
 
+<pre>
+  class SimpleStruct < FFI::Struct
+    layout  :value, :double
+  end
+
+  a = SimpleStruct.new # does a malloc on one of those structs
+
+  a[:value] = 32 # sets its internal value to 32
+</pre>
+
+h2. Nested pointers
+
 Stolen shamelessly from the tutorials page.
 
 Let's access SomeObject's data members through a Ruby object.
