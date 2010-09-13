@@ -1,4 +1,4 @@
-h1. an example
+h3. an example
 
 <pre>
   class SimpleStruct < FFI::Struct
@@ -10,7 +10,7 @@ h1. an example
   a[:value] = 32 # sets its internal value to 32
 </pre>
 
-h2. Nested pointers
+h3. Nested pointers
 
 There's a tutorial on the [[examples]] page that has some nested pointers.
 
