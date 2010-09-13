@@ -9,3 +9,4 @@
 * "ffi-life":http://github.com/remogatto/ffi-life
 * "ffi-tcc":http://github.com/remogatto/ffi-tcc
 * "Johnson FFI port":http://github.com/jbarnette/johnson/tree/ffi
+* "rufus-tokyo":http://github.com/jmettraux/rufus-tokyo
