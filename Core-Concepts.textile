@@ -112,7 +112,12 @@ It is possible to use @attach_function@ to wrap up @malloc@ and @free@ for doing
 
 <pre><code>
 ruby_buffer = FFI::MemoryPointer.new(1000).write_array_of_int(my_array)
+
+# the call to LibC.malloc will return an instance of FFI::Pointer
 buffer = LibC.malloc 1000
+
+# could probably also call "buffer.put_bytes(0, ruby_buffer)" ???
 LibC.memcpy buffer, ruby_buffer, 1000
+
 SomeLib.function_that_will_manage_buffer(buffer)
 </code></pre>
