@@ -52,12 +52,27 @@ require 'ffi'
 
 module Mouser
   extend FFI::Library
-
-  ffi_lib :ole32
+  ffi_lib :user32
   ffi_convention :stdcall
 
-  #TODO finish
-  attach_function :SendInput, [ ... ], ...
+  MOUSEEVENTF_MOVE = 1
+  INPUT_MOUSE = 0
+
+  class MouseInput < FFI::Struct
+    layout :dx, :long,
+           :dy, :long,
+           :mouse_data, :ulong,
+           :flags, :ulong,
+           :time, :ulong,
+           :extra, :ulong,
+  end
+  class Input < FFI::Struct
+    layout :type, :ulong,
+           :input, #FIXME union type?,
+  end
+
+  # UINT SendInput(UINT nInputs, LPINPUT pInputs, int cbSize);
+  attach_function :SendInput, [ :uint, :pointer, :int ], :uint
 end
 
 #TODO usage
