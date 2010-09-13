@@ -1,14 +1,17 @@
-
 h2.  A FFI extension doesn't need compilation
+
 You don't need a compiler installed on your system to be able to run FFI extensions.  On linux, you also do not need to install the development  versions of libraries, just the runtime versions.
 
 h2.  A FFI extension is multi-platform and multi-implementation
+
 A FFI extension works without changes on Ruby, JRuby and Rubinius (and on any other ruby implementation that supports FFI).
 
 h2.  A FFI extension is easy to read
+
 Because all the code for an FFI extension is written in Ruby, its as easy to read as any other Ruby code.  There is no need to switch mental modes from C programming  to Ruby programming.
 
 h2.  A FFI extension is easy to write
+
 Writing a Ruby-FFI based extension is easy thanks to an intuitive DSL. For example, the snippet below is all you need to interface with 'puts' function defined in the libc C library:
 
   module Foo
@@ -19,7 +22,9 @@ Writing a Ruby-FFI based extension is easy thanks to an intuitive DSL. For examp
 See [[Basic Usage]] for other examples.
 
 h2.  A FFI extension is easy to maintain
+
 Because a FFI extension is easy to write and easy to read, it is also easy to maintain.
 
 h2.  A FFI extension is impervious to changes in ruby internal API 
+
 A FFI extension doesn't suffer from changes in ruby internal API for creating extensions.
