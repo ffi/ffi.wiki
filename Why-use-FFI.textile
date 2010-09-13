@@ -1,3 +1,5 @@
+Why should you write your next ruby extension using ruby-ffi? Why should you consider to re-implement some existing standard extensions using ruby-ffi? The sections below aim to give you some good reason to do that.
+
 h2.  A FFI extension doesn't need compilation
 
 You don't need a compiler installed on your system to be able to run FFI extensions.  On linux, you also do not need to install the development  versions of libraries, just the runtime versions.
