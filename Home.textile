@@ -1,5 +1,6 @@
 [[Why use FFI]] - Some good reason to start playing with Ruby-FFI
 [[Basic usage]] - Basic concept underlying Ruby-FFI
+[[Enums]] - Using enums with FFI
 [[Examples]] - Real-world(ish) examples
 [[Types]] - A list of the supported types
 [[Automatic Struct Layout]] - How to calculate FFI::Struct layouts for any platform, automatically.
