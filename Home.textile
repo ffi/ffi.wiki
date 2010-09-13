@@ -1,1 +1,1 @@
-Welcome to the ffi wiki!
+[[Why use FFI]] - Some good reason to start playing with Ruby-FFI
