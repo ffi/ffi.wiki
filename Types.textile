@@ -25,6 +25,7 @@ h2. Types
 * @:pointer@ - pointer - platform-specific size
 * @:string@ - C-style (NULL-terminated) character string
 * @:bool@ - (?? 1 byte in C++)
+* @:size_t@ - size_t from stddef.h - platform-dependent size
 * [[Enums]] - You can use an enum group (or its symbol) as a type
 
 For function return type only:
