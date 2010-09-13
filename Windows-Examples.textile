@@ -324,7 +324,7 @@ h2(#gotchas). Gotcha's
 h2(#types). Types
 
 * DWORD appears to be an :int (32 bits that is, so :int should work well)
-* HWND appears to be a :pointer see "this thread":http://groups.google.com/group/ruby-ffi/browse_thread/thread/ff20fdb3ec612585 for why you should not actually *read* from the value it points to.
+* HWND appears to be a :pointer see "this thread":http://groups.google.com/group/ruby-ffi/browse_thread/thread/ff20fdb3ec612585 for why you should not actually *read* from the value it points to.  You may as well just use a :long or :ulong.
 * LPDWORD is a pointer (the P standing for pointer)
 * LPARAM appears to be a long (hence the L)
 * WPARAM appears to be a long (i.e. 64 bits on 64bit OS).
