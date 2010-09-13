@@ -14,13 +14,15 @@ This struct (meant to mirror a C struct), has a single value, named "value", of 
 
 h3. When allocated
 
-When you call @Struct.new@, it allocs an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it.   Memory is "zeroed out" when it is first allocated, unless you pass in your own MemoryPointer or specify it to not clear memory ("additional notes":http://groups.google.com/group/ruby-ffi/browse_thread/thread/509f727c52cb337).
+When you call @Struct.new@, it allocs an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it.   Memory is "zeroed out" when it is first allocated, unless you pass in your own MemoryPointer or specify it to not clear memory ("additional notes":http://groups.google.com/group/ruby-ffi/browse_thread/thread/509f727c52cb337).  If you pass it a Pointer it basically uses that as its base instead of allocating anything.
 
 <pre><code>
-  # Pass false as the 3rd argument to skip memory initialization
+  # Pass false as a 3rd argument to skip memory initialization
   pointer = FFI::MemoryPointer.new :byte, SimpleStruct.size, false
   a = SimpleStruct.new pointer
 </code></pre>
+
+Note that you can get the actual address of the struct by using the @#to_ptr@ method, since it is actually a wrapper for its "internal bytes" of memory.
 
 h3. Casting
 
