@@ -16,10 +16,7 @@ To copy some other pointer, it's
 
 a = some_pointer
 
-A pointer is merely a Fixnum that holds a native memory address, so
-there is no need to do anything special to "copy" a pointer - just
-assign it to a like you would any other Fixnum.  Think of "Pointer" as
-"fixnum with methods to read/write the native memory at the address".
+A pointer is merely a Fixnum that holds a native memory address, so there is no need to do anything special to "copy" a pointer - just assign it to a like you would any other  Fixnum.  Think of "Pointer" as "fixnum with methods to read/write the native memory at the address".
 
 h3. Handing off memory to external libraries
 
