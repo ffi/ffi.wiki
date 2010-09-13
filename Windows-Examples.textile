@@ -323,6 +323,8 @@ h2(#gotchas). Gotcha's
 
 h2(#types). Types
 
-* DWORD appears to be an :int (32 bits so :int should work)
+* DWORD appears to be an :int (32 bits that is, so :int should work)
 * HWND appears to be a :pointer
-* LPDWORD is a pointer (the P standing for pointer in this instance)
+* LPDWORD is a pointer (the P standing for pointer)
+* LPARAM appears to be a long (hence the L)
+* WPARAM appears to be a long (64 bits on 64bit OS).
