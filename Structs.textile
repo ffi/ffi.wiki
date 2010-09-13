@@ -10,6 +10,10 @@ h3. an example
   a[:value] = 32 # sets its internal value to 32
 </pre>
 
+h3. When allocated
+
+When you call @Struct#new@, it allocs an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it. 
+
 h3. Nested pointers
 
 There's a tutorial on the [[examples]] page that has some nested pointers.
