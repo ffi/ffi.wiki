@@ -48,8 +48,6 @@ int main (int argc, const char **argv)
 <div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff9f9;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 require 'ffi'
 
-#TODO structs
-
 module Mouser
   extend FFI::Library
   ffi_lib :user32
