@@ -14,7 +14,7 @@ h2. Types
 * @:uint@ - 32-bit unsigned integer
 * @:int32@ - 32-bit signed integer
 * @:uint32@ - 32-bit unsigned integer
-* @:long@ - <tt>long int</tt> - platform-specific size
+* @:long@ - <tt>long int</tt> - platform-specific size [1]
 * @:ulong@ - <tt>unsigned long int</tt> - platform-specific size
 * @:int64@ - 64-bit signed integer
 * @:uint64@ - 64-bit unsigned integer
@@ -35,3 +35,5 @@ For function argument type only:
 * @:buffer_out@ - Similar to @:pointer@, but optimized for Buffers that the function can only write (not read).
 * @:buffer_inout@ - Similar to @:pointer@, but may be optimized for Buffers.
 * @:varargs@ - see [[examples]] for an example
+
+[1] "this thread":http://groups.google.com/group/ruby-ffi/browse_thread/thread/4762fc77130339b1 explains some of the different sizes on 64 versus 32-bit, but you shouldn't have to worry about it.
