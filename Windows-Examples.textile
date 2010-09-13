@@ -130,7 +130,6 @@ int main()
 </div>
 <div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff9f9;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 require 'ffi'
-
 module Win
   extend FFI::Library
 
@@ -166,6 +165,9 @@ end
 </div>
 <br style="clear: both" />
 </div>
+
+# note this code is bad and should be updated http://gist.github.com/256660
+
 
 h2(#intermediate). Intermediate
 
