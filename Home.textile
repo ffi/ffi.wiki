@@ -6,4 +6,4 @@
 [[Automatic Struct Layout]] - How to calculate FFI::Struct layouts for any platform, automatically.
 [[Projects Using FFI]] - A list of projects using FFI
 [[Presentations]] - Talks and Presentations about FFI and related projects
-"Mailing list":http://groups.google.com/group/ruby-ffi
+"Mailing list":http://groups.google.com/group/ruby-ffi - Ask for support here!
