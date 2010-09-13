@@ -9,7 +9,7 @@ h2(#novice). Novice
 
 h3{color:#000099}. System Local Time
 
-This example shows the common task of calling a native function with a pointer to a new struct and then using that same struct once it has been populated by the function.
+This example shows the common task of calling a native function with a pointer to a new struct, then using that same struct once it has been populated and returned by the native function.
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
@@ -38,7 +38,7 @@ int main()
             sys_time->wMinute,
             sys_time->wSecond);
 
-    MessageBox(NULL, buf, "System Time",
+    MessageBox(NULL, buf, "Local Time",
                MB_ICONINFORMATION | MB_OK);
 
     free(sys_time);
@@ -87,40 +87,42 @@ puts "Date: %u/%u/%u\nTime: %02u:%02u:%02u" % args
 
 Explanatory text...
 
-h2(#intermediate). Intermediate
+<hr/>
 
-h3{color:#000099}. Move the Mouse
+h3{color:#000099}. Enumerate Top Level Windows
 
-This example shows how to interface with the @SendInput@ UI function from @user32.dll@ taking integer args and a pointer to a struct containing an embedded union.
+This example shows how to use a native function that takes a simple callback that specifies simple input parameters.
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 /* compile with:
- * gcc -DWINVER=0x0501 -Wall -o mvmouse.exe mvmouse.c -luser32
- * cl -DWINVER=0x0501 /Femvmouse.exe mvmouse.c /link User32.lib
- *
- * usage: mvmouse &lt;delta_x&gt; &lt;delta_y&gt;
+ * gcc -DWINVER=0x0501 -Wall -o enumwin.exe enumwin.c -luser32
+ * cl /DWINVER=0x0501 /Feenumwin.exe enumwin.c /link User32.lib
  */
+#include <windows.h>
+#include <stdio.h>
 
-#include &lt;stdio.h&gt;
-#include &lt;windows.h&gt;
+#define BUF_SIZE 1024
 
-int main (int argc, const char **argv)
+static INT WinCount = 0;
+
+static BOOL CALLBACK EnumCallback(HWND hWnd, LPARAM lParam)
 {
-    MOUSEINPUT mi;
-    INPUT event;
+    CHAR buf[BUF_SIZE];
+    memset(buf, 0, BUF_SIZE * sizeof(CHAR));
 
-    mi.dx = atoi(argv[1]);
-    mi.dy = atoi(argv[2]);
-    mi.mouseData = 0;
-    mi.dwFlags = MOUSEEVENTF_MOVE;
-    mi.time = 0;
-    mi.dwExtraInfo = 0;
+    GetWindowText(hWnd, buf, BUF_SIZE * sizeof(CHAR));
+    printf("[%03i] Found '%s'\n", ++WinCount, buf);
 
-    event.type = INPUT_MOUSE;
-    event.mi = mi;
+    return TRUE;
+}
 
-    SendInput(1, &event, sizeof(INPUT));
+int main()
+{
+    if (!EnumDesktopWindows(NULL, EnumCallback, 0)) {
+        printf("Unable to enumerate current desktop's top-level windows");
+        return -1;
+    }
 
     return 0;
 }
@@ -129,8 +131,87 @@ int main (int argc, const char **argv)
 <div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff9f9;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 require 'ffi'
 
-module Mouser
+module Win
   extend FFI::Library
+
+  ffi_lib 'user32'
+  ffi_convention :stdcall
+
+  # BOOL CALLBACK EnumWindowProc(HWND hwnd, LPARAM lParam)
+  callback :enum_callback, [ :pointer, :long ], :bool
+
+  # BOOL WINAPI EnumDesktopWindows(HDESK hDesktop, WNDENUMPROC lpfn, LPARAM lParam)
+  attach_function :EnumDesktopWindows, [ :pointer, :enum_callback, :long ], :bool
+
+  # int GetWindowTextA(HWND hWnd, LPTSTR lpString, int nMaxCount)
+  attach_function :GetWindowText, :GetWindowTextA, [ :pointer, :pointer, :int ], :int
+end
+
+win_count = 0
+
+cb = Proc.new do |wnd, param|
+  #TODO impl GetWindowText to get window title string
+  puts "[%03i] Found ''" % win_count += 1
+  true
+end
+
+if not Win.EnumDesktopWindows(nil, cb, 0)
+  puts 'Unable to enumerate current desktop\'s top-level windows'
+end
+</notextile>
+</div>
+<br style="clear: both" />
+</div>
+
+Explain after fixing segfault on MRI 1.8.6 and 1.9.1; no segfault with JRuby 1.4.0 in 1.8 or 1.9 modes.
+
+h2(#intermediate). Intermediate
+
+h3{color:#000099}. Move the Mouse
+
+This example shows how to interface with a native function that takes a pointer to a struct which contains an embedded union, both of which are populated before being sent to the native function.
+
+<div style="clear:both;font-size:10px;position:relative;width:100%">
+<div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
+/* compile with:
+ * gcc -DWINVER=0x0501 -Wall -o mvmouse.exe mvmouse.c -luser32
+ * cl /DWINVER=0x0501 /Femvmouse.exe mvmouse.c /link User32.lib
+ *
+ * usage: mvmouse &lt;delta_x&gt; &lt;delta_y&gt;
+ */
+#include &lt;windows.h&gt;
+#include &lt;stdio.h&gt;
+
+int main (int argc, const char **argv)
+{
+    MOUSEINPUT *mi = calloc(1, sizeof(MOUSEINPUT));
+    INPUT *event = calloc(1, sizeof(INPUT));
+
+    mi->dx = atoi(argv[1]);
+    mi->dy = atoi(argv[2]);
+    mi->mouseData = 0;
+    mi->dwFlags = MOUSEEVENTF_MOVE;
+    mi->time = 0;
+    mi->dwExtraInfo = 0;
+
+    event->type = INPUT_MOUSE;
+    event->mi = *mi;
+
+    SendInput(1, event, sizeof(INPUT));
+
+    free(mi);
+    free(event);
+
+    return 0;
+}
+</notextile>
+</div>
+<div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff9f9;font-family:monospace;white-space:pre;overflow:auto"><notextile>
+require 'ffi'
+
+module Win
+  extend FFI::Library
+
   ffi_lib 'user32'
   ffi_convention :stdcall
 
@@ -143,27 +224,39 @@ module Mouser
            :mouse_data, :ulong,
            :flags, :ulong,
            :time, :ulong,
-           :extra, :ulong,
+           :extra, :ulong
   end
   class InputEvent < FFI::Union
-    layout :mi, MouseInput,
-  end
+    layout :mi, MouseInput
+  end 
   class Input < FFI::Struct
     layout :type, :ulong,
-           :input, InputEvent,  # TODO confirm hack
+           :evt, InputEvent
   end
 
   # UINT SendInput(UINT nInputs, LPINPUT pInputs, int cbSize);
   attach_function :SendInput, [ :uint, :pointer, :int ], :uint
 end
 
-#TODO finish implementation
+myinput = Win::Input.new
+myinput[:type] = Win::INPUT_MOUSE
+
+in_evt = myinput[:evt][:mi]
+
+in_evt[:dx] = ARGV[0].to_i
+in_evt[:dy] = ARGV[1].to_i
+in_evt[:mouse_data] = 0
+in_evt[:flags] = Win::MOUSEEVENTF_MOVE
+in_evt[:time] = 0
+in_evt[:extra] = 0
+
+Win.SendInput(1, myinput, Win::Input.size)
 </notextile>
 </div>
 <br style="clear: both" />
 </div>
 
-Explanatory text including the InputEvent (FFI::Union) hack-to-save-space IF it works; otherwise implement entire union of MOUSEINPUT, KEYBDINPUT, HARDWAREINPUT
+Explain the InputEvent union hack-to-save-example-space (MouseInput struct largest of MOUSEINPUT, KEYBDINPUT, HARDWAREINPUT union members) and FFI syntax for embedded struct members which is opposite of typical C usage.
 
 h2(#advanced). Advanced
 
