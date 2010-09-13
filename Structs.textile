@@ -96,7 +96,13 @@ Set them like
 
 <pre>
  a = MyArray_t.new
- a.String[0] = 33 # set a byte within the struct
+ a[:String][0] = 33 # set a single byte within the struct
+</pre>
+
+or
+
+<pre>
+ a[:String].to_ptr.put_string(0, "foo")
 </pre>
 
 h3. custom packed structs
