@@ -57,3 +57,17 @@ And here's the application code:
 
   MyLibrary.free_object(obj1.pointer); # equivalent to free_object(obj_ptr1)
 </pre>
+
+h3. Char arrays
+
+<pre><code>
+ struct { 
+  uint8 Value; 
+  uint8 String[SIZE_OF_ARRAY]; 
+ } MyArray_t; 
+
+ class MyArray_t < FFI::Struct 
+  layout  :Value,  :uint8, 
+         :String, [:uint8, SIZE_OF_ARRAY] 
+end 
+</code></pre>
