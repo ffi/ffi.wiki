@@ -39,11 +39,9 @@ How do you make sure your code will use the correct offsets on any platform?
 
 h2. The Solution: Struct Generator
 
-FFI comes with some clever code (originating with the Rubinius
-project) to calculate these offsets at build-time (not at runtime!).
+FFI comes with some clever code (originating with the Rubinius project) to calculate these offsets at build-time (not at runtime!).
 
-Struct Generator machine-generates C code to access the data members,
-compiles it, and analyzes its output to determine each member's offset.
+Struct Generator machine-generates C code to access the data members, compiles it, and analyzes its output to determine each member's offset.
 
 First step: write your FFI struct template to a file named <tt>object.rb.ffi</tt>.
 
