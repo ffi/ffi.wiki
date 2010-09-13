@@ -284,8 +284,9 @@ begin
   puts obj1[:name] # => 'foobar'
 end
 # obj1 is now out-of-scope, and when it is GC'd,
-# the SomeObject#release() method will be invoked to free the C struct's memory.
+# the SomeObject#release() method will be invoked with obj1 as its argument, allowing it to free the C struct's memory.
 </pre>
+
 
 h3. WARNING: Don't Use ManagedStruct When You Want Type-Casting
 
