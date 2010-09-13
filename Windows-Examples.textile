@@ -3,8 +3,6 @@
 * "Advanced":#advanced
 * "Potential Gotcha's":#gotchas
 
-%(todo){color:#990000;background-color:#ffe6e6}TODO% see if can have wiki page specific stylesheet to get rid of the horrible inline CSS
-
 h2(#novice). Novice
 
 h3{color:#000099}. System Local Time
@@ -157,11 +155,11 @@ title = FFI::MemoryPointer.new :char, 512
 Win::EnumWindowCallback = Proc.new do |wnd, param|
   title.clear
   Win.get_window_text(wnd, title, title.size)
-  puts "[%03i] Found ''" % [ win_count += 1, title.get_string(0) ]
+  puts "[%03i] Found '%s'" % [ win_count += 1, title.get_string(0) ]
   true
 end
 
-if not Win.EnumDesktopWindows(nil, Win::EnumWindowCallback, 0)
+if not Win.enum_desktop_windows(nil, Win::EnumWindowCallback, 0)
   puts 'Unable to enumerate current desktop\'s top-level windows'
 end
 </notextile>
