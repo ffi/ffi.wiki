@@ -24,13 +24,13 @@ This example shows the common task of calling a native function with a pointer t
 
 int main()
 {
-    TCHAR *buf = (TCHAR*) calloc(1, BUF_SIZE * sizeof(TCHAR));
-    SYSTEMTIME *sys_time = (SYSTEMTIME *) calloc(1, sizeof(SYSTEMTIME));
+    char *buf = calloc(1, BUF_SIZE * sizeof(char));
+    SYSTEMTIME *sys_time = calloc(1, sizeof(SYSTEMTIME));
 
     GetLocalTime(sys_time);
 
     sprintf(buf,
-            "Date: %u/%u/%u\nTime: %u:%u:%u",
+            "Date: %u/%u/%u\nTime: %02u:%02u:%02u",
             sys_time->wMonth,
             sys_time->wDay,
             sys_time->wYear,
@@ -51,7 +51,35 @@ int main()
 <div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff9f9;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 require 'ffi'
 
-#TODO implement
+module Win
+  extend FFI::Library
+
+  class SystemTime < FFI::Struct
+    layout :year, :ushort,
+           :month, :ushort,
+           :day_of_week, :ushort,
+           :day, :ushort,
+           :hour, :ushort,
+           :minute, :ushort,
+           :second, :ushort,
+           :millis, :ushort
+  end
+
+  ffi_lib 'kernel32'
+  ffi_convention :stdcall
+
+  attach_function :GetLocalTime, [ :pointer ], :void
+end
+
+mytime = Win::SystemTime.new
+Win.GetLocalTime(mytime)
+
+args = [
+  mytime[:month], mytime[:day], mytime[:year],
+  mytime[:hour], mytime[:minute], mytime[:second]
+  ]
+
+puts "Date: %u/%u/%u\nTime: %02u:%02u:%02u" % args
 </notextile>
 </div>
 <br style="clear: both" />
@@ -103,7 +131,7 @@ require 'ffi'
 
 module Mouser
   extend FFI::Library
-  ffi_lib :user32
+  ffi_lib 'user32'
   ffi_convention :stdcall
 
   MOUSEEVENTF_MOVE = 1
