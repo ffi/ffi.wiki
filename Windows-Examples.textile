@@ -24,7 +24,7 @@ int main()
 {
     char *buf = calloc(1, BUF_SIZE * sizeof(char));
     SYSTEMTIME *sys_time = calloc(1, sizeof(SYSTEMTIME));
-    if (buf==NULL || sys_time==NULL) exit(-1);
+    if (buf==NULL || sys_time==NULL) return -1;
 
     GetLocalTime(sys_time);
 
@@ -84,8 +84,6 @@ puts "Date: %u/%u/%u\nTime: %02u:%02u:%02u" % args
 <br style="clear: both" />
 </div>
 
-Explanatory text...
-
 <hr/>
 
 h3{color:#000099}. Enumerate Top Level Windows
@@ -118,7 +116,7 @@ static BOOL CALLBACK EnumCallback(HWND hWnd, LPARAM lParam)
 int main()
 {
     buf = calloc(1, BUF_SIZE * sizeof(CHAR));
-    if (buf==NULL) exit(-1);
+    if (buf==NULL) return -1;
 
     if (!EnumDesktopWindows(NULL, EnumCallback, 0)) {
         printf("Unable to enumerate current desktop's top-level windows");
@@ -169,8 +167,6 @@ end
 <br style="clear: both" />
 </div>
 
-Explain after fixing segfault on MRI 1.8.6 and 1.9.1; no segfault with JRuby 1.4.0 in 1.8 or 1.9 modes.
-
 h2(#intermediate). Intermediate
 
 h3{color:#000099}. Move the Mouse
@@ -192,7 +188,7 @@ int main (int argc, const char **argv)
 {
     MOUSEINPUT *mi = calloc(1, sizeof(MOUSEINPUT));
     INPUT *event = calloc(1, sizeof(INPUT));
-    if (mi==NULL || event==NULL) exit(-1);
+    if (mi==NULL || event==NULL) return -1;
 
     mi->dx = atoi(argv[1]);
     mi->dy = atoi(argv[2]);
