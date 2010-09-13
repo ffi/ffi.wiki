@@ -48,7 +48,7 @@ module LibC
 end # module LibC
 </code></pre>  
 
-In the ruby code, calls to these functions will return FFI::Pointers.
+In the ruby code, calls to these functions will return FFI::Pointers. Use the methods defined on FFI::Pointer to move data from ruby memory to native memory.
 
 <pre><code>
 foo = "a ruby string"
