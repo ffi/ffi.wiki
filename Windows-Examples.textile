@@ -320,3 +320,8 @@ h2(#advanced). Advanced
 h2(#gotchas). Gotcha's
 
 * For all functions that take string arguments, the Windows API provides “short name” macros that expand to function names with a suffix indicating ASCII or Unicode. ASCII versions are suffixed with a “A”, and Unicode versions are suffixed with a “W”. For example, the Windows API @FindWindow@ function gets defined as either @FindWindowA@ (ASCII) or @FindWindowW@ (Unicode).
+
+h2(#types). Types
+
+* DWORD appears to be an :int
+* HWND appears to be a pointer
