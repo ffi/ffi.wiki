@@ -12,7 +12,7 @@ h3{color:#000099}. Move the Mouse
 %(todo){color:#990000;background-color:#ffe6e6}TODO% see if can have wiki page specific stylesheet to get rid of the horrible inline CSS
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
-<div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;scroll:auto"><notextile>
+<div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 /* compile with:
  *    gcc -Wall -O3 -o mvmouse.exe mvmouse.c -luser32
  *    cl /O2 /G6 /Femvmouse.exe mvmouse.c /link User32.lib
@@ -45,7 +45,7 @@ int main (int argc, const char **argv)
 }
 </notextile>
 </div>
-<div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff3f3;font-family:monospace;white-space:pre;scroll:auto"><notextile>
+<div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff9f9;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 require 'ffi'
 
 #TODO structs
