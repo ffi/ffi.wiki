@@ -59,8 +59,12 @@ class CustomPacked < FFI::Struct
      :name2, :type, 4 # another custom size, in bytes
 </code></pre>
 
-h3. gotchas
+h3. Gotchas
 
 multidimentional arrays aren't yet "fully supported":http://github.com/ffi/ffi/issues/#issue/18
 
 any type of class descendancy/hierarchy is not supported, at least it appears to not be.
+
+h3. Helpers
+
+Currently structs only allow access "like a Hash" via @instance[:member]@.  If you desire methods for access, you can use ffi swig, or nice-ffi.
