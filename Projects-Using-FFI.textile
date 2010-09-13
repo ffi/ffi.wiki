@@ -29,3 +29,4 @@
 * "ffi-libc":http://github.com/postmodern/ffi-libc
 * "ffi-msgpack":http://github.com/postmodern/ffi-msgpack
 * "RDF::Raptor":http://github.com/bendiken/rdf-raptor
+* "Dia":http://github.com/robgleeson/dia
