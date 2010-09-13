@@ -9,7 +9,7 @@ h2(#novice). Novice
 
 h3{color:#000099}. System Local Time
 
-This example shows the common task of calling a function with a new struct and using populated struct returned by the function.
+This example shows the common task of calling a native function with a pointer to a new struct and then using that same struct once it has been populated by the function.
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
