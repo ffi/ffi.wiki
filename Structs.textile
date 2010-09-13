@@ -20,6 +20,32 @@ When you call @Struct#new@, it allocs an "internal bytes" worth of memory right 
   a = SimpleStruct.new pointer
 </code></pre>
 
+h3. Casting
+
+The same technique can be used to cast a "formless" blob of memory to a struct.
+
+<pre><code>
+  class ComplexStruct < FFI::Struct
+    layout :context, :pointer,
+      :value1, :int32,
+      :value2, :uint64,
+      :value3, :char,
+      :next, :pointer
+  end
+
+  def cast_to_complex_struct pointer
+    ComplexStruct.new pointer
+  end
+</code></pre>
+
+Calling <code>cast_to_complex_struct</code> and passing it a blob of memory will return a struct object mapped to that memory location. Code can then directly access the struct fields and operate on them.
+
+<pre><code>
+  my_struct = cast_to_complex_struct(FFI::MemoryPointer.new :char, ComplexStruct.size)
+  my_struct[:value1] = rand(1000)
+  my_struct[:value2] = my_struct[:value1] * my_struct[:value3]
+</code></pre>
+
 h3. Nested pointers
 
 There's a tutorial on the [[examples]] page that has some nested pointers.
