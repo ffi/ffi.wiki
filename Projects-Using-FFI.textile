@@ -20,6 +20,7 @@
 * "ffi-udis86":http://github.com/sophsec/ffi-udis86
 * "ruby-llvm":http://github.com/jvoorhis/ruby-llvm
 * "ruby-portaudio":http://github.com/jvoorhis/ruby-portaudio
+* "samtools-ruby":http://github.com/homonecloco/samtools-ruby
 * "simple_krb5":http://github.com/timfel/simple_krb5
 * "rrd-ffi":http://github.com/morellon/rrd-ffi
 * "virtualbox":http://github.com/mitchellh/virtualbox
