@@ -91,7 +91,7 @@ Explanatory text...
 
 h3{color:#000099}. Enumerate Top Level Windows
 
-This example shows how to use a native function that takes a simple callback that specifies simple input parameters.
+This example shows how to use a native function that takes a callback specifying simple input parameters. Within the callback a native function is called that returns a string via an output parameter.
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
@@ -102,15 +102,14 @@ This example shows how to use a native function that takes a simple callback tha
 #include <windows.h>
 #include <stdio.h>
 
-#define BUF_SIZE 1024
+#define BUF_SIZE 512
 
 static INT WinCount = 0;
+static CHAR *buf;
 
 static BOOL CALLBACK EnumCallback(HWND hWnd, LPARAM lParam)
 {
-    CHAR buf[BUF_SIZE];
     memset(buf, 0, BUF_SIZE * sizeof(CHAR));
-
     GetWindowText(hWnd, buf, BUF_SIZE * sizeof(CHAR));
     printf("[%03i] Found '%s'\n", ++WinCount, buf);
 
@@ -119,11 +118,14 @@ static BOOL CALLBACK EnumCallback(HWND hWnd, LPARAM lParam)
 
 int main()
 {
+    buf = calloc(1, BUF_SIZE * sizeof(CHAR));
+
     if (!EnumDesktopWindows(NULL, EnumCallback, 0)) {
         printf("Unable to enumerate current desktop's top-level windows");
         return -1;
     }
 
+    free(buf);
     return 0;
 }
 </notextile>
@@ -141,10 +143,12 @@ module Win
   callback :enum_callback, [ :pointer, :long ], :bool
 
   # BOOL WINAPI EnumDesktopWindows(HDESK hDesktop, WNDENUMPROC lpfn, LPARAM lParam)
-  attach_function :EnumDesktopWindows, [ :pointer, :enum_callback, :long ], :bool
+  attach_function :enum_desktop_windows, :EnumDesktopWindows,
+                  [ :pointer, :enum_callback, :long ], :bool
 
   # int GetWindowTextA(HWND hWnd, LPTSTR lpString, int nMaxCount)
-  attach_function :GetWindowText, :GetWindowTextA, [ :pointer, :pointer, :int ], :int
+  attach_function :get_window_text, :GetWindowTextA,
+                 [ :pointer, :pointer, :int ], :int
 end
 
 win_count = 0
