@@ -75,7 +75,7 @@ task :ffi_generate do
   require 'ffi/tools/struct_generator'
 
   ffi_files = ["my_object.rb.ffi", ...]
-  ffi_options = "-I/usr/local/mylibrary"
+  ffi_options = { :cflags => "-I/usr/local/mylibrary" }
   ffi_files.each do |ffi_file|
     ruby_file = ffi_file.gsub(/\.ffi$/,'')
     unless uptodate?(ruby_file, ffi_file)
