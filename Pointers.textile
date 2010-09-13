@@ -76,3 +76,11 @@ MemoryPointer.new(baz.first.size * baz.size) do |p|
   C.DoSomethingWithArrayOfInt(p)
 end
 </code></pre>
+
+h4. Refrence
+
+How to manage out parameter?
+c function
+<pre><code>
+void get_out_par(void **ppOut);
+</code></pre>
