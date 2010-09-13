@@ -2,3 +2,4 @@
 [[Basic usage]] - Basic concept underlying Ruby-FFI
 [[Examples]] - Real-world(ish) examples
 [[Types]] - A list of the supported types
+[[Automatic Struct Layout]] - How to calculate FFI::Struct layouts for any platform, automatically.
