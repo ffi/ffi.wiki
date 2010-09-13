@@ -1,0 +1,11 @@
+* [http://www.ensta.fr/~diam/ruby/online/pub/ Gnu Linear Programming Toolkit]
+* [http://github.com/remogatto/ffi-wiiuse/tree/master/ ffi-wiiuse]
+* [http://github.com/tenderlove/nokogiri Nokogiri]  (>= 1.3.0)
+* [http://github.com/jacius/nice-ffi/ NiceFFI]
+* [http://github.com/jacius/ruby-sdl-ffi/ Ruby-SDL-FFI]
+* [http://github.com/remogatto/ffi-inliner  ffi-inliner]
+* [http://github.com/remogatto/ffi-opengl  ffi-opengl]
+* [http://github.com/remogatto/ffi-life  ffi-life]
+* [http://github.com/remogatto/ffi-tcc  ffi-tcc]
+* [http://github.com/remogatto/ffi-inliner  ffi-inliner
+* [http://github.com/jbarnette/johnson/tree/ffi johnson FFI port]
