@@ -291,6 +291,8 @@ end
 
 Note that for structs that are created with only native elements (like int's, etc.) may not need any cleanup method, as the structs themselves are cleaned up automatically at GC time.  In the instance above we need a cleanup method since the struct refers to a pointer that needs to be cleaned up, to avoid a memory leak.
 
+For both normal structs and "memory managed" you can explicitly call #free on them, if desired.
+
 h3. WARNING: Don't Use ManagedStruct When You Want Type-Casting
 
 There's a potential pitfall when using FFI::ManagedStruct, which is that you may not always _actually_ want to free underlying memory. For instance, in this case we don't want to free the underlying memory:
