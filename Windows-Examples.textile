@@ -329,3 +329,5 @@ h2(#types). Types
 * LPARAM appears to be a long (hence the L)
 * WPARAM appears to be a long (64 bits on 64bit OS).
 * BOOL is an :int
+
+"more":http://msdn.microsoft.com/en-us/library/aa383751%28VS.85%29.aspx
