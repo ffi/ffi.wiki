@@ -7,6 +7,58 @@
 
 h2(#novice). Novice
 
+h3{color:#000099}. System Local Time
+
+This example shows the common task of calling a function with a new struct and using populated struct returned by the function.
+
+<div style="clear:both;font-size:10px;position:relative;width:100%">
+<div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
+/* compile with:
+ *  gcc -DWINVER=0x0501 -Wall -o mytime.exe mytime.c -luser32
+ *  cl /DWINVER=0x0501 /Femytime.exe mytime.c /link User32.lib
+ */
+#include &lt;stdio.h&gt;
+#include &lt;windows.h&gt;
+
+#define BUF_SIZE 2048
+
+int main()
+{
+    TCHAR *buf = (TCHAR*) calloc(1, BUF_SIZE * sizeof(TCHAR));
+    SYSTEMTIME *sys_time = (SYSTEMTIME *) calloc(1, sizeof(SYSTEMTIME));
+
+    GetLocalTime(sys_time);
+
+    sprintf(buf,
+            "Date: %u/%u/%u\nTime: %u:%u:%u",
+            sys_time->wMonth,
+            sys_time->wDay,
+            sys_time->wYear,
+            sys_time->wHour,
+            sys_time->wMinute,
+            sys_time->wSecond);
+
+    MessageBox(NULL, buf, "System Time",
+               MB_ICONINFORMATION | MB_OK);
+
+    free(sys_time);
+    free(buf);
+
+    return 0;
+}
+</notextile>
+</div>
+<div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff9f9;font-family:monospace;white-space:pre;overflow:auto"><notextile>
+require 'ffi'
+
+#TODO implement
+</notextile>
+</div>
+<br style="clear: both" />
+</div>
+
+Explanatory text...
+
 h2(#intermediate). Intermediate
 
 h3{color:#000099}. Move the Mouse
@@ -77,7 +129,7 @@ module Mouser
   attach_function :SendInput, [ :uint, :pointer, :int ], :uint
 end
 
-#TODO usage
+#TODO finish implementation
 </notextile>
 </div>
 <br style="clear: both" />
