@@ -169,9 +169,9 @@ end
 
 h2(#intermediate). Intermediate
 
-h3{color:#000099}. Unicode MessageBox (MRI 1.9)
+h3{color:#000099}. Unicode Popup Dialog (MRI 1.9)
 
-This example shows how to use the Unicode version of one of the Windows API functions.
+This example shows how to use Unicode text from Ruby with the Unicode version of the @MessageBox@ Windows API function.
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
@@ -183,7 +183,7 @@ This example shows how to use the Unicode version of one of the Windows API func
 
 int main()
 {
-    LPCWSTR msg = L"Test with umlaut: \u00e4";
+    LPCWSTR msg = L"Test with umlaut: \x00e4";
     MessageBoxW(NULL, msg, msg, 0);
 
     return 0;
