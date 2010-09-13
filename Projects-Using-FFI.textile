@@ -7,5 +7,4 @@
 * "ffi-opengl":http://github.com/remogatto/ffi-opengl
 * "ffi-life":http://github.com/remogatto/ffi-life
 * "ffi-tcc":http://github.com/remogatto/ffi-tcc
-* "ffi-inliner":http://github.com/remogatto/ffi-inliner
 * "Johnson FFI port":http://github.com/jbarnette/johnson/tree/ffi
