@@ -26,7 +26,7 @@ end
 
 h2. Using three libraries and one out of two alternate libraries
 
-Unless libraries 'one', 'two', and 'three' and one of either 'var1' or 'var' can all be loaded the ffi_lib method will fail.
+Unless libraries *one*, *two*, and *three* and one of either *var1* or *var2* can all be loaded the ffi_lib method will fail.
 
 <pre>
 require 'ffi'
