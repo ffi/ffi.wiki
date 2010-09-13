@@ -66,3 +66,16 @@ buffer2.write_float bar
 buffer3 = LibC.malloc(baz.first.size * baz.size)
 buffer3.write_array_of_int baz
 </code></pre>
+
+h3. MemoryPointer
+
+The FFI::MemoryPointer class allocates native memory with automatic garbage collection as a sweetener. When a MemoryPointer goes out of scope, the memory is freed up as part of the garbage collection process.
+
+The block form of MemoryPointer is also useful for automatically freeing the pointer when finished.
+
+<pre><code>
+MemoryPointer.new(baz.first.size * baz.size) do |p|
+  p.write_array_of_int(baz)
+  C.DoSomethingWithArrayOfInt(p)
+end
+</code></pre>
