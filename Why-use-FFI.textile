@@ -2,7 +2,7 @@ Why should you write your next ruby extension using ruby-ffi? Why should you con
 
 h2.  A FFI extension doesn't need compilation
 
-You don't need a compiler installed on your system to be able to run FFI extensions.  On linux, you also do not need to install the development  versions of libraries, just the runtime versions.
+You don't need a compiler installed on your system to be able to run FFI extensions.  On linux, you also do not need to install the development  versions of libraries, just the runtime versions.  Of course, the libraries you link against will need to have been compiled at some point, but odds are you won't have had to do it.
 
 h2.  A FFI extension is multi-platform and multi-implementation
 
