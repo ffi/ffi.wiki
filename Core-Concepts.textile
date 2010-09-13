@@ -10,9 +10,17 @@ As FFI is effectively a bridge between the multiple worlds of Ruby implementatio
 
 While FFI allows us to stay firmly rooted in the Ruby domain, we have to start thinking in lower level terms as well.  To do so, it's good to have a high level view of where FFI fits in.
 
-!http://i886.photobucket.com/albums/ac65/jonforums/ffi_arch_intro.png!
+<div style="float:left">
+!http://ffi.github.com/static/images/ffi_arch.png!
 
-%(todo){color:#990000;background-color:#ffe6e6}TODO% mod diagram an add multiple Ruby implementation visuals
+<h4 style="text-align:center">Figure 1 - Overall FFI Architecture</h4>
+</div>
+<div style="float:left;padding-top:60px;padding-left:30px">
+!http://ffi.github.com/static/images/ffi_ximpl.png!
+
+<h4 style="text-align:center">Figure 2 - FFI Cross Ruby Distro Usage</h4>
+</div>
+<br style="clear:both" />
 
 h2. Core Components
 
