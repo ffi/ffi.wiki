@@ -12,13 +12,14 @@ It will be freed when it is GC'ed or you call free.
 
 a.address is the address it points at.
 
-To copy some other pointer, it's either
+To copy some other pointer, it's
 
 a = some_pointer
 
-or
-
-b = MemoryPointer.new(:pointer).write_pointer(some_pointer.read_pointer)
+A pointer is merely a Fixnum that holds a native memory address, so
+there is no need to do anything special to "copy" a pointer - just
+assign it to a like you would any other Fixnum.  Think of "Pointer" as
+"fixnum with methods to read/write the native memory at the address".
 
 h3. Handing off memory to external libraries
 
@@ -29,10 +30,7 @@ Wrap libc and use its malloc and free functions to allocate and free native memo
 <pre><code>
 module LibC
   extend FFI::Library
-  LINUX = ["libc.so", "/usr/lib/libc.so"]
-  OSX = ["libc.dylib", "/usr/lib/libc.dylib"]
-  WINDOWS = [] # ??
-  ffi_lib(LINUX + OSX + WINDOWS)
+  ffi_lib FFI::Library::LIBC
 
   # memory allocators
   attach_function :malloc, [:size_t], :pointer
@@ -71,7 +69,7 @@ h3. MemoryPointer
 
 The @FFI::MemoryPointer@ class allocates native memory with automatic garbage collection as a sweetener. When a MemoryPointer goes out of scope, the memory is freed up as part of the garbage collection process.
 
-The MemoryPointer constructor takes 3 arguments: @size@, @count@ and @clear@. The @size@ argument is a "symbol type":http://wiki.github.com/ffi/ffi/types that determines the number of bytes to allocate. The @size@ argument can also be an integer in which case it represents a specific number of bytes. The @count@ argument is a multiplier for size; it will allocate @size * count@ bytes of memory. Lastly, the @clear@ argument tells the memory allocator to zero/initialize the memory when true, skip initialization when false.
+The MemoryPointer constructor takes 3 arguments: @size@, @count@ and @clear@. The @size@ argument is a "symbol type":http://wiki.github.com/ffi/ffi/types that determines the number of bytes to allocate. The @size@ argument can also be any object that responds to @size@ in which case it will allocate that specific number of bytes. The @count@ argument is a multiplier for size; it will allocate @size * count@ bytes of memory. Lastly, the @clear@ argument tells the memory allocator to zero/initialize the memory when true, skip initialization when false.
 
 The block form of MemoryPointer is also useful for automatically freeing the pointer when finished.
 
