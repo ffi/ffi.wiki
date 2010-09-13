@@ -21,7 +21,7 @@ The interesting part above is the @attach_function@ call.  It requests that a C 
 
 The @attach_function@ method locates the C function in a specific external library, or any library used by the current process (i.e. <tt>libc</tt> in the example).  To use it, you need to supply the name of the function to load, the parameter types the function takes, and the return type of the function. 
 
-Note that windows users will want to add an extra @ffi_lib 'crtdll'@ in there, to get access to the puts method.
+Note that windows users will want to add an extra @ffi_lib 'msvcrt'@ in there, to get access to the puts method.
 
 h2. Hello, Windows using FFI
 
