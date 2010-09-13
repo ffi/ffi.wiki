@@ -1,3 +1,7 @@
 There are a few fundamental concepts that, once understood, will make you a happier and more productive FFI master.
 
+h2. Overall Architecture
+
+h2. Memory Management
+
 h2. String Memory Allocation
