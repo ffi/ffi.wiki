@@ -140,3 +140,38 @@ module Week
 
 end
 </pre>
+h3(#altdefs). ruby def function use enums
+
+*I try to user: @Week::Day[:monday]@
+*Is there exist some easier way?
+
+<pre>
+#self define function user enums
+require 'ffi'
+module Week
+  extend FFI::Library
+  ffi_lib "week/Debug/week"
+
+  Day = enum( :sunday, 1,
+              :monday,
+              :tuesday,
+              :wednesday,
+              :thursday,
+              :friday,
+              :saturday )
+  attach_function :is_work_day, [ Day ], :int
+
+  def self.is_day(day)
+    return true if day == Day[:monday]
+  end
+end
+
+
+# How you would call the function:
+p Week.is_work_day( :monday )
+
+# This is also allowed, in case you need to use integers:
+p Week.is_work_day( 2 )
+
+p Week.is_day(Week::Day[:monday])
+</pre>
