@@ -20,3 +20,4 @@
 * "ffi-udis86":http://github.com/sophsec/ffi-udis86
 * "ruby-llvm":http://github.com/jvoorhis/ruby-llvm
 * "ruby-portaudio":http://github.com/jvoorhis/ruby-portaudio
+* "simple_krb5":http://github.com/timfel/simple_krb5
