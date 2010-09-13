@@ -99,8 +99,8 @@ This example shows how to use a native function that takes a callback specifying
  * gcc -DWINVER=0x0501 -Wall -o enumwin.exe enumwin.c -luser32
  * cl /DWINVER=0x0501 /Feenumwin.exe enumwin.c /link User32.lib
  */
-#include <windows.h>
-#include <stdio.h>
+#include &lt;windows.h&gt;
+#include &lt;stdio.h&gt;
 
 #define BUF_SIZE 512
 
@@ -148,20 +148,20 @@ module Win
 
   # int GetWindowTextA(HWND hWnd, LPTSTR lpString, int nMaxCount)
   attach_function :get_window_text, :GetWindowTextA,
-                  [ :pointer, :buffer_out, :int ], :int
+                  [ :pointer, :pointer, :int ], :int
 end
 
 win_count = 0
-title = FFI::Buffer.new :char, 512
+title = FFI::MemoryPointer.new :char, 512
 
-cb = Proc.new do |wnd, param|
+Win::EnumWindowCallback = Proc.new do |wnd, param|
   #TODO zero out 'title' buffer?
   Win.get_window_text(wnd, title, title.size)
   puts "[%03i] Found ''" % [ win_count += 1, title.get_string(0) ]
   true
 end
 
-if not Win.EnumDesktopWindows(nil, cb, 0)
+if not Win.EnumDesktopWindows(nil, Win::EnumWindowCallback, 0)
   puts 'Unable to enumerate current desktop\'s top-level windows'
 end
 </notextile>
