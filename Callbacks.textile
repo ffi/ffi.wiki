@@ -3,7 +3,7 @@ h2. Configuration
 Let's assume we have a C API that allows for callbacks either into another C function or back into Ruby.
 
 <pre><code>
-  void callback_func(char *buffer, long count, uint8 code);
+  void callback_func(char *buffer, long count, unsigned char code);
   int do_work(char *buffer, void *completion_callback);
 </code></pre>
 
@@ -40,7 +40,7 @@ You can save a little work and gain a little flexibility by defining your callba
 
     attach_function :do_work, [:pointer, :pointer], :int
 
-    Callback = FFI::Function.new(:void, [:pointer, :long, :code]) do |buf_ptr, count, code|
+    Callback = FFI::Function.new(:void, [:pointer, :long, :uint8]) do |buf_ptr, count, code|
       # finish up
     end
   end
@@ -59,7 +59,7 @@ When using a Proc @callback@ setup, the GIL is *always* retained.
 
     attach_function :do_work, [:pointer, :pointer], :int
 
-    Callback = FFI::Function.new(:void, [:pointer, :long, :code], 
+    Callback = FFI::Function.new(:void, [:pointer, :long, :uint8], 
                                  :blocking => true) do |buf_ptr, count, code|
       # finish up
     end
