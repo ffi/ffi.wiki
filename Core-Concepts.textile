@@ -31,6 +31,29 @@ One such area is memory management. When we're writing Ruby code we usually don'
 
 %(todo){color:#990000;background-color:#ffe6e6}TODO% bring in 2-3 concrete rules-of-thumb to payoff the above intro 
 
-h2. String Memory Allocation
+h3. String Memory Allocation
 
-%(todo){color:#990000;background-color:#ffe6e6}TODO% summarize Wayne's example of the difference between MRI and JRuby's string handling due to JVM heap behavior.
+%(todo){color:#990000;background-color:#ffe6e6}TODO% finish and get fact checked.
+
+One often overlooked memory management consideration is attempting to integrate with C functions that keep a reference to a Ruby allocated string rather than making a copy of the string's contents.  Take the following rogueware snippet which often occurs:
+
+<pre>static char* my_name;
+
+void bad_set_my_name(char* name) {
+  my_name = name;
+}
+</pre>
+
+This code assumes its @my_name@ reference to the Ruby string will remain valid during the time it's needed. This is a bad assumption which needlessly complicates your Ruby code that integrates with this function.
+
+What happens if the Ruby string get's garbage collected or otherwise moved in memory so that the memory address held by @my_name@ is no longer valid?
+
+In MRI and Ruby implementations with similar memory management semantics, as long as you keep a hard reference to the Ruby allocated string (e.g. - use a class variable or constant) then the string will be kept alive and you can call the C function like:
+
+<pre>module Foo
+  NAME = "Barney"
+  Bar.bad_set_my_name(NAME)
+end
+</pre>
+
+But that will fail in JRuby because Ruby strings are in Java heap memory, and during garbage collection can be moved around thereby making it impossible to ensure that the memory address stored by the native C function remains valid.
