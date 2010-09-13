@@ -4,7 +4,7 @@ You should strongly consider using enums instead of defining integer constants i
 
 h2. Enum syntax
 
-Within library modules (modules with @extend FFI::Library@), you can use the @enum@ command to conveniently define enums. There are three possible forms for the command:
+Within library modules (modules with @extend FFI::Library@), you can use the @enum@ command to conveniently define enums. There are three basic forms for the command:
 
 # Unnamed enum group: @enum syms@
 #* Example: @enum [:a, :b, :c]@
@@ -12,6 +12,8 @@ Within library modules (modules with @extend FFI::Library@), you can use the @en
 #* Example: @enum :a, :b, :c@
 # Named enum group: @enum name, syms@
 #* Example: @enum :letters, [:a, :b, :c]@
+
+(For more complex forms, see the "Other ways to define enums" section below.)
 
 By default, the first symbol in the enum group maps to value 0, and each symbol after that goes up by one. So in the example above, :a means 0, :b means 1, and :c means 2. But you can also explicitly assign values for any (or all) of the symbols by giving its number value as the next item in the list:
 
@@ -43,10 +45,10 @@ enum Day {
 int is_work_day( enum Day day_of_week );
 </pre>
 
-Here is how you might try to translate it into Ruby FFI, if you didn't know about enums:
+Here is how you might translate it into Ruby FFI, if you didn't know about enums:
 
 <pre>
-# BAD EXAMPLE! DO NOT DO IT THIS WAY!
+# Example using integer constants
 
 module Week
   extend FFI::Library
@@ -65,13 +67,13 @@ end
 
 # How you would call the function:
 Week.is_work_day( Week::MONDAY )
-
-# END OF BAD EXAMPLE
 </pre>
 
-Here is a better way to do it, using the power of enums:
+But there is a better way to do it, using the power of enums:
 
 <pre>
+# Example using enums
+
 module Week
   extend FFI::Library
   ffi_lib "week"
@@ -94,9 +96,47 @@ Week.is_work_day( :monday )
 Week.is_work_day( 2 )
 </pre>
 
-You can see that this way feels more elegant and better style. Here are some of the advantages to doing it this way:
+You can see that this way feels more elegant and has a better style. Here are some of the advantages to doing it this way:
 
 * Consistent with the Ruby idiom of using symbols instead of integer constants.
 * Doesn't pollute the module namespace with unnecessary constants.
 * It's easier and cleaner to use @:monday@ than @Week::MONDAY@ when calling the function.
 * The function definition is more descriptive: @:day@ is more meaningful than @:uint8@.
+
+h2. Other ways to define enums
+
+In addition to the "enum" command, there are some other ways to define enums:
+
+* As a typedef: @typedef enum(:a, :b, :c), :letters@
+** This does the same thing as @enum :letters, [:a, :b, :c]@
+
+* Assign to a constant (or variable): @LettersEnum = enum(:a, :b, :c)@
+
+Assigning to a constant is useful if you want to use the enum as a field type in a struct, or want to have easy access to the Enum object later:
+
+<pre>
+# Assigning an enum to a constant so you can
+# use it as a struct field type
+
+module Week
+  extend FFI::Library
+  ffi_lib "week"
+
+  Day = enum( :sunday, 1,
+              :monday,
+              :tuesday,
+              :wednesday,
+              :thursday,
+              :friday,
+              :saturday )
+
+  class WeeklyReminder < FFI::Struct
+    layout :hour,     :uint8,
+           :minute,   :uint8,
+           :weekday,  Day             # <------------
+  end
+
+  attach_function :is_work_day, [ Day ], :int
+
+end
+</pre>
