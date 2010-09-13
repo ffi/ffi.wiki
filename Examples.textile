@@ -1,0 +1,385 @@
+This page contains some real-world(ish) examples of Ruby-FFI usage. It will generally present the C interface, along with the Ruby code to call the C code.
+
+__TOC__
+
+== Common Usage
+Let's imagine a C library interface like the following. Note that we
+are not accessing the SomeObject's data members yet, so we're
+treating it as an opaque object -- that is, a pointer to a memory
+block that the application passes into other API calls, but doesn't
+operate on directly.
+
+C interface:
+<pre>
+/* mylibrary.h */
+double               calculate_something(int a, float b);
+int                  error_code(void);
+struct SomeObject*   create_object(char* name);
+double               calculate_something_else(double c, struct SomeObject* obj);
+void                 free_object(void* pointer_to_memory);
+</pre>
+
+C application code:
+<pre>
+#include "mylibrary.h"
+int main()
+{
+  double c, d ;
+  int errcode ;
+  struct SomeObject *objptr ;
+
+  c = calculate_something(42, 98.6) ;
+  if ((errcode = error_code()) != 0) {
+    fprintf(stderr, "error calculating something: %d\n", errcode);
+    exit(1);
+  }
+
+  objptr = create_object("my object") ;
+  d = calculate_something_else(c, objptr) ;
+  free_object(objptr) ;  
+
+  fprintf(stdout, "calculated %f\n", d);
+  exit(0) ;
+}
+</pre>
+
+
+Ruby FFI wrapper:
+<pre>
+# mylibrary.rb
+module MyLibrary
+  extend FFI::Library
+  ffi_lib "path/to/mylibrary.so"
+  attach_function :calculate_something, [:int, :float], :double
+  attach_function :error_code, [], :int # note empty array for functions taking zero arguments
+  attach_function :create_object, [:string], :pointer
+  attach_function :calculate_something_else, [:double, :pointer], :double
+  attach_function :free_object, [:pointer], :void
+end
+</pre>
+
+Ruby Application code:
+<pre>
+require 'ffi'
+require 'mylibrary'
+
+c = MyLibrary.calculate_something(42, 98.6) # note FFI handles literals just fine
+if ( (errcode = MyLibrary.error_code()) != 0)
+  puts "error calculating something: #{errcode}"
+  exit 1
+end
+
+objptr = MyLibrary.create_object("my object") # note FFI handles string literals as well
+d = MyLibrary.calculate_something_else(c, objptr)
+MyLibrary.free_object(objptr)
+
+puts "calculated #{d}"
+</pre>
+
+=== Note about NULL Values
+Note that you can pass a NULL pointer by passing <tt>nil</tt>, as follows:
+
+C code:
+<pre>
+c = calculate_something_else(14.2, NULL);
+</pre>
+
+Ruby code:
+<pre>
+c = MyLibrary.calculate_something_else(14.2, nil)
+</pre>
+
+== Output Parameters with Mempointer
+So far, you've seen a very simple C API. Most C APIs are a little more complicated, though.
+
+Let's imagine the following function is also part of our MyLibrary interface:
+
+<pre>
+/*
+ *  find_first_match() looks for an object with name _name_ in the object cache.
+ *  returns: the number of total matches,
+ *           and sets the found_object pointer to the first SomeObject found
+ */
+int find_first_match(char* name, struct SomeObject** found_object) ;
+</pre>
+
+This function is different in that it has an ''output parameter''. See
+the following C code for usage:
+
+<pre>
+  struct SomeObject* objptr ;
+  int nfound ;
+  double result ;
+
+  nfound = find_first_match("jimbo", &objptr) ;
+  result = calculate_something_else(11.2, objptr) ;  
+</pre>
+
+The function is attached via FFI as follows:
+
+<pre>
+  attach_function :find_first_match, [:string, :pointer], :int
+</pre>
+
+And here's the same sample usage translated into Ruby code:
+
+<pre>
+  objptr = MemoryPointer.new :pointer
+  nfound = MyLibrary.find_first_match("jimbo", objptr)
+  objptr = objptr.get_pointer(0)
+  result = calculate_something_else(11.2, objptr)
+</pre>
+
+== Structs
+Now let's get more advanced -- let's access SomeObject's data members through a Ruby object.
+
+<pre>
+/* my_library.h */
+
+struct SomeObject {
+  struct SomeObject *next ;
+  char              *name ;
+  double             value ;
+};
+</pre>
+
+<pre>
+  struct SomeObject *objptr1 ;
+  struct SomeObject *objptr2 ;
+
+  objptr1 = create_object("foobar");
+  printf("%s\n", objptr1->name); // => 'foobar'
+
+  int nfound = find_first_match("foobar", &objptr2) ;
+  printf("%s\n", objptr2->name); // => 'foobar'
+
+  free_object(objptr1);
+</pre>
+
+Here's how to create a Ruby object to mirror this struct.
+
+(Note: see [[Automatic Struct Layout]] for a way to automate layout offset calculations.)
+
+<pre>
+module MyLibrary
+  class SomeObject < FFI::Struct
+    layout :next,  :pointer,
+           :name,  :string,
+           :value, :double,
+  end
+end
+</pre>
+
+And here's the application code:
+<pre>
+  obj_ptr1 = MemoryPointer.new :pointer
+  obj_ptr2 = MemoryPointer.new :pointer
+
+  obj_ptr1 = MyLibrary.create_object "foobar"
+  obj1 = MyLibrary::SomeObject.new(obj_ptr1) # wrap ruby object around C pointer
+  puts obj1[:name] # => 'foobar'
+
+  nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
+  obj2 = MyLibrary::SomeObject.new(obj_ptr2) # wrap ruby object around C pointer
+  puts obj2[:name] # => 'foobar'
+
+  MyLibrary.free_object(obj1.pointer); # equivalent to free_object(obj_ptr1)
+</pre>
+
+
+== Custom Memory Management
+Now that we have a full-blown Ruby object to access C struct data
+members, wouldn't it be nice if we didn't have to take care of calling
+<tt>free_object</tt> each time we created a SomeObject?
+
+You can do it! Inherit from FFI::ManagedStruct instead of FFI::Struct,
+and define a <tt>release()</tt> class method:
+
+<pre>
+module MyLibrary
+  class SomeObject < FFI::ManagedStruct
+    layout :next,  :pointer,
+           :name,  :string,
+           :value, :double,
+
+    def self.release(ptr)
+      MyLibrary.free_object(ptr)
+    end
+  end
+end
+</pre>
+
+Yes, it's that easy. Now the code from the previous section could look like this:
+
+<pre>
+begin
+  obj_ptr1 = MemoryPointer.new :pointer
+  obj_ptr1 = MyLibrary.create_object "foobar"
+  obj1 = MyLibrary::SomeObject.new(obj_ptr1) # wrap ruby object around C pointer
+  puts obj1[:name] # => 'foobar'
+end
+# obj1 is now out-of-scope, and when it is GC'd,
+# the SomeObject#release() method will be invoked to free the C struct's memory.
+</pre>
+
+=== WARNING: Don't Use ManagedStruct When You Want Type-Casting
+There's a potential pitfall when using FFI::ManagedStruct, which is
+that you may not _actually_ want to free the underlying memory. For
+instance, in this case we don't want to free the underlying memory:
+
+<pre>
+  obj_ptr2 = MemoryPointer.new :pointer
+  nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
+  obj2 = MyLibrary::SomeObject.new(obj_ptr2) # wrap ruby object around C pointer
+  puts obj2[:name] # => 'foobar'
+</pre>
+
+However, as soon as <tt>obj2</tt> goes out of scope, that underlying
+memory ''will'' be freed, despite the fact that the find_first_match()
+cache still has a pointer to it, leading to a probable segfault and
+FAIL. That's bad.
+
+I've found it useful to define two Ruby classes, one inherited from
+ManagedStruct, for managing oject lifetimes, and one inherited from
+Struct, used for typecasting pointers.
+
+Here's how it works:
+<pre>
+module MyLibrary
+  module SomeObjectLayout
+    def self.included(base)
+      base.class_eval do
+        layout :next,  :pointer,
+               :name,  :string,
+               :value, :double,
+      end
+    end
+  end
+
+  class SomeObject < FFI::ManagedStruct
+    include SomeObjectLayout
+    def self.release(ptr)
+      MyLibrary.free_object(ptr)
+    end
+  end
+
+  class SomeObjectCast < FFI::Struct
+    include SomeObjectLayout
+  end
+end
+</pre>
+
+And here's some sample usage:
+
+<pre>
+begin
+  obj_ptr1 = MemoryPointer.new :pointer
+  obj_ptr1 = MyLibrary.create_object "foobar"
+  obj1 = MyLibrary::SomeObject.new(obj_ptr1) # NOTE use of managed struct class
+  puts obj1[:name] # => 'foobar'
+
+  obj_ptr2 = MemoryPointer.new :pointer
+  nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
+  obj2 = MyLibrary::SomeObjectCast.new(obj_ptr2) # NOTE: use of typecast class
+  puts obj2[:name] # => 'foobar'
+end
+# obj1 and obj2 are now both out-of-scope. however, free_object() will
+# only be invoked once, for obj1.
+</pre>
+
+
+== Callbacks
+Many APIs use function pointers to manage "callbacks", which are
+functions-to-be-called-later. Ruby libraries commonly uses Procs or
+lambdas (let's call them '''closures''' here) for this, and FFI allows
+you to map closures to C function callbacks. Nice!
+
+Again, here's our C API:
+<pre>
+/*
+ *  notifyWhenObjectWaggles callback:
+ *    waggled: the object that just waggled
+ *    waggle_size: how much the object waggled
+ *  should return:
+ *    non-zero integer to continue waggling, zero to cease waggling
+ */
+typedef int (*notifyWhenObjectWaggles)(struct SomeObject *waggled, int waggle_size) ;
+void set_object_waggle_callback(struct SomeObject *waggler, notifywhenObjectWaggles callback) ;
+</pre>
+
+Here's how it's used in C:
+<pre>
+int waggle_callback(struct SomeObject *waggled, int waggle_size)
+{
+  printf("object %s just waggled %d\n", waggled->name, waggle_size);
+  return(waggle_size > 10 ? 1 : 0);
+}
+
+int main()
+{
+  ...
+
+  struct SomeObject *p ;
+  p = create_object("foobar");
+  setObjectWaggleCallback(p, waggle_callback);
+
+  ...
+}
+</pre>
+
+Here's the Ruby declaration equivalent:
+<pre>
+module MyLibrary
+  ... # same as before
+
+  #  declare the callback type (the callback's function signature)
+  callback :object_waggled_callback, [:pointer, :int], :int
+
+  #  declare the function signature that takes the callback as a param.
+  #  note we use the callback type just like any builtin type here.
+  attach_function :set_object_waggle_callback, [:pointer, :object_waggled_callback], :void
+</pre>
+
+And finally, the callback in action:
+<pre>
+#
+#  it's a good policy to assign closures to a constant.
+#  more on this below.
+#
+MyLibrary::WaggleCallback = Proc.new do |waggled_ptr, waggle_size|
+  waggled = MyLibrary::SomeObjectCast.new waggled_ptr # note we use the typecast flavor
+  puts "object #{waggled[:name]} just waggled #{waggle_size}"
+  waggle_size > 10 ? 1 : 0
+end
+
+obj_ptr = MemoryPointer.new :pointer
+obj_ptr = create_object("foobar")
+obj = MyLibrary::SomeObject.new obj_ptr
+set_object_waggle_callback(obj.pointer, MyLibrary::WaggleCallback)
+</pre>
+
+=== WARNING: Be Careful Your <tt>Proc</tt> Doesn't Get GC'd
+
+Let's imagine the above example was written as follows:
+<pre>
+begin
+  proc = Proc.new do |waggled_ptr, waggle_size|
+    waggled = MyLibrary::SomeObjectCast.new waggled_ptr # note we use the typecast flavor
+    puts "object #{waggled[:name]} just waggled #{waggle_size}"
+    waggle_size > 10 ? 1 : 0
+  end
+  set_object_waggle_callback(obj.pointer, proc)
+end
+</pre>
+
+At the end of the block, <tt>proc</tt> is out of scope and may be
+garbage-collected. This is really bad for your application, because as
+soon as the object waggles, the C library will be dereferencing a
+pointer that no longer points to your proc object.
+
+You must be careful to ensure that your closures do NOT go out of
+scope while they are active!
+
+The easiest way to guarantee this is to assign the proc to a constant,
+which will never go out of scope. This is what was done in the example
+above.
