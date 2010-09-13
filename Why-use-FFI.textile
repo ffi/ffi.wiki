@@ -16,11 +16,12 @@ h2.  A FFI extension is easy to write
 
 Writing a Ruby-FFI based extension is easy thanks to an intuitive DSL. For example, the snippet below is all you need to interface with 'puts' function defined in the libc C library:
 
-<pre>
+<pre><code class="ruby">
 module Foo
   extend FFI::Library
   attach_function :puts, [ :string ], :int
 end
+</code>
 </pre>
 
 See [[Basic Usage]] for other examples.
