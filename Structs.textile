@@ -95,6 +95,77 @@ class CustomPacked < FFI::Struct
      :name2, :type, 4 # another custom size, in bytes
 </code></pre>
 
+h3. Array of Structs
+
+You can access an array of structs by stepping through the array in increments of the struct size, and casting each blob of memory using FFI::Pointer#.
+
+Here is an example of a parent struct that contains an array of structs, and each member of the array also contains a union.
+
+From c:
+
+<pre><code>
+ // parent struct contains an array of child structs in *val
+ typedef struct {
+    uint len;
+    F_TextItemT *val;
+ } F_TextItemsT;
+
+ typedef struct {
+    int offset;
+    int dataType; // indicates what part of the union is valid
+    union {
+	 char *sdata;  // string data
+	 int idata;  // int data
+	 } u;
+    } F_TextItemT;
+</code></pre>
+
+In Ruby the structs and union look like this:
+
+<pre><code>
+  class FTextItemU < FFI::Union
+    layout :sdata, :string,
+    :idata, :int
+  end
+
+  class FTextItemT < FFI::Struct
+    layout  :offset, :int,
+      :dataType, :int,
+      :u, FTextItemU
+  end 
+
+  class FTextItemsT < FFI::Struct
+    layout :len, :uint,
+      :val, :pointer
+  end
+</code></pre>
+
+This code accesses members of the array using FFI::Pointer# by stepping through the array at increments of the struct size:
+
+<pre><code>
+tis = FM.FApiGetText(docid, flowid, (FM.FTIString | FM.FTILineEnd));
+# Traverse text items and print strings and line ends.
+ 0.upto(tis[:len]-1)  do |i|
+   s = FM::FTextItemT.new(tis[:val] + (i * FM::FTextItemT.size))
+   if s[:dataType] == FM.FTIString
+     puts s[:u][:sdata]
+   end
+ end
+</code></pre>
+
+Alternatively, you can use Pointer.new() to create a new pointer with a different type_size (the size used to step
+along it using the [] method).
+
+e.g.
+
+<pre><code>
+ val_array = FFI::Pointer.new(FM::FTextItemT, tis[:val])
+ 0.upto(tis[:len]) do |i|
+    s = FM::FTextItemT.new(val_array[i])
+    # do stuff with s struct here
+ end
+</code></pre>
+
 h3. Gotchas
 
 multidimentional arrays aren't yet "fully supported":http://github.com/ffi/ffi/issues/#issue/18
