@@ -287,10 +287,11 @@ end
 # the SomeObject#release() method will be invoked with obj1 as its argument, allowing it to free the C struct's memory.
 </pre>
 
+Note that for structs that are created with only native elements (like int's, etc.) may not need any cleanup method, as the structs themselves are cleaned up automatically at GC time.  In the instance above we need a cleanup method since the struct refers to a pointer that needs to be cleaned up, to avoid a memory leak.
 
 h3. WARNING: Don't Use ManagedStruct When You Want Type-Casting
 
-There's a potential pitfall when using FFI::ManagedStruct, which is that you may not _actually_ want to free the underlying memory. For instance, in this case we don't want to free the underlying memory:
+There's a potential pitfall when using FFI::ManagedStruct, which is that you may not always _actually_ want to free underlying memory. For instance, in this case we don't want to free the underlying memory:
 
 <pre>
   obj_ptr2 = MemoryPointer.new :pointer
@@ -303,7 +304,7 @@ However, as soon as <tt>obj2</tt> goes out of scope, that underlying memory ''wi
 
 I've found it useful to define two Ruby classes, one inherited from ManagedStruct, for managing oject lifetimes, and one inherited from Struct, used for typecasting pointers.
 
-Here's how it works:
+Here's an example of this:
 
 <pre>
 module MyLibrary
