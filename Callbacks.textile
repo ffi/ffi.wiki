@@ -46,7 +46,11 @@ You can save a little work and gain a little flexibility by defining your callba
   end
 </code></pre>
 
-There may be situations where the callback function is another C function in the library. In this case it may not make any sense to retain the Ruby GIL when there is no need to protect the Ruby runtime from a thread race. Releasing the GIL will allow the Ruby runtime to (potentially) schedule another thread to run and complete more work. Luckily, FFI::Function allows us to optionally release the GIL by marking the callback as blocking.
+h3. GIL
+
+There may be situations where the callback function is another C function in the library. In this case it may not make any sense to retain the Ruby GIL when there is no need to protect the Ruby runtime from a thread race. Releasing the GIL will allow the Ruby runtime to (potentially) schedule another thread to run and complete more work. Luckily, FFI::Function allows us to optionally release the GIL by marking the callback as blocking. This setting only effects Ruby-to-native calls; it has no effect for native-to-Ruby calls.
+
+When using a Proc @callback@ setup, the GIL is *always* retained. 
 
 <pre><code>
   module LibWrap
@@ -61,3 +65,48 @@ There may be situations where the callback function is another C function in the
     end
   end
 </code></pre>
+
+Looking at the code path for each kind of setup can shed some light on what's happening under the covers.
+
+h4. FFI::Function, :blocking => true, Ruby to native method call
+
+<pre>
+Ruby -> FFI stub for parameter conversion -> 
+  release GIL -> call native function -> 
+  reacquire GIL -> FFI stub for result conversion -> Ruby
+</pre>
+
+h4. FFI::Function, :blocking => true, native method to Ruby
+
+<pre>
+Ruby -> FFI stub for parameter conversion ->  
+  call native function -> FFI stub for result conversion -> Ruby
+</pre>
+
+(The code path remains the same in this situation for @:blocking => false@ too.)
+
+h4. Callback Proc
+
+Regardless of the direction of the call (native to Ruby or Ruby to native), callback Procs always follow the same code path.
+
+<pre>
+Ruby -> FFI callback stub ->
+  if thread.has_gil?
+    convert parameters to Ruby
+    call Ruby
+    convert results to native
+
+  elsif thread.is_ruby_thread?
+    acquire GIL
+    convert parameters to Ruby
+    call Ruby
+    convert results to native
+    release GIL
+
+  else # not a Ruby-owned thread
+    bundle up FFI data
+    pass to Ruby callback processing thread
+    wait for signal from callback processing thread
+  end
+-> native code
+</pre>
