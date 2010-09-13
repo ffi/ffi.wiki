@@ -155,7 +155,7 @@ win_count = 0
 title = FFI::MemoryPointer.new :char, 512
 
 Win::EnumWindowCallback = Proc.new do |wnd, param|
-  #TODO zero out 'title' buffer?
+  title.clear
   Win.get_window_text(wnd, title, title.size)
   puts "[%03i] Found ''" % [ win_count += 1, title.get_string(0) ]
   true
