@@ -144,6 +144,7 @@ h3(#altdefs). ruby def function use enums
 
 *I try to user: @Week::Day[:monday]@
 *Is there exist some easier way?
+* -> Yes, just use @:monday@.
 
 <pre>
 #self define function user enums
@@ -162,6 +163,7 @@ module Week
   attach_function :is_work_day, [ Day ], :int
 
   def self.is_day(day)
+    # -> Instead, compare day directly to :monday.
     return true if day == Day[:monday]
   end
 end
