@@ -23,3 +23,4 @@
 * "simple_krb5":http://github.com/timfel/simple_krb5
 * "rrd-ffi":http://github.com/morellon/rrd-ffi
 * "virtualbox":http://github.com/mitchellh/virtualbox
+* "ruby-gsl-ng":http://github.com/v01d/ruby-gsl-ng
