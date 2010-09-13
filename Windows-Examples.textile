@@ -13,7 +13,7 @@ This example shows the common task of calling a native function with a pointer t
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 /* compile with:
  *  gcc -DWINVER=0x0501 -Wall -o mytime.exe mytime.c -luser32
- *  cl /DWINVER=0x0501 /Femytime.exe mytime.c /link User32.lib
+ *  cl /DWINVER=0x0501 /Femytime.exe mytime.c /link user32.lib
  */
 #include &lt;stdio.h&gt;
 #include &lt;windows.h&gt;
@@ -24,6 +24,7 @@ int main()
 {
     char *buf = calloc(1, BUF_SIZE * sizeof(char));
     SYSTEMTIME *sys_time = calloc(1, sizeof(SYSTEMTIME));
+    if (buf==NULL || sys_time==NULL) exit(-1);
 
     GetLocalTime(sys_time);
 
@@ -95,7 +96,7 @@ This example shows how to use a native function that takes a callback specifying
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 /* compile with:
  * gcc -DWINVER=0x0501 -Wall -o enumwin.exe enumwin.c -luser32
- * cl /DWINVER=0x0501 /Feenumwin.exe enumwin.c /link User32.lib
+ * cl /DWINVER=0x0501 /Feenumwin.exe enumwin.c /link user32.lib
  */
 #include &lt;windows.h&gt;
 #include &lt;stdio.h&gt;
@@ -117,6 +118,7 @@ static BOOL CALLBACK EnumCallback(HWND hWnd, LPARAM lParam)
 int main()
 {
     buf = calloc(1, BUF_SIZE * sizeof(CHAR));
+    if (buf==NULL) exit(-1);
 
     if (!EnumDesktopWindows(NULL, EnumCallback, 0)) {
         printf("Unable to enumerate current desktop's top-level windows");
@@ -179,7 +181,7 @@ This example shows how to interface with a native function that takes a pointer 
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
 /* compile with:
  * gcc -DWINVER=0x0501 -Wall -o mvmouse.exe mvmouse.c -luser32
- * cl /DWINVER=0x0501 /Femvmouse.exe mvmouse.c /link User32.lib
+ * cl /DWINVER=0x0501 /Femvmouse.exe mvmouse.c /link user32.lib
  *
  * usage: mvmouse &lt;delta_x&gt; &lt;delta_y&gt;
  */
@@ -190,6 +192,7 @@ int main (int argc, const char **argv)
 {
     MOUSEINPUT *mi = calloc(1, sizeof(MOUSEINPUT));
     INPUT *event = calloc(1, sizeof(INPUT));
+    if (mi==NULL || event==NULL) exit(-1);
 
     mi->dx = atoi(argv[1]);
     mi->dy = atoi(argv[2]);
