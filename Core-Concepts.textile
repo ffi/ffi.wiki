@@ -1,8 +1,18 @@
-There are a few fundamental concepts that, once understood, will make you a happier and more productive FFI master.
+FFI is a fantastic tool for allowing you to easily interface with native libraries from Ruby code.  To help you quickly ramp up and become a happier and more productive FFI master, the following are a few of the fundamental concepts to getting the most out of FFI.
 
 h2. Overall Architecture
 
-TODO finish overall diagram and multiple Ruby implementation visuals
+FFI enables you to interface to native libraries without writing a single line of native code.  Your good friend FFI takes care of all of the cross Ruby implementation (MRI, JRuby, Rubinius, MacRuby, etc) and cross platform issues so that you can focus on writing and testing your Ruby code.
+
+As great as this is, you just know there's something missing.  Your spidey sense is right on.
+
+As FFI is effectively a bridge between the multiple worlds of Ruby implementations and multiple systems, you might suffer a bit of cognitive dissonance at first.  When we develop in Ruby we tend to think in higher level terms and don't so much concern ourselves with the lower level issues.
+
+While FFI allows us to stay firmly rooted in the Ruby domain, we have to start thinking in lower level terms as well.  To do so, it's good to have a high level view of where FFI fits in.
+
+!http://i886.photobucket.com/albums/ac65/jonforums/ffi_arch_intro.png!
+
+TODO mod diagram an add multiple Ruby implementation visuals
 
 h2. Core Components
 
