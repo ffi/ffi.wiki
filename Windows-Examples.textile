@@ -359,7 +359,8 @@ h2(#types). Types
 * WPARAM appears to be a long (i.e. 64 bits on 64bit OS).
 * BOOL is an :int
 
-"another list":http://msdn.microsoft.com/en-us/library/aa383751%28VS.85%29.aspx (the VB list at the bottom is especially helpful)
+"another good list":http://msdn.microsoft.com/en-us/library/aa383751%28VS.85%29.aspx (the VB list at the bottom is especially helpful)
+
 
 h2(#usages). Gems
 
