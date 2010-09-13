@@ -2,7 +2,7 @@ h1. an example
 
 Stolen shamelessly from the tutorials page.
 
-More advanced -- let's access SomeObject's data members through a Ruby object.
+Let's access SomeObject's data members through a Ruby object.
 
 <pre>
 /* my_library.h */
