@@ -18,7 +18,7 @@ end
 Hello.puts("Hello, World")
 </pre>
 
-The interesting part above is the 'attach_function' call.  It requests that a C function named 'puts' which takes a String argument and returns an Integer, be attached to the Hello module.
+The interesting part above is the @attach_function@ call.  It requests that a C function named @puts@ which takes a :string argument and returns an :int, be attached to the Hello module.
 
 h2. More on attach_function
 
