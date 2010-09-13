@@ -47,14 +47,14 @@ h2. Parameter and return types
 
 Here below there is a partial list of the types supported by FFI. For a more exhaustive list you may look at [[Types]] page.
 
-* :char and :uchar - 8 bit signed and unsigned values
-* :short and :ushort - 16 bit signed and unsigned values
-* :int and :uint - 32 bit signed and unsigned values
-* :long_long and :ulong_long - 64 bit signed and unsigned values
-* :long and :ulong - native cpu word (32 bit or 64bit) signed and unsigned values.  Equivalent to C 'long' type.
-* :float and :double
-* :string - C string, NULL terminated.
-* :pointer - a C pointer
+* @:char@ and @:uchar@ - 8 bit signed and unsigned values
+* @:short@ and @:ushort@ - 16 bit signed and unsigned values
+* @:int@ and @:uint@ - 32 bit signed and unsigned values
+* @:long_long@ and @:ulong_long@ - 64 bit signed and unsigned values
+* @:long@ and @:ulong@ - native cpu word (32 bit or 64bit) signed and unsigned values.  Equivalent to C 'long' type.
+* @:float@ and @:double@
+* @:string@ - C string, NULL terminated.
+* @:pointer@ - a C pointer
 
 h2. External links
 
