@@ -1,0 +1,59 @@
+h1. an example
+
+Stolen shamelessly from the tutorials page.
+
+More advanced -- let's access SomeObject's data members through a Ruby object.
+
+<pre>
+/* my_library.h */
+
+struct SomeObject {
+  struct SomeObject *next ;
+  char              *name ;
+  double             value ;
+};
+</pre>
+
+<pre>
+  struct SomeObject *objptr1 ;
+  struct SomeObject *objptr2 ;
+
+  objptr1 = create_object("foobar");
+  printf("%s\n", objptr1->name); // => 'foobar'
+
+  int nfound = find_first_match("foobar", &objptr2) ;
+  printf("%s\n", objptr2->name); // => 'foobar'
+
+  free_object(objptr1);
+</pre>
+
+Here's how to create a Ruby object to mirror this struct.
+
+(Note: see [[Automatic Struct Layout]] for a way to automate layout offset calculations.)
+
+<pre>
+module MyLibrary
+  class SomeObject < FFI::Struct
+    layout :next,  :pointer,
+           :name,  :string,
+           :value, :double,
+  end
+end
+</pre>
+
+And here's the application code:
+
+<pre>
+  obj_ptr1 = MemoryPointer.new :pointer
+  obj_ptr2 = MemoryPointer.new :pointer
+
+  obj_ptr1 = MyLibrary.create_object "foobar"
+  obj1 = MyLibrary::SomeObject.new(obj_ptr1) # wrap ruby object around C pointer
+  puts obj1[:name] # => 'foobar'
+
+  nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
+  obj2 = MyLibrary::SomeObject.new(obj_ptr2) # wrap ruby object around C pointer
+  puts obj2[:name] # => 'foobar'
+
+  MyLibrary.free_object(obj1.pointer); # equivalent to free_object(obj_ptr1)
+</pre>
