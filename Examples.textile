@@ -1,15 +1,10 @@
 This page contains some real-world(ish) examples of Ruby-FFI usage. It will generally present the C interface, along with the Ruby code to call the C code.
 
-__TOC__
-
-== Common Usage
-Let's imagine a C library interface like the following. Note that we
-are not accessing the SomeObject's data members yet, so we're
-treating it as an opaque object -- that is, a pointer to a memory
-block that the application passes into other API calls, but doesn't
-operate on directly.
+h2. Common Usage
+Let's imagine a C library interface like the following. Note that we are not accessing the SomeObject's data members yet, so we're treating it as an opaque object -- that is, a pointer to a memory block that the application passes into other API calls, but doesn't operate on directly.
 
 C interface:
+
 <pre>
 /* mylibrary.h */
 double               calculate_something(int a, float b);
@@ -20,6 +15,7 @@ void                 free_object(void* pointer_to_memory);
 </pre>
 
 C application code:
+
 <pre>
 #include "mylibrary.h"
 int main()
@@ -45,6 +41,7 @@ int main()
 
 
 Ruby FFI wrapper:
+
 <pre>
 # mylibrary.rb
 module MyLibrary
@@ -59,6 +56,7 @@ end
 </pre>
 
 Ruby Application code:
+
 <pre>
 require 'ffi'
 require 'mylibrary'
@@ -76,20 +74,23 @@ MyLibrary.free_object(objptr)
 puts "calculated #{d}"
 </pre>
 
-=== Note about NULL Values
+h3. Note about NULL Values
 Note that you can pass a NULL pointer by passing <tt>nil</tt>, as follows:
 
 C code:
+
 <pre>
 c = calculate_something_else(14.2, NULL);
 </pre>
 
 Ruby code:
+
 <pre>
 c = MyLibrary.calculate_something_else(14.2, nil)
 </pre>
 
-== Output Parameters with Mempointer
+h2. Output Parameters with Mempointer
+
 So far, you've seen a very simple C API. Most C APIs are a little more complicated, though.
 
 Let's imagine the following function is also part of our MyLibrary interface:
@@ -130,7 +131,8 @@ And here's the same sample usage translated into Ruby code:
   result = calculate_something_else(11.2, objptr)
 </pre>
 
-== Structs
+h2. Structs
+
 Now let's get more advanced -- let's access SomeObject's data members through a Ruby object.
 
 <pre>
@@ -171,6 +173,7 @@ end
 </pre>
 
 And here's the application code:
+
 <pre>
   obj_ptr1 = MemoryPointer.new :pointer
   obj_ptr2 = MemoryPointer.new :pointer
@@ -187,7 +190,8 @@ And here's the application code:
 </pre>
 
 
-== Custom Memory Management
+h2. Custom Memory Management
+
 Now that we have a full-blown Ruby object to access C struct data
 members, wouldn't it be nice if we didn't have to take care of calling
 <tt>free_object</tt> each time we created a SomeObject?
@@ -222,7 +226,8 @@ end
 # the SomeObject#release() method will be invoked to free the C struct's memory.
 </pre>
 
-=== WARNING: Don't Use ManagedStruct When You Want Type-Casting
+h3. WARNING: Don't Use ManagedStruct When You Want Type-Casting
+
 There's a potential pitfall when using FFI::ManagedStruct, which is
 that you may not _actually_ want to free the underlying memory. For
 instance, in this case we don't want to free the underlying memory:
@@ -244,6 +249,7 @@ ManagedStruct, for managing oject lifetimes, and one inherited from
 Struct, used for typecasting pointers.
 
 Here's how it works:
+
 <pre>
 module MyLibrary
   module SomeObjectLayout
@@ -288,7 +294,8 @@ end
 </pre>
 
 
-== Callbacks
+h2. Callbacks
+
 Many APIs use function pointers to manage "callbacks", which are
 functions-to-be-called-later. Ruby libraries commonly uses Procs or
 lambdas (let's call them '''closures''' here) for this, and FFI allows
@@ -308,6 +315,7 @@ void set_object_waggle_callback(struct SomeObject *waggler, notifywhenObjectWagg
 </pre>
 
 Here's how it's used in C:
+
 <pre>
 int waggle_callback(struct SomeObject *waggled, int waggle_size)
 {
@@ -328,6 +336,7 @@ int main()
 </pre>
 
 Here's the Ruby declaration equivalent:
+
 <pre>
 module MyLibrary
   ... # same as before
@@ -341,6 +350,7 @@ module MyLibrary
 </pre>
 
 And finally, the callback in action:
+
 <pre>
 #
 #  it's a good policy to assign closures to a constant.
@@ -358,9 +368,10 @@ obj = MyLibrary::SomeObject.new obj_ptr
 set_object_waggle_callback(obj.pointer, MyLibrary::WaggleCallback)
 </pre>
 
-=== WARNING: Be Careful Your <tt>Proc</tt> Doesn't Get GC'd
+h3. WARNING: Be Careful Your <tt>Proc</tt> Doesn't Get GC'd
 
 Let's imagine the above example was written as follows:
+
 <pre>
 begin
   proc = Proc.new do |waggled_ptr, waggle_size|
