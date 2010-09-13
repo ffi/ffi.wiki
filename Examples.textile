@@ -297,12 +297,10 @@ end
 
 h2. Callbacks
 
-Many APIs use function pointers to manage "callbacks", which are
-functions-to-be-called-later. Ruby libraries commonly uses Procs or
-lambdas (let's call them '''closures''' here) for this, and FFI allows
-you to map closures to C function callbacks. Nice!
+Many APIs use function pointers to manage "callbacks", which are functions-to-be-called-later. Ruby libraries commonly uses Procs or lambdas (let's call them '''closures''' here) for this, and FFI allows you to map closures to C function callbacks. Nice!
 
 Again, here's our C API:
+
 <pre>
 /*
  *  notifyWhenObjectWaggles callback:
