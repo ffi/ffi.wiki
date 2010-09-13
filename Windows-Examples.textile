@@ -9,10 +9,11 @@ h2(#intermediate). Intermediate
 
 h3{color:#000099}. Move the Mouse
 
-TODO fix twitchy Textile+HTML (will not colorize pre's and will not whitespace div's correctly), colorization styling, whitespacing, see if can have wiki page specific stylesheet to get rid of the horrible inline CSS
+%(todo){color:#990000;background-color:#ffe6e6}TODO% fix twitchy Textile+HTML (will not colorize pre's and will not whitespace div's correctly), see if can have wiki page specific stylesheet to get rid of the horrible inline CSS
 
-<div style="clear:both;font-size:10px;position:relative;width:100%;margin:0 auto">
-<pre class="ccode" style="float:left;background-color:#cccccc;overflow:scroll">
+<div style="clear:both;font-size:10px;position:relative;width:100%">
+<div class="ccode" style="float:left;width:49%;background-color:#f3f3f6">
+<pre>
 /* compile with:
  *    gcc -Wall -O3 -o mvmouse.exe mvmouse.c -luser32
  *    cl /O2 /G6 /Femvmouse.exe mvmouse.c /link User32.lib
@@ -21,7 +22,7 @@ TODO fix twitchy Textile+HTML (will not colorize pre's and will not whitespace d
 #include <stdio.h>
 #include <windows.h>
 
-int main (const int argc, const char **argv)
+int main (int argc, const char **argv)
 {
     MOUSEINPUT mouseInput;
     INPUT inputEvent;
@@ -44,7 +45,9 @@ int main (const int argc, const char **argv)
     return 0;
 }
 </pre>
-<pre class="ruby" style="float:left;margin-left:6px;color:#550000;background-color:#ffbbbb;overflow:scroll">
+</div>
+<div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#ffefef">
+<pre>
 require 'ffi'
 
 #TODO structs
@@ -61,6 +64,7 @@ end
 
 #TODO usage
 </pre>
+</div>
 <br style="clear: both" />
 </div>
 <p>Some explanatory text...</p>
