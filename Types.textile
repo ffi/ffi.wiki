@@ -37,7 +37,3 @@ For function argument type only:
 * @:varargs@ - see [[examples]] for an example
 
 [1] "this thread":http://groups.google.com/group/ruby-ffi/browse_thread/thread/4762fc77130339b1 explains some of the different sizes on 64 versus 32-bit, but you shouldn't have to worry about it.
-
-h3. Some common types
-
-For your windows users, LPARAM is frequently a pointer, and WPARAM is frequently a long (so that it is 64 bits on 64bit OS).
