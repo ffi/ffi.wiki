@@ -1,6 +1,6 @@
 This page contains a canonical list of type symbols recognized by <tt>attach_function</tt> and <tt>Struct#layout</tt>
 
-h2. Types
+h2. Types 
 
 * @:char@ - 8-bit character
 * @:uchar@ - 8-bit unsigned character
@@ -34,4 +34,4 @@ For function argument type only:
 * @:buffer_in@ - Similar to @:pointer@, but optimized for Buffers that the function can only read (not write).
 * @:buffer_out@ - Similar to @:pointer@, but optimized for Buffers that the function can only write (not read).
 * @:buffer_inout@ - Similar to @:pointer@, but may be optimized for Buffers.
-* @:varargs@ - 
+* @:varargs@ - see [[examples]] for an example
