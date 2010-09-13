@@ -1,14 +1,14 @@
-FFI is a fantastic tool for providing an easy way to interface with native libraries from your Ruby code.  To help you quickly ramp up and become a happier and more productive FFI master, the following are a few of the fundamental concepts you'll want to understand in order to get the most out of FFI.
+FFI is a fantastic tool for easily interfacing your Ruby code with native libraries.  To help you quickly ramp up and become a happier and more productive FFI master, the following are a few of the fundamental concepts you'll want to understand in order to get the most out of FFI.
 
 h2. Overall Architecture
 
-FFI enables you to interface to native libraries without writing a single line of native code.  Your good friend FFI takes care of all of the cross Ruby implementation (MRI, JRuby, Rubinius, MacRuby, etc) and cross platform issues so that you can focus on writing and testing your Ruby code.
+Using FFI, you can use native libraries from Ruby without writing a single line of native code.  Your good friend FFI takes care of all of the cross Ruby implementation (MRI, JRuby, Rubinius, MacRuby, etc) and platform specific issues so that you can focus on writing and testing your Ruby code.
 
-As great as this is, you just know there's something missing.  Your spidey sense is right on.
+As great as this sounds, you just know there's something missing.  Your spidey sense is right again.
 
-As FFI is effectively a bridge between the multiple worlds of Ruby implementations and multiple systems, you might suffer a bit of cognitive dissonance at first.  When we develop in Ruby we tend to think in higher level terms and don't so much concern ourselves with the lower level issues.
+As FFI is effectively a bridge between the multiple worlds of Ruby implementations and multiple platform types, you might suffer a bit of cognitive dissonance trying to pull all the pieces together.  When we develop in Ruby we tend to think in higher level terms, and don't so much concern ourselves with the lower level issues.
 
-While FFI allows us to stay firmly rooted in the Ruby domain, we have to start thinking in lower level terms as well.  To do so, it's good to have a high level view of where FFI fits in.
+While FFI allows us to stay firmly rooted in Ruby, we also have to start thinking in lower level terms.  To do so, it's good to have a high level picture of where FFI fits in.
 
 <div style="float:left">
 !http://ffi.github.com/static/images/ffi_arch.png!
@@ -24,7 +24,7 @@ While FFI allows us to stay firmly rooted in the Ruby domain, we have to start t
 
 h2. Core Components
 
-While FFI has a number of useful components, investing the time to understand the capabilities provided by the following core modules and classes will really pay off as you begin to use many of the other FFI capabilities.
+FFI has a number of useful components. Investing the time to understand FFI's components and capabilities will pay off as you begin using FFI. That said, it's nice to have an idea which components you should look at first. Understanding the following core modules and classes is a great way to start getting FFI's capabilities:
 
 * @FFI::Library@
 * @FFI::MemoryPointer@
@@ -33,17 +33,15 @@ While FFI has a number of useful components, investing the time to understand th
 
 h2. Memory Management
 
-As mentioned earlier, FFI plays multiple roles in your system. It provides an API that is used by your Ruby code. It provides infrastructure code unique to each supported Ruby implementation, and at the lowest level, it interfaces with your system's native capabilities.  As such we have to be aware of the implications to our Ruby code.
+As mentioned earlier, FFI plays multiple roles in your Ruby environment. It provides an API used by your Ruby code. It provides infrastructure code unique to each supported Ruby implementation, and at the lowest level, it provides a gateway to interfacing with your system's native capabilities.  But with that combination of high-level and low-level power, you need to be aware of the implications to your Ruby code.
 
-One such area is memory management. When we're writing Ruby code we usually don't think about memory management. It's just taken care of for us for most of our use cases. When you're leveraging the capabilities of FFI, even though you're still programming in Ruby, you have to begin thinking a bit more about low level issues such as memory management.
+One such consideration is memory management. When you're writing Ruby code you usually don't think about memory management. It's just taken care of for most of your use cases. However, when you're leveraging FFI, even though you're still developing in Ruby, you have to begin thinking more about these low-level issues.
 
 %(todo){color:#990000;background-color:#ffe6e6}TODO% bring in 2-3 concrete rules-of-thumb to payoff the above intro 
 
 h3. String Memory Allocation
 
-%(todo){color:#990000;background-color:#ffe6e6}TODO% write the punchline summary and get fact checked.
-
-One often overlooked memory management consideration is attempting to integrate with C functions that keep a reference to a Ruby allocated string rather than making a copy of the string's contents.  Take the following rogueware snippet which often occurs:
+One often overlooked memory management consideration occurs when you try to integrate with C functions that keep a reference to a Ruby allocated string rather than making their own copy of the string's contents.  Take the following rogueware snippet which occurs more often than we'd like to admit:
 
 <pre>static char* my_name;
 
@@ -52,11 +50,11 @@ void bad_set_my_name(char* name) {
 }
 </pre>
 
-This code assumes its @my_name@ reference to the Ruby string will remain valid during the time it's needed. This is a bad assumption which needlessly complicates your Ruby code that integrates with this function.
+This code assumes that its @my_name@ reference to the Ruby string will remain valid during the time it's needed. This poor assumption can complicate your Ruby code attempting to use this C function.
 
-What happens if the Ruby string get's garbage collected or otherwise moved in memory so that the memory address held by @my_name@ is no longer valid?
+What happens if the Ruby string is garbage collected or otherwise moved in memory, resulting in the memory address held by @my_name@ no longer pointing to the string?
 
-In MRI and Ruby implementations with similar memory management semantics, as long as you keep a hard reference to the Ruby allocated string (e.g. - use a class variable or constant) then the string will be kept alive and you can call the C function like:
+In MRI, and Ruby implementations with similar memory management semantics, as long as you keep a hard reference to the Ruby allocated string (e.g. - use a class variable or constant), the string is kept alive, and you can call the C function like:
 
 <pre>module Foo
   NAME = "Barney"
@@ -64,11 +62,12 @@ In MRI and Ruby implementations with similar memory management semantics, as lon
 end
 </pre>
 
-But that will fail in JRuby because Ruby strings are in Java heap memory, and during garbage collection can be moved around thereby making it impossible to ensure that the memory address stored by the native C function remains the same.
+But the above will fail in JRuby because in JRuby, Ruby strings live in Java heap memory. During garbage collection these Ruby strings can be moved around making it impossible to guarantee that the memory address stored by the native C function still points to the Ruby string that the C function expects.
 
-To solve this, your Ruby code needs to manually copy the Ruby string, and pass the pointer to the C function instead of a string, and update the your @attach_function@ signature like so:
+To solve this issue, your Ruby code should manually copy the Ruby string to native memory, pass the pointer to that string to the C function instead of passing a raw string, and finally, update your original @attach_function@ signature to use the pointer rather than the original string.  For example:
 
-<pre>module Foo
+<pre># proper use of the bad C function from Ruby
+module Foo
   NAME = FFI::MemoryPointer.from_string("Barney")
   Bar.bad_set_my_name(NAME)
 end
@@ -83,3 +82,7 @@ module Bar
   attach_function :bad_set_my_name, [ :pointer ], :void
 end
 </pre>
+
+So should your Ruby code always manually copy string to native memory?
+
+No, not all C code that you'll integrate with will behave this poorly. Stash this low-level consideration away for a rainy day and follow the sagely advice of that well known Rubyist Yogi Berra, "Don't do it until you need to do it."
