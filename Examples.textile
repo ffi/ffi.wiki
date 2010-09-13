@@ -132,6 +132,69 @@ And here's the same sample usage translated into Ruby code:
   result = calculate_something_else(11.2, objptr)
 </pre>
 
+h2. Strings as Output Parameters
+
+More on output Parameters, Here are examples of methods which return a single string, and an 
+array of strings. They were based on wrapping the "Augeas":http://www.augeas.net library.
+
+h3. Single String
+
+Assume the following method:
+<pre>  int aug_get(const augeas* aug, const char* path, const char** value); </pre>
+
+Where the value of the get is the third parameter, and the return value tells you success or 
+failure. The function is attached via FFI as follows:
+
+<pre>
+module AugeasLib
+  extend FFI::Library
+  ffi_lib "libaugeas.so"
+  attach_function :aug_get, [:pointer, :string, :pointer], :int
+end
+</pre>
+
+And the sample usage of this would be:
+
+<pre>
+   def get(path)
+        ptr = FFI::MemoryPointer.new(:pointer, 1)
+        AugeasLib.aug_get(@aug, path, ptr)
+        strPtr = ptr.read_pointer()
+        return strPtr.null? ? nil : strPtr.read_string()
+    end
+</pre>
+
+h3. Array of Strings 
+
+Assume the following method:
+<pre>  int aug_match(const augeas* aug, const char* path, char*** matches); </pre>
+
+Where the value of the match is the third parameter, and the return value tells you success or 
+failure and the size of the array. The function is attached via FFI as follows:
+
+<pre>
+module AugeasLib
+  extend FFI::Library
+  ffi_lib "libaugeas.so"
+  attach_function :aug_match, [:pointer, :string, :pointer], :int 
+end
+</pre>
+
+And the sample usage of this would be:
+
+<pre>
+    def match(path)
+        ptr = FFI::MemoryPointer.new(:pointer, 1)
+        len = AugeasLib.aug_match(@aug, path, ptr)
+        if (len < 0)
+            raise SystemCallError.new("Matching path expression '#{path}' failed")
+        else
+            strPtr = ptr.read_pointer()
+            strPtr.null? ? [] : strPtr.get_array_of_string(0, len).compact
+        end
+    end 
+</pre>
+
 h2. Structs
 
 Now let's get more advanced -- let's access SomeObject's data members through a Ruby object.
