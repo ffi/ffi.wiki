@@ -33,7 +33,7 @@ One such area is memory management. When we're writing Ruby code we usually don'
 
 h3. String Memory Allocation
 
-%(todo){color:#990000;background-color:#ffe6e6}TODO% finish and get fact checked.
+%(todo){color:#990000;background-color:#ffe6e6}TODO% write the punchline summary and get fact checked.
 
 One often overlooked memory management consideration is attempting to integrate with C functions that keep a reference to a Ruby allocated string rather than making a copy of the string's contents.  Take the following rogueware snippet which often occurs:
 
@@ -56,4 +56,22 @@ In MRI and Ruby implementations with similar memory management semantics, as lon
 end
 </pre>
 
-But that will fail in JRuby because Ruby strings are in Java heap memory, and during garbage collection can be moved around thereby making it impossible to ensure that the memory address stored by the native C function remains valid.
+But that will fail in JRuby because Ruby strings are in Java heap memory, and during garbage collection can be moved around thereby making it impossible to ensure that the memory address stored by the native C function remains the same.
+
+To solve this, your Ruby code needs to manually copy the Ruby string, and pass the pointer to the C function instead of a string, and update the your @attach_function@ signature like so:
+
+<pre>module Foo
+  NAME = FFI::MemoryPointer.from_string("Barney")
+  Bar.bad_set_my_name(NAME)
+end
+
+# old Ruby integration code
+module Bar
+  attach_function :bad_set_my_name, [ :string ], :void
+end
+
+# new Ruby integration code 
+module Bar
+  attach_function :bad_set_my_name, [ :pointer ], :void
+end
+</pre>
