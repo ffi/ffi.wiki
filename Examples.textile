@@ -76,6 +76,7 @@ puts "calculated #{d}"
 </pre>
 
 h3. Note about NULL Values
+
 Note that you can pass a NULL pointer by passing <tt>nil</tt>, as follows:
 
 C code:
@@ -105,8 +106,7 @@ Let's imagine the following function is also part of our MyLibrary interface:
 int find_first_match(char* name, struct SomeObject** found_object) ;
 </pre>
 
-This function is different in that it has an ''output parameter''. See
-the following C code for usage:
+This function is different in that it has an ''output parameter''. See the following C code for usage:
 
 <pre>
   struct SomeObject* objptr ;
@@ -193,12 +193,9 @@ And here's the application code:
 
 h2. Custom Memory Management
 
-Now that we have a full-blown Ruby object to access C struct data
-members, wouldn't it be nice if we didn't have to take care of calling
-<tt>free_object</tt> each time we created a SomeObject?
+Now that we have a full-blown Ruby object to access C struct data members, wouldn't it be nice if we didn't have to take care of calling <tt>free_object</tt> each time we created a SomeObject?
 
-You can do it! Inherit from FFI::ManagedStruct instead of FFI::Struct,
-and define a <tt>release()</tt> class method:
+You can do it! Inherit from FFI::ManagedStruct instead of FFI::Struct, and define a <tt>release()</tt> class method:
 
 <pre>
 module MyLibrary
@@ -229,9 +226,7 @@ end
 
 h3. WARNING: Don't Use ManagedStruct When You Want Type-Casting
 
-There's a potential pitfall when using FFI::ManagedStruct, which is
-that you may not _actually_ want to free the underlying memory. For
-instance, in this case we don't want to free the underlying memory:
+There's a potential pitfall when using FFI::ManagedStruct, which is that you may not _actually_ want to free the underlying memory. For instance, in this case we don't want to free the underlying memory:
 
 <pre>
   obj_ptr2 = MemoryPointer.new :pointer
@@ -240,14 +235,9 @@ instance, in this case we don't want to free the underlying memory:
   puts obj2[:name] # => 'foobar'
 </pre>
 
-However, as soon as <tt>obj2</tt> goes out of scope, that underlying
-memory ''will'' be freed, despite the fact that the find_first_match()
-cache still has a pointer to it, leading to a probable segfault and
-FAIL. That's bad.
+However, as soon as <tt>obj2</tt> goes out of scope, that underlying memory ''will'' be freed, despite the fact that the find_first_match() cache still has a pointer to it, leading to a probable segfault and FAIL. That's bad.
 
-I've found it useful to define two Ruby classes, one inherited from
-ManagedStruct, for managing oject lifetimes, and one inherited from
-Struct, used for typecasting pointers.
+I've found it useful to define two Ruby classes, one inherited from ManagedStruct, for managing oject lifetimes, and one inherited from Struct, used for typecasting pointers.
 
 Here's how it works:
 
@@ -382,14 +372,8 @@ begin
 end
 </pre>
 
-At the end of the block, <tt>proc</tt> is out of scope and may be
-garbage-collected. This is really bad for your application, because as
-soon as the object waggles, the C library will be dereferencing a
-pointer that no longer points to your proc object.
+At the end of the block, <tt>proc</tt> is out of scope and may be garbage-collected. This is really bad for your application, because as soon as the object waggles, the C library will be dereferencing a pointer that no longer points to your proc object.
 
-You must be careful to ensure that your closures do NOT go out of
-scope while they are active!
+You must be careful to ensure that your closures do NOT go out of scope while they are active!
 
-The easiest way to guarantee this is to assign the proc to a constant,
-which will never go out of scope. This is what was done in the example
-above.
+The easiest way to guarantee this is to assign the proc to a constant, which will never go out of scope. This is what was done in the example above.
