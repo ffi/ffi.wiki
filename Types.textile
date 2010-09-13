@@ -24,7 +24,7 @@ h2. Types
 * @:double@ - 64-bit floating point (double-precision)
 * @:pointer@ - pointer - platform-specific size
 * @:string@ - C-style (NULL-terminated) character string
-* @:bool@ - 
+* @:bool@ - (?? 1 byte in C++)
 * [[Enums]] - You can use an enum group (or its symbol) as a type
 
 For function return type only:
@@ -37,3 +37,7 @@ For function argument type only:
 * @:varargs@ - see [[examples]] for an example
 
 [1] "this thread":http://groups.google.com/group/ruby-ffi/browse_thread/thread/4762fc77130339b1 explains some of the different sizes on 64 versus 32-bit, but you shouldn't have to worry about it.
+
+h3. Some common types
+
+For your windows users, LPARAM is frequently a pointer, and WPARAM is frequently a long (so that it is 64 bits on 64bit OS).
