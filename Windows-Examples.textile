@@ -91,7 +91,7 @@ Explanatory text...
 
 h3{color:#000099}. Enumerate Top Level Windows
 
-This example shows how to use a native function that takes a callback specifying simple input parameters. Within the callback a native function is called that returns a string via an output buffer parameter.
+This example shows how to use a native function that takes a callback specifying simple input parameters. The callback itself calls a native function which returns a string via its pointer to a character buffer parameter.
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
@@ -175,7 +175,7 @@ h2(#intermediate). Intermediate
 
 h3{color:#000099}. Move the Mouse
 
-This example shows how to interface with a native function that takes a pointer to a struct which contains an embedded union, both of which are populated before being sent to the native function.
+This example shows how to interface with a native function that takes a pointer to a struct which contains an embedded union, both of which are populated before being provided to the native function.
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
@@ -262,7 +262,9 @@ Win.SendInput(1, myinput, Win::Input.size)
 <br style="clear: both" />
 </div>
 
-Explain the InputEvent union hack-to-save-example-space (MouseInput struct largest of MOUSEINPUT, KEYBDINPUT, HARDWAREINPUT union members) and FFI syntax for embedded struct members which is opposite of typical C usage.
+The above FFI code takes a shortcut in the name of saving wiki page space.  The actual Windows @INPUT@ struct contains an anonymous union member with @MOUSEINPUT@, @KEYBDINPUT@, and @HARDWAREINPUT@ members.  As the @MOUSEINPUT@ struct is the largest of these members, we can get away with the hacky @InputEvent@ FFI union definition for example purposes.
+
+%(todo){color:#990000;background-color:#ffe6e6}TODO% explain FFI syntax for embedded struct members which is opposite of typical C usage.
 
 h2(#advanced). Advanced
 
