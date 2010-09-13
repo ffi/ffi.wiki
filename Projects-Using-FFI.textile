@@ -15,3 +15,4 @@
 * "libnotify":http://github.com/splattael/libnotify
 * "spread_client":http://github.com/tlossen/spread_client
 * "chipmunk-ffi":http://github.com/shawn42/chipmunk-ffi
+* "ffi-allegro":http://github.com/galdor/ffi-allegro
