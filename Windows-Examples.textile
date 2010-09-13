@@ -1,9 +1,78 @@
 * "Beginning Windows API examples":#novice
 * "Intermediate Windows API examples":#intermediate
 * "Advanced Windows API Examples":#advanced
+* "Potential Gotcha's":#gotchas
 
 h2(#novice). Getting Started
 
 h2(#intermediate). Intermediate
 
+h3. Move the Mouse
+
+<div style="clear: both; font-size: 10px;">
+
+TODO fix Textile, colorization styling, whitespacing
+
+<pre style="float: left; background-color: #cccccc;">
+
+/* compile with:
+ *    gcc -Wall -O3 -o mvmouse.exe mvmouse.c -luser32
+ *    cl /O2 /G6 /Femvmouse.exe mvmouse.c /link User32.lib
+ */
+
+#include <stdio.h>
+#include <windows.h>
+
+int main (const int argc, const char **argv)
+{
+	MOUSEINPUT mouseInput;
+	INPUT inputEvent;
+	INPUT input[1];
+	
+	mouseInput.dx = atoi(argv[1]);
+	mouseInput.dy = atoi(argv[2]);
+	mouseInput.mouseData = 0;
+	mouseInput.dwFlags = MOUSEEVENTF_MOVE;
+	mouseInput.time = 0;
+	mouseInput.dwExtraInfo = 0;
+
+	inputEvent.type = INPUT_MOUSE;
+	inputEvent.mi = mouseInput;
+
+	input[0] = inputEvent;
+
+	SendInput(1, input, sizeof(input));
+
+	return 0;
+}
+
+    </pre>
+
+    <pre style="float: left; margin-left: 6px; color: #550000; background-color: #ffbbbb;">
+
+require 'ffi'
+
+#TODO structs
+
+module Mouser
+  extend FFI::Library
+
+  ffi_lib :ole32
+  ffi_convention :stdcall
+
+  #TODO finish
+  attach_function :SendInput, [ ... ], ...
+end
+
+#TODO usage
+    </pre>
+
+    <br style="clear: both"/>
+
+</div>
+
+<p>Some explanatory text...</p>
+
 h2(#advanced). Advanced
+
+h2(#gotchas). Gotchas
