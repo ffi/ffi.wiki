@@ -1,5 +1,7 @@
 h3. an example
 
+This struct (meant to mirror a C struct), has a single value, named "value", of type "double"
+
 <pre>
   class SimpleStruct < FFI::Struct
     layout  :value, :double
