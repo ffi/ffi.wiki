@@ -1,6 +1,7 @@
 This page details how to calculate platform-specific struct layouts.
 
 h2. The Problem
+
 Imagine a C API contains a struct defined as follows:
 
 <pre>
