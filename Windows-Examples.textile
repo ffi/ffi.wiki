@@ -166,6 +166,7 @@ end
 <br style="clear: both" />
 </div>
 
+Note that the param you can pass "through" to the enum call is basically a pointer.  An example of using this pointer for multiple objects can be found in the win32screenshot gem.
 
 h2(#intermediate). Intermediate
 
