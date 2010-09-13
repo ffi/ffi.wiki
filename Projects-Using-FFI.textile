@@ -18,3 +18,5 @@
 * "ffi-allegro":http://github.com/galdor/ffi-allegro
 * "Win":http://github.com/arvicco/win
 * "ffi-udis86":http://github.com/sophsec/ffi-udis86
+* "ruby-llvm":http://github.com/jvoorhis/ruby-llvm
+* "ruby-portaudio":http://github.com/jvoorhis/ruby-portaudio
