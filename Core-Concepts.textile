@@ -2,6 +2,18 @@ There are a few fundamental concepts that, once understood, will make you a happ
 
 h2. Overall Architecture
 
+TODO finish overall diagram and multiple Ruby implementation visuals
+
+h2. Core Components
+
+While FFI has a number of useful components, investing the time to understand the capabilities provided by the following core modules and classes will really pay off as you begin to use many of the other FFI capabilities.
+
+* @FFI::Library@
+* @FFI::MemoryPointer@
+* @FFI::Struct@
+
 h2. Memory Management
+
+
 
 h2. String Memory Allocation
