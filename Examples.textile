@@ -93,7 +93,7 @@ Ruby code:
 c = MyLibrary.calculate_something_else(14.2, nil)
 </pre>
 
-h2. Output Parameters with Mempointer
+h2. Output Parameters with MemoryPointer
 
 So far, you've seen a very simple C API. Most C APIs are a little more complicated, though.
 
@@ -197,7 +197,7 @@ And the sample usage of this would be:
     end 
 </pre>
 
-h2. Structs
+h2(#structs). Structs
 
 Now let's get more advanced -- let's access SomeObject's data members through a Ruby object.
 
@@ -354,7 +354,7 @@ end
 </pre>
 
 
-h2. Callbacks
+h2(#callbacks). Callbacks
 
 Many APIs use function pointers to manage "callbacks", which are functions-to-be-called-later. Ruby libraries commonly uses Procs or lambdas (let's call them '''closures''' here) for this, and FFI allows you to map closures to C function callbacks. Nice!
 
@@ -447,7 +447,7 @@ You must be careful to ensure that your closures do NOT go out of scope while th
 
 The easiest way to guarantee this is to assign the proc to a constant, which will never go out of scope. This is what was done in the example above.
 
-h3. Using :varargs
+h2(#varargs). Using :varargs
 
 Here's an example
 
@@ -461,3 +461,27 @@ end
 
 3.times {  Hello.printf("cputs %s %d %x", :string, "yoyo", :int, 33, :int, 34)} # each one needs its own specifier of which type it is
 </pre>
+
+h2(#typedef). Using typedef
+
+You can define "aliases" for types using @typedef current, new@. Once an alias has been defined, you can use it in a struct or function definition. This can make those definitions more descriptive and meaningful, or make it easier to deal with platform differences. Here's a contrived example:
+
+<pre>
+module MyLibrary
+  extend FFI::Library
+
+  typedef :pointer, :id
+
+  # Define :status as an alias for :long on Mac, or :int on other platforms.
+  if FFI::Platform.mac?
+    typedef :long, :status
+  else
+    typedef :int, :status
+  end
+
+  class MyStruct < FFI::Struct
+    layout :a, :id, :b, :status
+  end
+
+  attach_function :doSomething, [:id, :int], :status
+end
