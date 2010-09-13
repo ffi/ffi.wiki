@@ -444,3 +444,18 @@ At the end of the block, <tt>proc</tt> is out of scope and may be garbage-collec
 You must be careful to ensure that your closures do NOT go out of scope while they are active!
 
 The easiest way to guarantee this is to assign the proc to a constant, which will never go out of scope. This is what was done in the example above.
+
+h3. Using :varargs
+
+Here's an example
+
+<pre>
+require 'ffi'
+
+module Hello
+  extend FFI::Library
+  attach_function 'printf', [:string, :varargs], :int
+end
+
+3.times {  Hello.printf("cputs %s %d %x", :string, "yoyo", :int, 33, :int, 34)} # each one needs its own specifier of which type it is
+</pre>
