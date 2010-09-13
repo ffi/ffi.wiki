@@ -31,7 +31,7 @@ h2(#core). Core Components
 FFI has a number of useful components. Investing the time to understand FFI's components and capabilities will pay off as you begin using FFI. That said, it's nice to have an idea which components you should look at first. Understanding the following core modules and classes is a great way to start getting FFI's capabilities:
 
 * @FFI::Library@ - along with @require 'ffi'@, this module brings FFI's powerful native library interfacing capabilities into your Ruby code as a DSL. Typically you extend your custom module with this one, specify the native libraries and their calling conventions, prototype the native library's functions and structs in Ruby, and then start using the native library's API from Ruby.  
-* @FFI::MemoryPointer@
+* @FFI::MemoryPointer@ - allows for Ruby code to allocate native memory and pass it to non-Ruby libraries. Lifecycle management (allocation and deallocation) are handled by this class, so when it gets garbage collected the native memory is also freed.
 * @FFI::Struct@ and @FFI::Union@
 * @FFI::ManagedStruct@
 
@@ -94,3 +94,25 @@ end
 So should your Ruby code always manually copy string to native memory?
 
 No, not all C code that you'll integrate with will behave this poorly. Stash this low-level consideration away for a rainy day and follow the sagely advice of that well known Rubyist Yogi Berra, "Don't do it until you need to do it."
+
+h3. Using malloc/free
+
+The FFI library has a special library wrapper for libc across all major platforms.
+
+<pre><code>
+module LibC
+  extend FFI::Library
+  ffi_lib FFI::Library::LIBC
+
+  # call #attach_function to attach to malloc, free, memcpy, bcopy, etc.
+end
+</code></pre>
+
+It is possible to use @attach_function@ to wrap up @malloc@ and @free@ for doing memory management completely independently of the Ruby runtime. This is sometimes necessary for libraries that take a memory buffer as an argument and then expect to manage that buffer's lifecycle.
+
+<pre><code>
+ruby_buffer = FFI::MemoryPointer.new(1000).write_array_of_int(my_array)
+buffer = LibC.malloc 1000
+LibC.memcpy buffer, ruby_buffer, 1000
+SomeLib.function_that_will_manage_buffer(buffer)
+</code></pre>
