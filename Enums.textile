@@ -13,7 +13,7 @@ Within library modules (modules with @extend FFI::Library@), you can use the @en
 # Named enum group: @enum name, syms@
 #* Example: @enum :letters, [:a, :b, :c]@
 
-(For more complex forms, see the "Other ways to define enums" section below.)
+(For more complex forms, see the "Other ways to define enums":#altdefs section below.)
 
 By default, the first symbol in the enum group maps to value 0, and each symbol after that goes up by one. So in the example above, :a means 0, :b means 1, and :c means 2. But you can also explicitly assign values for any (or all) of the symbols by giving its number value as the next item in the list:
 
@@ -103,7 +103,7 @@ You can see that this way feels more elegant and has a better style. Here are so
 * It's easier and cleaner to use @:monday@ than @Week::MONDAY@ when calling the function.
 * The function definition is more descriptive: @:day@ is more meaningful than @:uint8@.
 
-h2. Other ways to define enums
+h2(#altdefs). Other ways to define enums
 
 In addition to the "enum" command, there are some other ways to define enums:
 
