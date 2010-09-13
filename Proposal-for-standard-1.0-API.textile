@@ -1,3 +1,5 @@
+This document is a work in progress.  For the latest status, please see the ongoing "mailing list thread":http://groups.google.com/group/ruby-ffi/browse_thread/thread/ccf77d629a0be537 .
+
 h1. Built-In Types
 
 h2. Fundamental Types
@@ -12,7 +14,7 @@ h2. Composite Types
 * struct
 * callback
 
-Users would have the ability to add their own aliases for structs, etc.
+Users [implementations?] would have the ability to add their own aliases for structs, etc.
 
 h2. System Types
 
