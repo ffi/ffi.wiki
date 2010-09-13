@@ -1,0 +1,19 @@
+h1. Built-In Types
+
+h2. Fundamental Types
+
+h3. Platform Independent
+* int8, uint8, int16, uint16, int32, uint32, int64, uint64, float32, float64, pointer, string, buffer
+
+h3. Platform Dependent
+*char, uchar, int, uint, long, ulong, float, double
+
+h2. Composite Types
+* struct
+* callback
+
+Users would have the ability to add their own aliases for structs, etc.
+
+h2. System Types
+
+In addition, I believe the unix types provided by sys/types.h should be made available by requesting so. Perhaps calling "FFI.add_sys_types" would be fine (this as opposed to a require so that it can be calculated entirely at runtime if need be)
