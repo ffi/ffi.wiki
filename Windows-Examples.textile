@@ -324,10 +324,10 @@ h2(#gotchas). Gotcha's
 h2(#types). Types
 
 * DWORD appears to be an :int (32 bits that is, so :int should work)
-* HWND appears to be a :pointer
+* HWND appears to be a :pointer to an :int
 * LPDWORD is a pointer (the P standing for pointer)
 * LPARAM appears to be a long (hence the L)
 * WPARAM appears to be a long (64 bits on 64bit OS).
 * BOOL is an :int
 
-"more":http://msdn.microsoft.com/en-us/library/aa383751%28VS.85%29.aspx
+"more":http://msdn.microsoft.com/en-us/library/aa383751%28VS.85%29.aspx (the VB list at the bottom is especially helpful)
