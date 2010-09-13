@@ -1,5 +1,7 @@
 This page contains some real-world(ish) examples of Ruby-FFI usage. It will generally present the C interface, along with the Ruby code to call the C code.
 
+There are some other examples in "the repository.":http://github.com/ffi/ffi/tree/master/samples
+
 h2. Common Usage
 
 Let's imagine a C library interface like the following. Note that we are not accessing the SomeObject's data members yet, so we're treating it as an opaque object -- that is, a pointer to a memory block that the application passes into other API calls, but doesn't operate on directly.
