@@ -10,7 +10,7 @@ not open library 'libmylib': dlopen(libmylib, 9): image not found   from /Librar
 43:in `map'  from /Library/Ruby/Gems/1.8/gems/ffi-0.6.2/lib/ffi/library.rb: 
 43:in `ffi_lib'   from xxx.rb:14
 </pre>
- Using lipo (http://www.manpagez.com/man/1/lipo/) to examine the lib an find out what architecture it is, we can see that it is is i386)
+ Using lipo ("man page for lipo":http://www.manpagez.com/man/1/lipo/) to examine the lib an find out what architecture it is, we can see that it is is i386)
 <pre>
 $ lipo -info /usr/local/lib/libmylib.dylib 
 Non-fat file: /usr/local/lib/libmylib.dylib is architecture: i386 
@@ -40,7 +40,7 @@ architecture ppc7400
     size 13904 
     align 2^12 (4096) 
 </pre>
-To force ruby to use the i386 arch we can use the arch command (http://www.manpagez.com/man/1/arch/)
+To force ruby to use the i386 arch we can use the arch command ("man page for arch":http://www.manpagez.com/man/1/arch/)
 <pre>
 $ arch -arch i386 /usr/bin/ruby libmylib.rb 
 </pre>
