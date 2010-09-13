@@ -169,6 +169,58 @@ end
 
 h2(#intermediate). Intermediate
 
+h3{color:#000099}. Unicode MessageBox (MRI 1.9)
+
+This example shows how to use the Unicode version of one of the Windows API functions.
+
+<div style="clear:both;font-size:10px;position:relative;width:100%">
+<div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
+/* compile with:
+ * gcc -DWINVER=0x0501 -Wall -o umsgbox.exe umsgbox.c -luser32
+ * cl /DWINVER=0x0501 umsgbox.c /link user32.lib
+ */
+#include &lt;windows.h&gt;
+
+int main()
+{
+    LPCWSTR msg = L"Test with umlaut: \u00e4";
+    MessageBoxW(NULL, msg, msg, 0);
+
+    return 0;
+}
+</notextile>
+</div>
+<div class="ruby" style="float:left;margin-left:6px;width:49%;color:#550000;background-color:#fff9f9;font-family:monospace;white-space:pre;overflow:auto"><notextile>
+require "ffi"
+
+module Win
+  extend FFI::Library
+
+  ffi_lib "user32"
+  ffi_convention :stdcall
+
+  attach_function :message_box, :MessageBoxW,
+                  [ :pointer, :buffer_in, :buffer_in, :int ], :int
+end
+
+# MSFT uses UTF-16 little endian and expects double NULL
+# at the end of Unicode strings.
+msg = "Test with umlaut: \u00e4\0".encode("UTF-16LE")
+Win.message_box(nil, msg, msg, 0)
+
+</notextile>
+</div>
+<br style="clear: both" />
+</div>
+
+There are three crucial points shown in the Ruby FFI code:
+
+# The Windows API Unicode function version (@MessageBoxW@) is explicitly specified to FFI's @attach_function@.
+# Rather than using @:string@ parameter types (as would normally be used with the @MessageBoxA@ ASCII version) @:buffer_in@ parameter types are used for Unicode strings. In Ruby-FFI @:string@ means "null terminated C string" where UTF-16 is closer to a binary blob of data that can contain NULL bytes. *NOTE:* currently Ruby-FFI checks for NULL chars in @:string@ parameters to help avoid NULL byte poisoning attacks from outside string sources.
+# The Ruby string needs to be encoded to UTF-16LE and have a Unicode string terminator (double NULL)
+
+<hr/>
+
 h3{color:#000099}. Move the Mouse
 
 This example shows how to interface with a native function that takes a pointer to a struct which contains an embedded union, both of which are populated before being provided to the native function.
