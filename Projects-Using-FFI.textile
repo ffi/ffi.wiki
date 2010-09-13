@@ -17,3 +17,4 @@
 * "chipmunk-ffi":http://github.com/shawn42/chipmunk-ffi
 * "ffi-allegro":http://github.com/galdor/ffi-allegro
 * "Win":http://github.com/arvicco/win
+* "ffi-udis86":http://github.com/sophsec/ffi-udis86
