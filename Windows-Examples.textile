@@ -330,4 +330,10 @@ h2(#types). Types
 * WPARAM appears to be a long (i.e. 64 bits on 64bit OS).
 * BOOL is an :int
 
-"more":http://msdn.microsoft.com/en-us/library/aa383751%28VS.85%29.aspx (the VB list at the bottom is especially helpful)
+"another list":http://msdn.microsoft.com/en-us/library/aa383751%28VS.85%29.aspx (the VB list at the bottom is especially helpful)
+
+h2(#usages). Gems
+
+A few gems use FFI with the windows API.  
+
+* "http://github.com/jarmo/win32screenshot":win32screenshot
