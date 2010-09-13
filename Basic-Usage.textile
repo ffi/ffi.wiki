@@ -11,6 +11,7 @@ require 'ffi'
 
 module Hello
   extend FFI::Library
+  ffi_lib LIBC
   attach_function 'puts', [ :string ], :int
 end
 
