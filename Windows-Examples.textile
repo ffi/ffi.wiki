@@ -91,7 +91,7 @@ Explanatory text...
 
 h3{color:#000099}. Enumerate Top Level Windows
 
-This example shows how to use a native function that takes a callback specifying simple input parameters. Within the callback a native function is called that returns a string via an output parameter.
+This example shows how to use a native function that takes a callback specifying simple input parameters. Within the callback a native function is called that returns a string via an output buffer parameter.
 
 <div style="clear:both;font-size:10px;position:relative;width:100%">
 <div class="ccode" style="float:left;width:49%;background-color:#f8f8fc;font-family:monospace;white-space:pre;overflow:auto"><notextile>
@@ -148,14 +148,16 @@ module Win
 
   # int GetWindowTextA(HWND hWnd, LPTSTR lpString, int nMaxCount)
   attach_function :get_window_text, :GetWindowTextA,
-                 [ :pointer, :pointer, :int ], :int
+                  [ :pointer, :buffer_out, :int ], :int
 end
 
 win_count = 0
+title = FFI::Buffer.new :char, 512
 
 cb = Proc.new do |wnd, param|
-  #TODO impl GetWindowText to get window title string
-  puts "[%03i] Found ''" % win_count += 1
+  #TODO zero out 'title' buffer?
+  Win.get_window_text(wnd, title, title.size)
+  puts "[%03i] Found ''" % [ win_count += 1, title.get_string(0) ]
   true
 end
 
