@@ -62,3 +62,5 @@ class CustomPacked < FFI::Struct
 h3. gotchas
 
 multidimentional arrays aren't yet "fully supported":http://github.com/ffi/ffi/issues/#issue/18
+
+any type of class descendancy/hierarchy is not supported, at least it appears to not be.
