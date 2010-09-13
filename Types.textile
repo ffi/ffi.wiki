@@ -29,4 +29,3 @@ h2. Types
 * @:buffer_out@ - 
 * @:buffer_inout@ - 
 * @:varargs@ - 
-* @:char_array@ - used ONLY in a struct layout where struct has a C-style string (<tt>char []</tt>) as a member
