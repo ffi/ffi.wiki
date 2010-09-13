@@ -1,5 +1,9 @@
-h2. Novice
+* "Beginning Windows API examples":#novice
+* "Intermediate Windows API examples":#intermediate
+* "Advanced Windows API Examples":#advanced
 
-h2. Intermediate
+h2(#novice). Getting Started
 
-h3. Advanced
+h2(#intermediate). Intermediate
+
+h2(#advanced). Advanced
