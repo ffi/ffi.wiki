@@ -30,4 +30,4 @@
 * "ffi-msgpack":http://github.com/postmodern/ffi-msgpack
 * "RDF::Raptor":http://github.com/bendiken/rdf-raptor
 * "Dia":http://github.com/robgleeson/dia
-* "hunspell-fii":https://github.com/ahaller/hunspell-ffi
+* "hunspell-ffi":https://github.com/ahaller/hunspell-ffi
