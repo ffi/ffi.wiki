@@ -31,3 +31,4 @@
 * "RDF::Raptor":http://github.com/bendiken/rdf-raptor
 * "Dia":http://github.com/robgleeson/dia
 * "hunspell-ffi":https://github.com/ahaller/hunspell-ffi
+* "sgc-ruby-cuda":https://github.com/xman/sgc-ruby-cuda
