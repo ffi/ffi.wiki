@@ -32,3 +32,5 @@
 * "Dia":http://github.com/robgleeson/dia
 * "hunspell-ffi":https://github.com/ahaller/hunspell-ffi
 * "sgc-ruby-cuda":https://github.com/xman/sgc-ruby-cuda
+* "libjack-ffi-ruby":https://github.com/saepia/libjack-ffi-ruby
+* "pulseaudio-ffi-ruby":https://github.com/saepia/pulseaudio-ffi-ruby
