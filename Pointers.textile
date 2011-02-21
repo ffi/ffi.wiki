@@ -62,7 +62,7 @@ The MemoryPointer constructor takes 3 arguments: @size@, @count@ and @clear@. Th
 The block form of MemoryPointer is also useful for automatically freeing the pointer when finished.
 
 <pre><code>
-MemoryPointer.new(baz.first.size * baz.size) do |p|
+FFI::MemoryPointer.new(:int, baz.size) do |p|
   p.write_array_of_int(baz)
   C.DoSomethingWithArrayOfInt(p)
 end
