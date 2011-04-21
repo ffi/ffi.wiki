@@ -36,3 +36,4 @@
 * "pulseaudio-ffi-ruby":https://github.com/saepia/pulseaudio-ffi-ruby
 * "gssapi":https://github.com/zenchild/gssapi
 * "smartcard":https://github.com/costan/smartcard
+* "libspotify-ruby":https://github.com/Burgestrand/libspotify-ruby
