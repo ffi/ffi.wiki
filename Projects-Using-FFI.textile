@@ -39,3 +39,4 @@
 * "libspotify-ruby":https://github.com/Burgestrand/libspotify-ruby
 * "alsa-rawmidi":http://github.com/arirusso/alsa-rawmidi
 * "midi-winmm":http://github.com/arirusso/midi-winmm
+* "ragweed (Scriptable Win32/Linux/OSX debugger)":http://github.com/tduehr/ragweed
