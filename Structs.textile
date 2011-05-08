@@ -170,6 +170,31 @@ e.g.
  end
 </code></pre>
 
+If you need to pass an array of structs to a function, you can use the same approach: first pre-allocate some memory for the array, and then step through it. If you wish, you can create an array of Ruby objects, each of which points to the correct places in the underlying storage. The following example uses struct iov as used by sendmsg(2) and recvmsg(2)
+
+<pre>
+class IOVec < FFI::Struct
+  layout :base, :pointer,
+         :len, :size_t
+end
+
+iovlen = 3
+iov = FFI::MemoryPointer.new(IOVec, iovlen)
+iovs = iovlen.times.collect do |i|
+  IOVec.new(iov + i * IOVec.size)
+end
+
+iovs[0].base = ...
+iovs[0].len = ...
+iovs[1].base = ...
+iovs[1].len = ...
+iovs[2].base = ...
+iovs[2].len = ...
+
+msghdr.msg_iov = iov
+msghdr.msg_iovlen = iovlen
+</pre>
+
 h3. Booleans
 
 Currently if you want to pass a boolean value through a struct, you basically have to use an int or char, set it to something to represent true, something else to represent false, then "re-interpret" this value where needed (like if struct[:boolean] == 0; else; (was positive); end).
