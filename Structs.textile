@@ -170,7 +170,7 @@ e.g.
  end
 </code></pre>
 
-If you need to pass an array of structs to a function, you can use the same approach: first pre-allocate some memory for the array, and then step through it. If you wish, you can create an array of Ruby objects, each of which points to the correct places in the underlying storage. The following example uses struct iov as used by sendmsg(2) and recvmsg(2)
+If you need to pass an array of structs to a function, you can use the same approach: first pre-allocate some memory for the array, and then step through it. If you wish, you can create an array of Ruby objects, each of which points to the correct place in the underlying storage. The following example uses struct iovec as used by sendmsg(2) and recvmsg(2)
 
 <pre>
 class IOVec < FFI::Struct
