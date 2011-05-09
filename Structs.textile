@@ -207,4 +207,4 @@ any type of class descendancy/hierarchy is not supported, at least it appears to
 
 h3. Helpers
 
-Currently structs only allow access "like a Hash" via @instance[:member]@.  If you desire methods for access, you can use ffi swig, or nice-ffi.
+Currently structs only allow access "like a Hash" via @instance[:member]@.  If you desire methods for access, you can use ffi swig, or nice-ffi or "roll your own":https://github.com/ffi/ffi/issues/107
