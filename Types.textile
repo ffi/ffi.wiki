@@ -23,9 +23,11 @@ h2. Types
 * @:float@ - 32-bit floating point
 * @:double@ - 64-bit floating point (double-precision)
 * @:pointer@ - pointer - platform-specific size
-* @:string@ - C-style (NULL-terminated) character string
+* @:string@ - C-style (NULL-terminated) character string. NOTE: If the function modifies the string buffer use @:pointer@ instead. That is, @:string@ should be considered to be @const char *@. (In fact, MRI will let you modify a @:string@ in place, but jruby will not, so this usage is not portable)
 * @:bool@ - (?? 1 byte in C++)
 * @:size_t@ - size_t from stddef.h - platform-dependent size
+* @:in_addr_t@ - 32-bit address in network byte order _(FFI >= 1.0.8)_
+* @:in_port_t@ - 16-bit port in network byte order _(FFI >= 1.0.8)_
 * [[Enums]] - You can use an enum group (or its symbol) as a type
 
 For function return type only:
@@ -37,6 +39,6 @@ For function argument type only:
 * @:buffer_inout@ - Similar to @:pointer@, but may be optimized for Buffers.
 * @:varargs@ - see [[examples]] for an example
 
-Apparently there are "most types":http://github.com/ffi/ffi/issues#issue/24 available as well.
+Apparently there are "most types":http://github.com/ffi/ffi/issues#issue/24 available as well. For a full list see @lib/ffi/platform/<your platform>/types.conf@ _(FFI >= 1.0.8)_
 
 [1] "this thread":http://groups.google.com/group/ruby-ffi/browse_thread/thread/4762fc77130339b1 explains some of the different sizes on 64 versus 32-bit, but you shouldn't have to worry about it.
