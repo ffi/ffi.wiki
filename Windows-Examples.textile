@@ -67,6 +67,33 @@ puts "Date: %u/%u/%u\nTime: %02u:%02u:%02u" % args
 </pre>
 </notextile>
 
+
+h2(#intermediate). Intermediate
+
+h3{color:#000099}. Convert a path to 8.3 style pathname
+
+<pre>
+<notextile>
+module Win
+  extend FFI::Library
+  ffi_lib 'kernel32'
+  ffi_convention :stdcall
+  
+=begin
+DWORD WINAPI GetShortPathName(
+  __in   LPCTSTR lpszLongPath,
+  __out  LPTSTR lpszShortPath,
+  __in   DWORD cchBuffer
+);
+=end
+  attach_function :path_to_8_3, :GetShortPathNameA, [:pointer, :pointer, :uint], :uint
+end
+out = FFI::MemoryPointer.new 256 # bytes
+Win.path_to_8_3("c:\\program files", out, out.length)
+p out.get_string
+</pre>
+</notextile>
+
 h3{color:#000099}. Enumerate Top Level Windows
 
 This example shows how to use a native function that takes a callback specifying simple input parameters. The callback itself calls a native function which returns a string via its pointer to a character buffer parameter.
@@ -109,8 +136,6 @@ end
 </notextile>
 
 Note that the param you can pass "through" to the enum call is basically a pointer.  An example of using this pointer for multiple objects can be found in the win32screenshot gem.
-
-h2(#intermediate). Intermediate
 
 h3{color:#000099}. Unicode Popup Dialog (MRI 1.9)
 
