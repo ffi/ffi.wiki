@@ -254,5 +254,6 @@ h2(#usages). Gems
 
 A few gems use FFI with the windows API.  
 
-* [[http://github.com/jarmo/win32screenshot]]
-* [[http://github.com/arvicco/win]]
+* [[http://github.com/jarmo/win32screenshot]] Actually has a lot of windows-examination/use/enumeration/minimize etc. methods fleshed out.
+* [[http://github.com/arvicco/win]] A ruby-esque wrapper for many windows API's (general use).
+* [[http://github.com/rdp/sensible-cinema]] Uses ffi for a few things like moving mouse.
