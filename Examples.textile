@@ -387,7 +387,7 @@ int main()
 
   struct SomeObject *p ;
   p = create_object("foobar");
-  setObjectWaggleCallback(p, waggle_callback);
+  set_object_waggle_callback(p, waggle_callback);
 
   ...
 }
