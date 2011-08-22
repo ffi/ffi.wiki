@@ -41,3 +41,4 @@
 * "midi-winmm":http://github.com/arirusso/midi-winmm
 * "ffi-coremidi":http://github.com/arirusso/ffi-coremidi
 * "ragweed (Scriptable Win32/Linux/OSX debugger)":http://github.com/tduehr/ragweed
+* "x11 (Xlib wrapper)":http://github.com/meh/ruby-x11
