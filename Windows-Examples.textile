@@ -90,7 +90,7 @@ DWORD WINAPI GetShortPathName(
 end
 out = FFI::MemoryPointer.new 256 # bytes
 Win.path_to_8_3("c:\\program files", out, out.length)
-p out.get_string
+p out.get_string # be careful, the path/file you convert to 8.3 must exist or this will be empty
 </pre>
 </notextile>
 
