@@ -59,6 +59,32 @@ Here below there is a partial list of the types supported by FFI. For a more exh
 * @:string@ - C string, NULL terminated.
 * @:pointer@ - a C pointer
 
+h2. Passing unpointered structs to methods
+
+Assuming you have a C library that looks like this, where the function takes a struct as an argument without a pointer:
+
+<pre>
+typedef struct _WHAT {
+  int d;
+} WHAT;
+
+int doit(WHAT w) {
+  printf("%d\n", w.d);
+  return w.d;
+}
+</pre>
+
+The resulting FFI wrapper code for the function should look like this:
+
+<pre>
+class WHAT < FFI::Struct
+  layout :d, :int
+end
+attach_function 'doit', [WHAT.by_value], :int
+</pre>
+
+"StackOverflow Question Relating to this":http://stackoverflow.com/questions/8982393/how-to-wrap-function-in-ruby-ffi-method-that-takes-struct-as-argument/8990201#8990201
+
 h2. External links
 
 "Charles Nutter's FFI announcement":http://blog.headius.com/2008/10/ffi-for-ruby-now-available.html
