@@ -44,3 +44,4 @@
 * "x11 (Xlib wrapper)":http://github.com/meh/ruby-x11
 * "rubypython":http://rubypython.rubyforge.org/
 * "ruby-player":https://github.com/flipback/ruby-player
+* "Wrapper for SAP Netweaver RFC SDK":https://github.com/mydoghasworms/nwrfc
