@@ -84,4 +84,4 @@ ExampleLib.convert_image(data)
 
 </pre> 
 
-Note that because this is binary data @get_bytes@ must be used.
+Note that because this is binary data @put_bytes@ must be used.
