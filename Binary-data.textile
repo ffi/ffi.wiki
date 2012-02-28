@@ -78,6 +78,10 @@ module ExampleLib
     convert(memBuf, data.size)                        # Call the actual C function
   end
 end
+
+data = File.open("cat.jpg","rb").read
+ExampleLib.convert_image(data)
+
 </pre> 
 
 Note that because this is binary data @get_bytes@ must be used.
