@@ -15,6 +15,7 @@ h1. Help
 * [[Structs]] - Using structs with FFI
 * [[Types]] - A list of the supported types (like @:int@, etc.)
 * [[Automatic Struct Layout]] - How to calculate @FFI::Struct@ layouts for any platform, automatically.
+* [[Binary Data]] - Handling binary data with FFI
 
 h1. Initiatives
 
