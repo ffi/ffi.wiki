@@ -241,7 +241,6 @@ end
 And here's the application code:
 
 <pre>
-  obj_ptr1 = MemoryPointer.new :pointer
   obj_ptr2 = MemoryPointer.new :pointer
 
   obj_ptr1 = MyLibrary.create_object "foobar"
@@ -280,7 +279,6 @@ Yes, it's that easy. Now the code from the previous section could look like this
 
 <pre>
 begin
-  obj_ptr1 = MemoryPointer.new :pointer
   obj_ptr1 = MyLibrary.create_object "foobar"
   obj1 = MyLibrary::SomeObject.new(obj_ptr1) # wrap ruby object around C pointer
   puts obj1[:name] # => 'foobar'
@@ -339,7 +337,6 @@ And here's some sample usage:
 
 <pre>
 begin
-  obj_ptr1 = MemoryPointer.new :pointer
   obj_ptr1 = MyLibrary.create_object "foobar"
   obj1 = MyLibrary::SomeObject.new(obj_ptr1) # NOTE use of managed struct class
   puts obj1[:name] # => 'foobar'
