@@ -26,10 +26,10 @@ end
 
 See [[Basic Usage]] for other examples.
 
-h2.  A FFI extension is easy to maintain
+## A FFI extension is easy to maintain
 
 Because a FFI extension is easy to write and easy to read, it is also easy to maintain.
 
-h2.  A FFI extension is impervious to changes in ruby internal API 
+## A FFI extension is impervious to changes in ruby internal API 
 
 A FFI extension doesn't suffer from changes in ruby internal API for creating extensions.
