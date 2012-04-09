@@ -40,7 +40,7 @@ As a result of FFI supporting multiple Ruby implementations, you may also need t
 
 <span class="todo" style="color:#990000;background-color:#ffe6e6">TODO</span> concrete rules-of-thumb to payoff the above intro
 
-* Every FFI instance lives on the heap; there is no concept of a C stack in FFI. Instances live either on the native heap (objects like @FFI::MemoryPointer@ and other @Pointer@ instances) or the Ruby heap (everything else).
+* Every FFI instance lives on the heap; there is no concept of a C stack in FFI. Instances live either on the native heap (objects like `FFI::MemoryPointer` and other `Pointer` instances) or the Ruby heap (everything else).
 
 ### String Memory Allocation
 
@@ -69,7 +69,7 @@ end
 
 But the above will fail in JRuby because in JRuby, Ruby strings live in Java heap memory. During garbage collection these Ruby strings can be moved around making it impossible to guarantee that the memory address stored by the native C function still points to the Ruby string that the C function expects.
 
-To solve this issue, your Ruby code should manually copy the Ruby string to native memory, pass the pointer to that string to the C function instead of passing a raw string, and finally, update your original @attach_function@ signature to use the pointer rather than the original string.  For example:
+To solve this issue, your Ruby code should manually copy the Ruby string to native memory, pass the pointer to that string to the C function instead of passing a raw string, and finally, update your original `attach_function` signature to use the pointer rather than the original string.  For example:
 
 ```ruby
 # proper use of the bad C function from Ruby
