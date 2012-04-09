@@ -2,34 +2,34 @@ Ruby FFI provides a nice feature for conveniently defining and using enums. Enum
 
 You should strongly consider using enums instead of defining integer constants in your modules. See the "Example: days of the week" section below to see the difference and read about the advantages of enums.
 
-h2. Enum syntax
+## Enum syntax
 
-Within library modules (modules with @extend FFI::Library@), you can use the @enum@ command to conveniently define enums. There are three basic forms for the command:
+Within library modules (modules with `extend FFI::Library`), you can use the `enum` command to conveniently define enums. There are three basic forms for the command:
 
-# Unnamed enum group: @enum syms@
-#* Example: @enum [:a, :b, :c]@
-# Alternate syntax: @enum *syms@ (does the same thing as above)
-#* Example: @enum :a, :b, :c@
-# Named enum group: @enum name, syms@
-#* Example: @enum :letters, [:a, :b, :c]@
+* Unnamed enum group: `enum syms`
+ * Example: `enum [:a, :b, :c]`
+* Alternate syntax: `enum *syms` (does the same thing as above)
+ * Example: `enum :a, :b, :c`
+* Named enum group: `enum name, syms`
+ * Example: `enum :letters, [:a, :b, :c]`
 
-(For more complex forms, see the "Other ways to define enums":#altdefs section below.)
+(For more complex forms, see the [Other ways to define enums](#altdefs) section below.)
 
 By default, the first symbol in the enum group maps to value 0, and each symbol after that goes up by one. So in the example above, :a means 0, :b means 1, and :c means 2. But you can also explicitly assign values for any (or all) of the symbols by giving its number value as the next item in the list:
 
-* @enum :letters, [:a, 1, :b, :c, :y, 25, :z]@
+* `enum :letters, [:a, 1, :b, :c, :y, 25, :z]`
 
 In this example, :a means 1 and :y means 25. The other symbols don't have explicit values, so each symbol's value is implicitly one higher than the previous value in the list. So, :b means 2 (because it comes after :a, which is explicitly 1), :c means 3, and :z means 26 (because it comes after :y, which is explicitly 25).
 
-h2. Named groups versus unnamed groups
+## Named groups versus unnamed groups
 
-<i>(To be written. Explain situations when you would use a named group or an unnamed group. What are the pros and cons of each?)</i>
+*(To be written. Explain situations when you would use a named group or an unnamed group. What are the pros and cons of each?)*
 
-h2. Example: days of the week
+## Example: days of the week
 
 Imagine a C library called "libweek", with a header file like this:
 
-<pre>
+```c
 // The Day enum:
 enum Day {
   SUNDAY = 1,
@@ -43,11 +43,11 @@ enum Day {
 
 // A function that takes an argument of the Day enum type:
 int is_work_day( enum Day day_of_week );
-</pre>
+```
 
 Here is how you might translate it into Ruby FFI, if you didn't know about enums:
 
-<pre>
+```ruby
 # Example using integer constants
 
 module Week
@@ -67,11 +67,11 @@ end
 
 # How you would call the function:
 Week.is_work_day( Week::MONDAY )
-</pre>
+```
 
 But there is a better way to do it, using the power of enums:
 
-<pre>
+```ruby
 # Example using enums
 
 module Week
@@ -94,27 +94,26 @@ Week.is_work_day( :monday )
 
 # This is also allowed, in case you need to use integers:
 Week.is_work_day( 2 )
-</pre>
+```
 
 You can see that this way feels more elegant and has a better style. Here are some of the advantages to doing it this way:
 
 * Consistent with the Ruby idiom of using symbols instead of integer constants.
 * Doesn't pollute the module namespace with unnecessary constants.
-* It's easier and cleaner to use @:monday@ than @Week::MONDAY@ when calling the function.
-* The function definition is more descriptive: @:day@ is more meaningful than @:uint8@.
+* It's easier and cleaner to use `:monday` than `Week::MONDAY` when calling the function.
+* The function definition is more descriptive: `:day` is more meaningful than `:uint8`.
 
-h2(#altdefs). Other ways to define enums
+## <a name="altdefs"></a>Other ways to define enums
 
 In addition to the "enum" command, there are some other ways to define enums:
 
-* As a typedef: @typedef enum(:a, :b, :c), :letters@
-** This does the same thing as @enum :letters, [:a, :b, :c]@
-
-* Assign to a constant (or variable): @LettersEnum = enum(:a, :b, :c)@
+* As a typedef: `typedef enum(:a, :b, :c), :letters`
+ * This does the same thing as `enum :letters, [:a, :b, :c]`
+* Assign to a constant (or variable): `LettersEnum = enum(:a, :b, :c)`
 
 Assigning to a constant is useful if you want to use the enum as a field type in a struct, or want to have easy access to the Enum object later:
 
-<pre>
+```ruby
 # Assigning an enum to a constant so you can
 # use it as a struct field type
 
@@ -139,12 +138,13 @@ module Week
   attach_function :is_work_day, [ Day ], :int
 
 end
-</pre>
-h3(#altdefs). Defining Ruby functions that use enums
+```
+
+### Defining Ruby functions that use enums
 
 If you want to use enums as arguments to pure Ruby functions and want to allow both symbol and integer values to be passed, you will need to add some more code.
 
-<pre>
+```ruby
 require 'ffi'
 module Week
   extend FFI::Library
@@ -184,4 +184,4 @@ p Week.is_monday(2) # This also works
 
 p Week.is_tuesday(:tuesday) # This works
 p Week.is_tuesday(3) # This also works
-</pre>
+```
