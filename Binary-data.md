@@ -1,28 +1,28 @@
 Consider the following ruby code. 
 
-<pre>
+```ruby
 string1 = "Hello world"
 string2 = File.open("data.txt", "r").read
 string3 = File.open("image.jpg","rb").read
-</pre>
+```
 
 Every string variable has a class of String yet the data stored in string3 is binary image data rather than text data. 
 
 At the Ruby level we not not care about this because Ruby abstracts that all away however when using FFI how to pass this data to and from C libraries suddenly becomes very important. 
 
-h2. Passing binary data
+## Passing binary data
 
 If a ruby string contains binary data then you cannot use the following 
 
-<pre>
+```ruby
   attach_function :example_function, [:string], :int
-</pre>
+```
 
 The reason being that FI converts a ruby string into a C-Style null terminated string, this will cause trouble if your binary data contains a null byte (and chances are that it will).
 
 When dealing with binary data most C code will use memory buffers. The following example shows how a file would be read into memory for use in a "convert" function in a C program.
 
-<pre>
+```c
   char                *inputName = "cat.jpg";
   FILE                *inputFile = 0;
   unsigned char       *picBuf = 0;
@@ -47,22 +47,22 @@ When dealing with binary data most C code will use memory buffers. The following
   // Now do something with the picBuf
   // The signature for this function is int convert(void *picBuf, unsigned int picBufSize);
   result = convert(picBuf, picBufSize)
-</pre>
+```
 
 If we want to use the convert function from FFI then we will need to pass in the binary data directly. To do this we need to do the following
 
-<pre>
+```ruby
 module ExampleLib
   extend FFI::Library
   ffi_lib "example_lib.so" 
 
   attach_function, :convert, [:pointer, :uint], :int
 end
-</pre> 
+```
 
 We need to pass in a pointer to the beginning of the memory and the size of the allocation.
 
-<pre>
+```ruby
 module ExampleLib
   extend FFI::Library
   ffi_lib "example_lib.so" 
@@ -81,7 +81,6 @@ end
 
 data = File.open("cat.jpg","rb").read
 ExampleLib.convert_image(data)
+```
 
-</pre> 
-
-Note that because this is binary data @put_bytes@ must be used.
+Note that because this is binary data `put_bytes` must be used.
