@@ -167,6 +167,16 @@ And the sample usage of this would be:
         return strPtr.null? ? nil : strPtr.read_string()
     end
 ```
+<tt>FFI::Pointer.read_string()</tt> doesn't care about the string encoding used. To get a ruby string with proper encoding, you have to call <tt>force_encoding(encoding)</tt>. Sample usage of this would be:
+
+```ruby
+   def get(path)
+        ptr = FFI::MemoryPointer.new(:pointer, 1)
+        AugeasLib.aug_get(@aug, path, ptr)
+        strPtr = ptr.read_pointer()
+        return strPtr.null? ? nil : strPtr.read_string().force_encoding('UTF-8') # returns UTF-8 encoded string
+    end
+```
 
 ### Array of Strings 
 
