@@ -1,3 +1,9 @@
+## In-memory Libraries
+
+Sometimes the library you wish to bind to has already been loaded into memory. To prevent re-load the same library:
+
+    ffi_lib [FFI::CURRENT_PROCESS, 'foo']
+
 ## Alternate Names
 
 When loading a library with alternate file names:
