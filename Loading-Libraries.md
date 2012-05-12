@@ -4,6 +4,13 @@ Sometimes the library you wish to bind to has already been loaded into memory. T
 
     ffi_lib [FFI::CURRENT_PROCESS, 'foo']
 
+## Function Visibility
+
+Some libraries are compiled such that every function is considered local to the library. This makes things problematic for FFI when attaching the functions. However, you can instruct FFI to load the library and make all symbols visible to FFI.
+
+    ffi_lib_flags :now, :global
+    ffi_lib 'foo'
+
 ## Alternate Names
 
 When loading a library with alternate file names:
