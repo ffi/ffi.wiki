@@ -50,6 +50,7 @@ First step: write your FFI struct template to a file named <tt>object.rb.ffi</tt
 <pre>
 module MyLibrary
   class MyObject < FFI::Struct # note this can be also be used with FFI::ManagedStruct
+    @@@
     struct do |s|
       s.name 'struct MyObject'  # the C typedef
       s.include 'my_library.h'  # the C header file
@@ -58,6 +59,7 @@ module MyLibrary
       s.field :size,     :long_long
       s.field :age,      :short
     end
+    @@@
   end
 end
 </pre>
