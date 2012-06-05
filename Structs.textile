@@ -97,7 +97,7 @@ By default, ffi will assume the structs you mentioned are to be packed "like nor
 class CustomPacked < FFI::Struct
  pack 1  # pack all members on a 1 byte boundary
  layout :a, :char,
- layout :b, :int, # starts at offset=1, not offset=4
+        :b, :int, # starts at offset=1, not offset=4
 </code></pre>
 
 h3. Array of Structs
