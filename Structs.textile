@@ -91,12 +91,13 @@ or
 
 h3. custom packed structs
 
-By default, ffi will assume the structs you mentioned are to be packed "like normal for your system" -- if this is not the case, as in if you use @#pragma pack@ in msvc, then you'll need to "specify the offsets manually":http://groups.google.com/group/ruby-ffi/browse_thread/thread/2294588e96c46a8c
+By default, ffi will assume the structs you mentioned are to be packed "like normal for your system" -- if this is not the case, as in if you use @#pragma pack@ in msvc, then you'll need to specify the struct packing boundary.
 
 <pre><code>
 class CustomPacked < FFI::Struct
- layout :name, :type, 3, # we gave it a custom size
-     :name2, :type, 4 # another custom size, in bytes
+ pack 1  # pack all members on a 1 byte boundary
+ layout :a, :char,
+ layout :b, :int, # starts at offset=1, not offset=4
 </code></pre>
 
 h3. Array of Structs
