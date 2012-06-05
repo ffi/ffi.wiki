@@ -14,7 +14,7 @@ This struct (meant to mirror a C struct), has a single value, named "value", of 
 
 h3. When allocated
 
-When you call @Struct.new@, it allocs an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it.   Memory is "zeroed out" when it is first allocated, unless you pass in your own MemoryPointer or specify it to not clear memory ("additional notes":http://groups.google.com/group/ruby-ffi/browse_thread/thread/509f727c52cb337).  If you pass it a Pointer it basically uses that as its base instead of allocating anything.
+When you call @Struct.new@, it allocs an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it.   Memory is "zeroed out" when it is first allocated, unless you pass in your own Pointer or specify it to not clear memory ("additional notes":http://groups.google.com/group/ruby-ffi/browse_thread/thread/509f727c52cb337).  If you pass it a Pointer it basically uses that as its base instead of allocating anything.
 
 <pre><code>
   # Pass false as a 3rd argument to skip memory initialization
@@ -22,7 +22,7 @@ When you call @Struct.new@, it allocs an "internal bytes" worth of memory right 
   a = SimpleStruct.new pointer
 </code></pre>
 
-Note that you can get the actual address of the struct by using the @#to_ptr@ method, since it is actually a wrapper for its "internal bytes" of memory.
+Note that you can get the actual address of the struct by using the @#pointer@ method.
 
 h3. Casting
 
@@ -91,7 +91,7 @@ or
 
 h3. custom packed structs
 
-By default, ffi will assume the structs you mentioned are to be packed "like normal for your system" -- if this is not the case, as in if you use @#pragma pack@ in msvc, then you'll need to specify the struct packing boundary.
+By default, ffi will assume the structs you mentioned are to be packed "like normal for your system" -- if this is not the case, as in if you use @#pragma pack@ in msvc, or __attribute__((__packed__)) on gcc, then you'll need to specify the struct packing boundary.
 
 <pre><code>
 class CustomPacked < FFI::Struct
@@ -195,10 +195,6 @@ iovs[2][:len]  = ...
 msghdr.msg_iov = iov
 msghdr.msg_iovlen = iovlen
 </pre>
-
-h3. Booleans
-
-Currently if you want to pass a boolean value through a struct, you basically have to use an int or char, set it to something to represent true, something else to represent false, then "re-interpret" this value where needed (like if struct[:boolean] == 0; else; (was positive); end).
 
 h3. Gotchas
 
