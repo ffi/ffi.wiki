@@ -12,7 +12,7 @@ require 'ffi'
 module Hello
   extend FFI::Library
   ffi_lib FFI::Library::LIBC
-  attach_function 'puts', [ :string ], :int
+  attach_function :puts, [ :string ], :int
 end
 
 Hello.puts("Hello, World")
@@ -20,9 +20,7 @@ Hello.puts("Hello, World")
 
 The interesting part above is the `attach_function` call.  It requests that a C function named `puts` which takes a :string argument and returns an :int, be attached to the Hello module.
 
-The `attach_function` method locates the C function in a specific external library, or any library used by the current process (i.e. <tt>libc</tt> in the example).  To use it, you need to supply the name of the function to load, the parameter types the function takes, and the return type of the function. 
-
-Note that windows users will want to add an extra `ffi_lib 'msvcrt'` in there, to get access to the puts method.
+The `attach_function` method locates the C function in a specific external library (i.e. <tt>libc</tt> in the example).  To use it, you need to supply the name of the function to load, the parameter types the function takes, and the return type of the function. 
 
 ## Hello, Windows using FFI
 
@@ -59,9 +57,9 @@ Here below there is a partial list of the types supported by FFI. For a more exh
 * `:string` - C string, NULL terminated.
 * `:pointer` - a C pointer
 
-## Passing unpointered structs to methods
+## Passing structs as value parameters to functions
 
-Assuming you have a C library that looks like this, where the function takes a struct as an argument without a pointer:
+Assuming you have a C library that looks like this, where the function takes a struct as an argument by value:
 
 ````c
 typedef struct _WHAT {
@@ -80,7 +78,7 @@ The resulting FFI wrapper code for the function should look like this:
 class WHAT < FFI::Struct
   layout :d, :int
 end
-attach_function 'doit', [WHAT.by_value], :int
+attach_function 'doit', [ WHAT.by_value ], :int
 ```
 
 [StackOverflow Question Relating to this](http://stackoverflow.com/questions/8982393/how-to-wrap-function-in-ruby-ffi-method-that-takes-struct-as-argument/8990201#8990201)
