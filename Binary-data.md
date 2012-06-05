@@ -18,7 +18,7 @@ If a ruby string contains binary data then you cannot use the following
   attach_function :example_function, [:string], :int
 ```
 
-The reason being that FI converts a ruby string into a C-Style null terminated string, this will cause trouble if your binary data contains a null byte (and chances are that it will).
+The reason being that FFI converts a ruby string into a C-Style null terminated string, this will cause trouble if your binary data contains a null byte (and chances are that it will).
 
 When dealing with binary data most C code will use memory buffers. The following example shows how a file would be read into memory for use in a "convert" function in a C program.
 
