@@ -28,7 +28,6 @@ FFI has a number of useful components. Investing the time to understand FFI's co
 * `FFI::Pointer` - wraps native memory allocated by a third party library. It provides a number of methods for transferring data from unmanaged native memory to Ruby-managed native memory (FFI::MemoryPointer). The native memory wrapped by this class is not freed during garbage collection runs.
 * `FFI::MemoryPointer` - allows for Ruby code to allocate native memory and pass it to non-Ruby libraries. Lifecycle management (allocation and deallocation) are handled by this class, so when it gets garbage collected the native memory is also freed.
 * `FFI::Struct` and `FFI::Union`
-* `FFI::ManagedStruct`
 
 ## <a name="memory"></a>Memory Management
 
@@ -112,13 +111,9 @@ end
 It is possible to use `attach_function` to wrap up `malloc` and `free` for doing memory management completely independently of the Ruby runtime. This is sometimes necessary for libraries that take a memory buffer as an argument and then expect to manage that buffer's lifecycle.
 
 ```ruby
-ruby_buffer = FFI::MemoryPointer.new(1000).write_array_of_int(my_array)
 
 # the call to LibC.malloc will return an instance of FFI::Pointer
 buffer = LibC.malloc 1000
-
-# could probably also call "buffer.put_bytes(0, ruby_buffer)" ???
-LibC.memcpy buffer, ruby_buffer, 1000
-
+buffer.write_array_of_int(my_array)
 SomeLib.function_that_will_manage_buffer(buffer)
 ```
