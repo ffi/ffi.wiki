@@ -45,3 +45,4 @@
 * "rubypython":http://rubypython.rubyforge.org/
 * "ruby-player":https://github.com/flipback/ruby-player
 * "Wrapper for SAP Netweaver RFC SDK":https://github.com/mydoghasworms/nwrfc
+* "OpenCV-FFI":http://github.com/amarburg/opencv-ffi and extensions "OpenCV-FFI-Ext":http://github.com/amarburg/opencv-ffi-ext, "OpenCV-FFI-FAST":http://github.com/amarburg/opencv-ffi-fast
