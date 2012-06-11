@@ -154,8 +154,6 @@ module Win
   attach_function :message_box, :MessageBoxW,
                   [ :pointer, :buffer_in, :buffer_in, :int ], :int
 end
-</pre>
-</notextile>
 
 # MSFT uses UTF-16 little endian and expects double NULL
 # at the end of Unicode strings.
