@@ -151,7 +151,8 @@ module Win
   ffi_lib "user32"
   ffi_convention :stdcall
 
-  attach_function :message_box, :MessageBoxW,
+  # use MessageBoxA if you want to pass it strings with ASCII encoding
+  attach_function :message_box, :MessageBoxW, 
                   [ :pointer, :buffer_in, :buffer_in, :int ], :int
 end
 
