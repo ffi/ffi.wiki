@@ -140,8 +140,9 @@ Note that the param you can pass "through" to the enum call is basically a point
 h3{color:#000099}. Unicode Popup Dialog (MRI 1.9)
 
 This example shows how to use Unicode text from Ruby with the Unicode version of the @MessageBox@ Windows API function.
-<pre>
+
 <notextile>
+<pre>
 require "ffi"
 
 module Win
