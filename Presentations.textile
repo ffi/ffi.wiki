@@ -1,7 +1,11 @@
 h2. MountainWest Rubyconf 2009 - by Jeremy Hinegardner
 
 * "Presentation on slideshare":http://www.slideshare.net/copiousfreetime/ffi-building-cross-engine-ruby-extensions
-* "Confreaks' recording of the presentation":http://mwrc2009.confreaks.com/13-mar-2009-16-10-ffi-jeremy-hinegardner.html
+* "Confreaks' recording of the presentation":http://confreaks.com/videos/54-mwrc2009-ffi
+
+h2. Ruby Conference 2009
+
+* "Confreaks' recording of the presentation":http://confreaks.com/videos/168-rubyconf2009-ffi-creating-cross-engine-gems
 
 h2. RubyKaigi 2009 - John Mettraux
 
