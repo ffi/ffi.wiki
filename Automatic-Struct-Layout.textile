@@ -1,6 +1,6 @@
 This page details how to calculate platform-specific struct layouts.
 
-This technique is "proably no longer needed":http://groups.google.com/group/ruby-ffi/browse_thread/thread/2294588e96c46a8c/198156c4bb3d2ef0#198156c4bb3d2ef0
+This technique is "probably no longer needed":http://groups.google.com/group/ruby-ffi/browse_thread/thread/2294588e96c46a8c/198156c4bb3d2ef0#198156c4bb3d2ef0
 
 h2. The Problem
 
