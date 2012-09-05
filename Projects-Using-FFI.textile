@@ -1,6 +1,6 @@
 * "Gnu Linear Programming Toolkit":http://www.ensta.fr/~diam/ruby/online/pub/
 * "ffi-wiiuse":http://github.com/remogatto/ffi-wiiuse/tree/master/
-* "Nokogiri":http://github.com/tenderlove/nokogiri
+* "Nokogiri":https://github.com/sparklemotion/nokogiri
 * "NiceFFI":http://github.com/jacius/nice-ffi/
 * "Ruby-SDL-FFI":http://github.com/jacius/ruby-sdl-ffi/
 * "Rubygame":http://rubygame.org/
