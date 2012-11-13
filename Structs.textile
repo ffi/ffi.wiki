@@ -52,7 +52,23 @@ Calling <code>cast_to_complex_struct</code> and passing it a blob of memory will
 
 h3. Nested pointers
 
-There's a tutorial on the [[examples]] page that has some nested pointers.
+You can define nested pointers to structs within structs using FFI::Struct's `.ptr` method:
+
+```ruby
+class Struct2 < FFI::Struct
+  layout :age, :int
+end
+
+class Struct1 < FFI::Struct
+  layout :id, :int,
+    :data, Struct2.ptr
+end
+
+# you need to initialize the inner struct, unless a C library does it for you
+struct = Struct1.new
+struct[:data] = Struct2.new
+struct[:data][:age] = 27
+```
 
 h3. Char arrays
 
