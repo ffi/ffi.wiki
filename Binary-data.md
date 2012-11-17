@@ -56,7 +56,7 @@ module ExampleLib
   extend FFI::Library
   ffi_lib "example_lib.so" 
 
-  attach_function, :convert, [:pointer, :uint], :int
+  attach_function :convert, [:pointer, :uint], :int
 end
 ```
 
@@ -67,12 +67,12 @@ module ExampleLib
   extend FFI::Library
   ffi_lib "example_lib.so" 
 
-  attach_function, :convert, [:pointer, :uint], :int
+  attach_function :convert, [:pointer, :uint], :int
 
   # Convert an image
   #
   # data contains the binary data to be converted.
-  self.def convert_image(data)
+  def self.convert_image(data)
     memBuf = FFI::MemoryPointer.new(:char, data.size) # Create a memory pointer sized to the data
     memBuf.put_bytes(0, data)                         # Insert the actual data
     convert(memBuf, data.size)                        # Call the actual C function
