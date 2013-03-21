@@ -36,7 +36,7 @@
 * "pulseaudio-ffi-ruby":https://github.com/saepia/pulseaudio-ffi-ruby
 * "gssapi":https://github.com/zenchild/gssapi
 * "smartcard":https://github.com/costan/smartcard
-* "libspotify-ruby":https://github.com/Burgestrand/libspotify-ruby
+* "spotify":https://github.com/Burgestrand/spotify
 * "alsa-rawmidi":http://github.com/arirusso/alsa-rawmidi
 * "midi-winmm":http://github.com/arirusso/midi-winmm
 * "ffi-coremidi":http://github.com/arirusso/ffi-coremidi
