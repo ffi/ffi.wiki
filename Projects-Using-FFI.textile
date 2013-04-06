@@ -31,6 +31,7 @@
 * "RDF::Raptor":http://github.com/bendiken/rdf-raptor
 * "Dia":http://github.com/robgleeson/dia
 * "hunspell-ffi":https://github.com/ahaller/hunspell-ffi
+* "ffi-hunspell":https://github.com/postmodern/ffi-hunspell#readme
 * "sgc-ruby-cuda":https://github.com/xman/sgc-ruby-cuda
 * "libjack-ffi-ruby":https://github.com/saepia/libjack-ffi-ruby
 * "pulseaudio-ffi-ruby":https://github.com/saepia/pulseaudio-ffi-ruby
