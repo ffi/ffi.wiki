@@ -89,7 +89,7 @@ DWORD WINAPI GetShortPathName(
   attach_function :path_to_8_3, :GetShortPathNameA, [:pointer, :pointer, :uint], :uint
 end
 out = FFI::MemoryPointer.new 256 # bytes
-Win.path_to_8_3("c:\\program files", out, out.length)
+Win.path_to_8_3("c:\\program files", out, out.size)
 p out.get_string # be careful, the path/file you convert to 8.3 must exist or this will be empty
 </pre>
 </notextile>
