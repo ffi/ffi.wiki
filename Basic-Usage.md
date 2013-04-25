@@ -78,7 +78,7 @@ The resulting FFI wrapper code for the function should look like this:
 class WHAT < FFI::Struct
   layout :d, :int
 end
-attach_function 'doit', [ WHAT.by_value ], :int
+attach_function :doit, 'doit', [ WHAT.by_value ], :int
 ```
 
 [StackOverflow Question Relating to this](http://stackoverflow.com/questions/8982393/how-to-wrap-function-in-ruby-ffi-method-that-takes-struct-as-argument/8990201#8990201)
