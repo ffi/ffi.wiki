@@ -1,20 +1,20 @@
-Why should you write your next ruby extension using ruby-ffi? Why should you consider to re-implement some existing standard extensions using ruby-ffi? The sections below aim to give you some good reason to do that.
+Why should you write your next Ruby extension using ruby-ffi? Why should you consider re-implementing an existing standard extension using ruby-ffi? The section below aims to give you some good answers to these questions.
 
-##  A FFI extension doesn't need compilation
+##  An FFI extension doesn't need compilation
 
-You don't need a compiler installed on your system to be able to run FFI extensions.  On linux, you also do not need to install the development  versions of libraries, just the runtime versions.  Of course, the libraries you link against will need to have been compiled at some point, but odds are you won't have had to do it.
+You don't need a compiler installed on your system to be able to run FFI extensions.  Nor do you need to install the development versions of libraries; the runtime versions will do. The libraries you link against will need to have been compiled at some point, of course, but odds are you won't have had to do it.
 
-##  A FFI extension is multi-platform and multi-implementation
+##  An FFI extension is multi-platform and multi-implementation
 
-A FFI extension works without changes on Ruby and JRuby (and on any other ruby VM that supports FFI).
+An FFI extension works without changes on Ruby, JRuby, and any other Ruby VM that supports FFI.
 
-##  A FFI extension is easy to read
+##  An FFI extension is easy to read
 
-Because all the code for an FFI extension is written in Ruby, its as easy to read as any other Ruby code.  There is no need to switch mental modes from C programming  to Ruby programming.
+Because all the code for an FFI extension is written in Ruby, it's as easy to read as any other Ruby code.  There is no need to switch mental modes from C programming to Ruby programming.
 
-##  A FFI extension is easy to write
+##  An FFI extension is easy to write
 
-Writing a Ruby-FFI based extension is easy thanks to an intuitive DSL. For example, the snippet below is all you need to interface with 'puts' function defined in the libc C library:
+Writing a Ruby-FFI based extension is easy thanks to an intuitive DSL. For example, the snippet below is all you need to interface with the 'puts' function defined in the libc C library:
 
 ```ruby
 module Foo
@@ -26,10 +26,10 @@ end
 
 See [[Basic Usage]] for other examples.
 
-## A FFI extension is easy to maintain
+## An FFI extension is easy to maintain
 
-Because a FFI extension is easy to write and easy to read, it is also easy to maintain.
+Because an FFI extension is easy to read and to write, it is also easy to maintain.
 
-## A FFI extension is impervious to changes in ruby internal API 
+## An FFI extension is impervious to changes in the internal Ruby API 
 
-A FFI extension doesn't suffer from changes in ruby internal API for creating extensions.
+An FFI extension isn't broken by changes to the internal Ruby extension API.
