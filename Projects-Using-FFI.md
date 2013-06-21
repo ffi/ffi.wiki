@@ -59,6 +59,7 @@
 * [sane-ffi](https://rubygems.org/gems/sane-ffi)
 * [smi-ffi](https://rubygems.org/gems/smi-ffi)
 * [sqlanywhere-ffi](https://rubygems.org/gems/sqlanywhere-ffi)
+* [roglew](http://rubygems.org/gems/roglew)
 
 ## GitHub
 
