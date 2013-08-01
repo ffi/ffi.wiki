@@ -256,7 +256,7 @@ end
 And here's the application code:
 
 ```ruby
-  obj_ptr2 = MemoryPointer.new :pointer
+  obj_ptr2 = FFI::MemoryPointer.new :pointer
 
   obj_ptr1 = MyLibrary.create_object "foobar"
   obj1 = MyLibrary::SomeObject.new(obj_ptr1) # wrap ruby object around C pointer
@@ -311,7 +311,7 @@ For both normal structs and "memory managed" you can explicitly call #free on th
 There's a potential pitfall when using FFI::ManagedStruct, which is that you may not always _actually_ want to free underlying memory. For instance, in this case we don't want to free the underlying memory:
 
 ```ruby
-  obj_ptr2 = MemoryPointer.new :pointer
+  obj_ptr2 = FFI::MemoryPointer.new :pointer
   nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
   obj2 = MyLibrary::SomeObject.new(obj_ptr2) # wrap ruby object around C pointer
   puts obj2[:name] # => 'foobar'
@@ -356,7 +356,7 @@ begin
   obj1 = MyLibrary::SomeObject.new(obj_ptr1) # NOTE use of managed struct class
   puts obj1[:name] # => 'foobar'
 
-  obj_ptr2 = MemoryPointer.new :pointer
+  obj_ptr2 = FFI::MemoryPointer.new :pointer
   nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
   obj2 = MyLibrary::SomeObjectCast.new(obj_ptr2) # NOTE: use of typecast class
   puts obj2[:name] # => 'foobar'
@@ -431,7 +431,7 @@ MyLibrary::WaggleCallback = Proc.new do |waggled_ptr, waggle_size|
   waggle_size > 10 ? 1 : 0
 end
 
-obj_ptr = MemoryPointer.new :pointer
+obj_ptr = FFI::MemoryPointer.new :pointer
 obj_ptr = create_object("foobar")
 obj = MyLibrary::SomeObject.new obj_ptr
 set_object_waggle_callback(obj.pointer, MyLibrary::WaggleCallback)
