@@ -127,7 +127,7 @@ The function is attached via FFI as follows:
 And here's the same sample usage translated into Ruby code:
 
 ```ruby
-  objptr = MemoryPointer.new :pointer
+  objptr = FFI::MemoryPointer.new :pointer
   nfound = MyLibrary.find_first_match("jimbo", objptr)
   objptr = objptr.get_pointer(0)
   result = calculate_something_else(11.2, objptr)
