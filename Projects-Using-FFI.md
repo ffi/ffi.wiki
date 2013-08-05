@@ -39,6 +39,7 @@
 * [jack-ffi](https://rubygems.org/gems/jack-ffi)
 * [jsmin-ffi](https://rubygems.org/gems/jsmin-ffi)
 * [levenshtein-ffi](https://rubygems.org/gems/levenshtein-ffi)
+* [libnotify](https://rubygems.org/gems/libnotify)
 * [lucy-ffi](https://rubygems.org/gems/lucy-ffi)
 * [lzma-ffi](https://rubygems.org/gems/lzma-ffi)
 * [ngramdistance-ffi](https://rubygems.org/gems/ngramdistance-ffi)
