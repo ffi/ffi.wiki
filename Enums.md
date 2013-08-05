@@ -169,7 +169,7 @@ module Week
      # Convert day to integer before use
      day = Day[day] unless Day.symbols.include? day
      # Now, use day as integer
-    return true if day == Day[:monday]
+    return true if day == Day[:tuesday]
   end
 end
 
