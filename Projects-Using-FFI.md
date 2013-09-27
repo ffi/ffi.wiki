@@ -63,7 +63,7 @@
 * [roglew](http://rubygems.org/gems/roglew)
 
 ## GitHub
-
+* [activevlc](https://github.com/elthariel/activevlc)
 * [alsa-rawmidi](https://github.com/arirusso/alsa-rawmidi)
 * [chipmunk-ffi](https://github.com/shawn42/chipmunk-ffi)
 * [Dia](https://github.com/robgleeson/dia)
