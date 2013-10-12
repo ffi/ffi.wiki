@@ -263,7 +263,7 @@ And here's the application code:
   puts obj1[:name] # => 'foobar'
 
   nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
-  obj2 = MyLibrary::SomeObject.new(obj_ptr2) # wrap ruby object around C pointer
+  obj2 = MyLibrary::SomeObject.new(obj_ptr2.read_pointer()) # wrap ruby object around C pointer
   puts obj2[:name] # => 'foobar'
 
   MyLibrary.free_object(obj1.pointer); # equivalent to free_object(obj_ptr1)
