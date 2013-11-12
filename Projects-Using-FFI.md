@@ -62,6 +62,7 @@
 * [sqlanywhere-ffi](https://rubygems.org/gems/sqlanywhere-ffi)
 * [roglew](http://rubygems.org/gems/roglew)
 * [chromaprint](https://rubygems.org/gems/chromaprint)
+* [rtmidi](http://rubygems.org/gems/rtmidi)
 
 ## GitHub
 * [activevlc](https://github.com/elthariel/activevlc)
@@ -111,3 +112,4 @@
 * [Wrapper for SAP Netweaver RFC SDK](https://github.com/mydoghasworms/nwrfc)
 * [x11 (Xlib wrapper)](https://github.com/meh/ruby-x11)
 * [chromaprint](https://github.com/TMXCredit/chromaprint)
+* [rtmidi](https://github.com/adamjmurray/ruby-rtmidi)
