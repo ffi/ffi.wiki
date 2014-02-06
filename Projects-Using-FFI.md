@@ -20,6 +20,7 @@
 * [ffi-msgpack](https://github.com/postmodern/ffi-msgpack)
 * [ffi-mysql](http://bitbucket.org/lyro/ffi-mysql/src)
 * [ffi-ncurses](https://rubygems.org/gems/ffi-ncurses)
+* [ffi-ogr](https://rubygems.org/gems/ffi-ogr)
 * [ffi-opencl](https://rubygems.org/gems/ffi-opencl)
 * [ffi-opengl](https://rubygems.org/gems/ffi-opengl)
 * [ffi-portaudio](https://rubygems.org/gems/ffi-portaudio)
