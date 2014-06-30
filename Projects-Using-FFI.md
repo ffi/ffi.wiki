@@ -68,6 +68,7 @@
 * [roglew](http://rubygems.org/gems/roglew)
 * [chromaprint](https://rubygems.org/gems/chromaprint)
 * [rtmidi](http://rubygems.org/gems/rtmidi)
+* [yajl-ffi](https://rubygems.org/gems/yajl-ffi)
 
 ## GitHub
 * [activevlc](https://github.com/elthariel/activevlc)
