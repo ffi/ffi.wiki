@@ -2,7 +2,7 @@ h3. an example
 
 This struct (meant to mirror a C struct), has a single value, named "value", of type "double"
 
-<pre>
+```ruby
   class SimpleStruct < FFI::Struct
     layout  :value, :double
   end
@@ -10,17 +10,17 @@ This struct (meant to mirror a C struct), has a single value, named "value", of 
   a = SimpleStruct.new # does a malloc on one of those structs
 
   a[:value] = 32 # sets its internal value to 32
-</pre>
+```
 
 h3. When allocated
 
 When you call @Struct.new@, it allocs an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it.   Memory is "zeroed out" when it is first allocated, unless you pass in your own Pointer or specify it to not clear memory ("additional notes":http://groups.google.com/group/ruby-ffi/browse_thread/thread/509f727c52cb337).  If you pass it a Pointer it basically uses that as its base instead of allocating anything.
 
-<pre><code>
+```ruby
   # Pass false as a 3rd argument to skip memory initialization
   pointer = FFI::MemoryPointer.new :byte, SimpleStruct.size, false
   a = SimpleStruct.new pointer
-</code></pre>
+```
 
 Note that you can get the actual address of the struct by using the @#pointer@ method.
 
@@ -28,7 +28,7 @@ h3. Casting
 
 The same technique can be used to cast a "formless" blob of memory to a struct.
 
-<pre><code>
+```ruby
   class ComplexStruct < FFI::Struct
     layout :context, :pointer,
       :value1, :int32,
@@ -40,15 +40,15 @@ The same technique can be used to cast a "formless" blob of memory to a struct.
   def cast_to_complex_struct pointer
     ComplexStruct.new pointer
   end
-</code></pre>
+```
 
 Calling <code>cast_to_complex_struct</code> and passing it a blob of memory will return a struct object mapped to that memory location. Code can then directly access the struct fields and operate on them.
 
-<pre><code>
+```ruby
   my_struct = cast_to_complex_struct(FFI::MemoryPointer.new :char, ComplexStruct.size)
   my_struct[:value1] = rand(1000)
   my_struct[:value2] = my_struct[:value1] * my_struct[:value3]
-</code></pre>
+```
 
 h3. Nested pointers
 
@@ -72,49 +72,51 @@ struct[:data][:age] = 27
 
 h3. Char arrays
 
-<pre><code>
-
 from C
 
- struct { 
+```c
+struct { 
   uint8 Value; 
   uint8 String[SIZE_OF_ARRAY]; 
- } MyArray_t; 
+} MyArray_t; 
+```
 
 to Ruby
 
- class MyArray_t < FFI::Struct 
+```ruby
+class MyArray_t < FFI::Struct 
   layout  :Value,  :uint8, 
          :String, [:uint8, SIZE_OF_ARRAY] 
 end 
 
-use via:
+# use via:
 my_array_struct[:String].to_ptr.read_string 
-</code></pre>
+```
 
 Set them like
 
-<pre>
+```ruby
  a = MyArray_t.new
  a[:String][0] = 33 # set a single byte within the struct
-</pre>
+```
 
 or
 
-<pre>
+```ruby
  a[:String].to_ptr.put_string(0, "foo")
-</pre>
+```
 
 h3. custom packed structs
 
 By default, ffi will assume the structs you mentioned are to be packed "like normal for your system" -- if this is not the case, as in if you use @#pragma pack@ in msvc, or __attribute__((__packed__)) on gcc, then you'll need to specify the struct packing boundary.
 
-<pre><code>
+```ruby
 class CustomPacked < FFI::Struct
- pack 1  # pack all members on a 1 byte boundary
- layout :a, :char,
-        :b, :int, # starts at offset=1, not offset=4
-</code></pre>
+  pack 1  # pack all members on a 1 byte boundary
+  layout :a, :char,
+         :b, :int, # starts at offset=1, not offset=4
+end
+```
 
 h3. Array of Structs
 
@@ -124,7 +126,7 @@ Here is an example of a parent struct that contains an array of structs, and eac
 
 From c:
 
-<pre><code>
+```c
  // parent struct contains an array of child structs in *val
  typedef struct {
     uint len;
@@ -139,11 +141,11 @@ From c:
 	 int idata;  // int data
 	 } u;
     } F_TextItemT;
-</code></pre>
+```
 
 In Ruby the structs and union look like this:
 
-<pre><code>
+```ruby
   class FTextItemU < FFI::Union
     layout :sdata, :string,
     :idata, :int
@@ -159,11 +161,11 @@ In Ruby the structs and union look like this:
     layout :len, :uint,
       :val, :pointer
   end
-</code></pre>
+```
 
 This code accesses members of the array using FFI::Pointer# by stepping through the array at increments of the struct size:
 
-<pre><code>
+```ruby
 tis = FM.FApiGetText(docid, flowid, (FM.FTIString | FM.FTILineEnd));
 # Traverse text items and print strings and line ends.
  0.upto(tis[:len]-1)  do |i|
@@ -172,24 +174,24 @@ tis = FM.FApiGetText(docid, flowid, (FM.FTIString | FM.FTILineEnd));
      puts s[:u][:sdata]
    end
  end
-</code></pre>
+```
 
 Alternatively, you can use Pointer.new() to create a new pointer with a different type_size (the size used to step
 along it using the [] method).
 
 e.g.
 
-<pre><code>
+```ruby
  val_array = FFI::Pointer.new(FM::FTextItemT, tis[:val])
  0.upto(tis[:len]) do |i|
     s = FM::FTextItemT.new(val_array[i])
     # do stuff with s struct here
  end
-</code></pre>
+```
 
 If you need to pass an array of structs to a function, you can use the same approach: first pre-allocate some memory for the array, and then step through it. If you wish, you can create an array of Ruby objects, each of which points to the correct place in the underlying storage. The following example uses struct iovec as used by sendmsg(2) and recvmsg(2)
 
-<pre>
+```ruby
 class IOVec < FFI::Struct
   layout :base, :pointer,
          :len, :size_t
@@ -210,7 +212,7 @@ iovs[2][:len]  = ...
 
 msghdr.msg_iov = iov
 msghdr.msg_iovlen = iovlen
-</pre>
+```
 
 h3. Gotchas
 
