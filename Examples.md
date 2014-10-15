@@ -248,7 +248,7 @@ module MyLibrary
   class SomeObject < FFI::Struct
     layout :next,  :pointer,
            :name,  :string,
-           :value, :double,
+           :value, :double
   end
 end
 ```
