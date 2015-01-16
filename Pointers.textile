@@ -15,7 +15,7 @@ Some situations will require allocating native memory and handing off that buffe
 
 Wrap libc and use its malloc and free functions to allocate and free native memory.
 
-<pre><code>
+```ruby
 module LibC
   extend FFI::Library
   ffi_lib FFI::Library::LIBC
@@ -32,11 +32,11 @@ module LibC
   attach_function :bcopy, [:pointer, :pointer, :size_t], :void
   
 end # module LibC
-</code></pre>  
+```
 
 In the ruby code, calls to these functions will return FFI::Pointers. Use the methods defined on FFI::Pointer to move data from ruby memory to native memory.
 
-<pre><code>
+```ruby
 foo = "a ruby string"
 bar = 3.14159
 baz = [1, 2, 3, 4, 5]
@@ -51,7 +51,7 @@ buffer2.write_float bar
 # meaning you can't mix ints, floats, strings, etc.
 buffer3 = LibC.malloc(baz.first.size * baz.size)
 buffer3.write_array_of_int baz
-</code></pre>
+```
 
 h3. MemoryPointer
 
@@ -61,12 +61,12 @@ The MemoryPointer constructor takes 3 arguments: @size@, @count@ and @clear@. Th
 
 The block form of MemoryPointer is also useful for automatically freeing the pointer when finished.
 
-<pre><code>
+```ruby
 FFI::MemoryPointer.new(:int, baz.size) do |p|
   p.write_array_of_int(baz)
   C.DoSomethingWithArrayOfInt(p)
 end
-</code></pre>
+```
 
 h4. String pointer
 
