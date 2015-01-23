@@ -54,10 +54,10 @@ There may be situations where the callback function is another C function in the
   callback :completion_function, [:pointer, :long, :uint8], :void
   attach_function :do_work, [:pointer, :completion_function], :int
 
-  Worker = attach_function :worker, [:pointer, :long, :uint8], :void
+  Completer = attach_function :completer, [:pointer, :long, :uint8], :void
 end
 
-LibWrap.do_work(..., LibWrap::Worker)
+LibWrap.do_work(..., LibWrap::Completer)
 </pre></code>
 
 h3. GIL
