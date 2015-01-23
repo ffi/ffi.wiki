@@ -50,6 +50,21 @@ You can save a little work and gain a little flexibility by defining your callba
   LibWrap.do_work( ..., LibWrap::Callback )
 </code></pre>
 
+h3. C callback
+
+There may be situations where the callback function is another C function in the library.  You can do that by saving the return value of @attach_function@, which is an FFI::VariadicInvoker, and passing it as the function pointer argument:
+
+<pre><code>
+module LibWrap
+  extend FFI::Library
+  ffi_lib "some_lib.so"
+  Worker = attach_function :worker, [:pointer, :long, :uint8], :void
+  attach_function :do_work, [:pointer, :pointer], :void
+end
+
+LibWrap.do_work(..., LibWrap::Worker)
+</pre></code>
+
 h3. GIL
 
 There may be situations where the callback function is another C function in the library. In this case it may not make any sense to retain the Ruby GIL when there is no need to protect the Ruby runtime from a thread race. Releasing the GIL will allow the Ruby runtime to (potentially) schedule another thread to run and complete more work. Luckily, FFI::Function allows us to optionally release the GIL by marking the callback as blocking. This setting only affects Ruby-to-native calls; it has no effect for native-to-Ruby calls.
