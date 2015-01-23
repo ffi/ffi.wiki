@@ -1,12 +1,12 @@
 h2. Configuration
 
-Let's assume we have a C API that allows for callbacks either into another C function or back into Ruby.
+Let's assume we have a C API that allows for callbacks by taking a function pointer argument:
 
-<pre><code>  void callback_func(char *buffer, long count, unsigned char code);
-  int do_work(char *buffer, void *completion_callback);
+<pre><code>typedef void completion_function(char *buffer, long count, unsigned char code);
+int do_work(char *buffer, completion_function *);
 </code></pre>
 
-FFI supports the mapping of Ruby closures (Proc, lambda) to C functions. In our wrapping module, we have two choices for setting up the callback.
+FFI supports the mapping of Ruby closures (Proc, lambda) to C function pointers, and it also supports passing in a function pointer to another C function.
 
 h3. Proc callback
 
