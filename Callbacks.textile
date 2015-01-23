@@ -31,7 +31,7 @@ Upon execution of the callback by the C API, the FFI library unwraps the Proc to
 
 h3. FFI::Function
 
-You can save a little work and gain a little flexibility by defining your callback as an "FFI::Function":http://ffi.github.com/api/FFI/Function.html directly. Check the "rdoc page":http://www.rubydoc.info/github/ffi/ffi/FFI/Function for a complete description.
+You can save a little work and gain a little flexibility by defining your callback as an "FFI::Function":http://www.rubydoc.info/github/ffi/ffi/FFI/Function directly. Check the "rdoc page":http://www.rubydoc.info/github/ffi/ffi/FFI/Function for a complete description.
 
 <pre><code>module LibWrap
   extend FFI::Library
