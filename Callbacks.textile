@@ -2,8 +2,7 @@ h2. Configuration
 
 Let's assume we have a C API that allows for callbacks either into another C function or back into Ruby.
 
-<pre><code>
-  void callback_func(char *buffer, long count, unsigned char code);
+<pre><code>  void callback_func(char *buffer, long count, unsigned char code);
   int do_work(char *buffer, void *completion_callback);
 </code></pre>
 
@@ -13,20 +12,19 @@ h3. Proc callback
 
 The simplest way to define a callback is by using a Proc to create an anonymous function. In the example given below, the callback is assigned to a constant @Callback@ so that we never need worry about the garbage collector removing it.
 
-<pre><code>
-  module LibWrap
-    extend FFI::Library
-    ffi_lib "some_lib.so"
+<pre><code>module LibWrap
+  extend FFI::Library
+  ffi_lib "some_lib.so"
 
-    callback :completion_function, [:pointer, :long, :uint8], :void
-    attach_function :do_work, [:pointer, :completion_function], :int
+  callback :completion_function, [:pointer, :long, :uint8], :void
+  attach_function :do_work, [:pointer, :completion_function], :int
 
-    Callback = Proc.new do |buf_ptr, count, code|
-      # finish up
-    end
+  Callback = Proc.new do |buf_ptr, count, code|
+    # finish up
   end
+end
 
-  LibWrap.do_work( ..., LibWrap::Callback )
+LibWrap.do_work( ..., LibWrap::Callback )
 </code></pre>
 
 Upon execution of the callback by the C API, the FFI library unwraps the Proc to see if an "FFI::Function":http://ffi.github.com/api/FFI/Function.html has been allocated for it. If it finds one, it invokes the FFI::Function immediately. If no "FFI::Function":http://ffi.github.com/api/FFI/Function.html is found, it allocates an "FFI::Function":http://ffi.github.com/api/FFI/Function.html and invokes it.
@@ -35,27 +33,25 @@ h3. FFI::Function
 
 You can save a little work and gain a little flexibility by defining your callback as an "FFI::Function":http://ffi.github.com/api/FFI/Function.html directly. Check the "rdoc page":http://ffi.github.com/api/FFI/Function.html for a complete description.
 
-<pre><code>
-  module LibWrap
-    extend FFI::Library
-    ffi_lib "some_lib.so"
+<pre><code>module LibWrap
+  extend FFI::Library
+  ffi_lib "some_lib.so"
 
-    attach_function :do_work, [:pointer, :pointer], :int
+  attach_function :do_work, [:pointer, :pointer], :int
 
-    Callback = FFI::Function.new(:void, [:pointer, :long, :uint8]) do |buf_ptr, count, code|
-      # finish up
-    end
+  Callback = FFI::Function.new(:void, [:pointer, :long, :uint8]) do |buf_ptr, count, code|
+    # finish up
   end
+end
 
-  LibWrap.do_work( ..., LibWrap::Callback )
+LibWrap.do_work( ..., LibWrap::Callback )
 </code></pre>
 
 h3. C callback
 
 There may be situations where the callback function is another C function in the library.  You can do that by saving the return value of @attach_function@, which is an FFI::VariadicInvoker, and passing it as the function pointer argument:
 
-<pre><code>
-module LibWrap
+<pre><code>module LibWrap
   extend FFI::Library
   ffi_lib "some_lib.so"
   Worker = attach_function :worker, [:pointer, :long, :uint8], :void
@@ -71,18 +67,17 @@ There may be situations where the callback function is another C function in the
 
 When using a Proc @callback@ setup, the GIL is *always* retained. 
 
-<pre><code>
-  module LibWrap
-    extend FFI::Library
-    ffi_lib "some_lib.so"
+<pre><code>module LibWrap
+  extend FFI::Library
+  ffi_lib "some_lib.so"
 
-    attach_function :do_work, [:pointer, :pointer], :int
+  attach_function :do_work, [:pointer, :pointer], :int
 
-    Callback = FFI::Function.new(:void, [:pointer, :long, :uint8], 
-                                 :blocking => true) do |buf_ptr, count, code|
-      # finish up
-    end
+  Callback = FFI::Function.new(:void, [:pointer, :long, :uint8], 
+                               :blocking => true) do |buf_ptr, count, code|
+    # finish up
   end
+end
 </code></pre>
 
 Looking at the code path for each kind of setup can shed some light on what's happening under the covers.
