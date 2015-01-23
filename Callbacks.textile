@@ -24,7 +24,7 @@ The simplest way to define a callback is by using a Proc to create an anonymous 
   end
 end
 
-LibWrap.do_work( ..., LibWrap::Callback )
+LibWrap.do_work(..., LibWrap::Callback)
 </code></pre>
 
 Upon execution of the callback by the C API, the FFI library unwraps the Proc to see if an "FFI::Function":http://ffi.github.com/api/FFI/Function.html has been allocated for it. If it finds one, it invokes the FFI::Function immediately. If no "FFI::Function":http://ffi.github.com/api/FFI/Function.html is found, it allocates an "FFI::Function":http://ffi.github.com/api/FFI/Function.html and invokes it.
