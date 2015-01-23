@@ -13,7 +13,6 @@ The simplest way to define a callback is by using a Proc to create an anonymous 
 <pre><code>module LibWrap
   extend FFI::Library
   ffi_lib "some_lib.so"
-
   callback :completion_function, [:pointer, :long, :uint8], :void
   attach_function :do_work, [:pointer, :completion_function], :int
 
@@ -34,8 +33,8 @@ You can save a little work and gain a little flexibility by defining your callba
 <pre><code>module LibWrap
   extend FFI::Library
   ffi_lib "some_lib.so"
-
-  attach_function :do_work, [:pointer, :pointer], :int
+  callback :completion_function, [:pointer, :long, :uint8], :void
+  attach_function :do_work, [:pointer, :completion_function], :int
 
   Callback = FFI::Function.new(:void, [:pointer, :long, :uint8]) do |buf_ptr, count, code|
     # finish up
@@ -52,8 +51,10 @@ There may be situations where the callback function is another C function in the
 <pre><code>module LibWrap
   extend FFI::Library
   ffi_lib "some_lib.so"
+  callback :completion_function, [:pointer, :long, :uint8], :void
+  attach_function :do_work, [:pointer, :completion_function], :int
+
   Worker = attach_function :worker, [:pointer, :long, :uint8], :void
-  attach_function :do_work, [:pointer, :pointer], :void
 end
 
 LibWrap.do_work(..., LibWrap::Worker)
