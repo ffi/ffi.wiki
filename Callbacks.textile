@@ -46,7 +46,10 @@ LibWrap.do_work(..., LibWrap::Callback)
 
 h3. C callback
 
-There may be situations where the callback function is another C function in the library.  You can do that by saving the return value of @attach_function@, which is an FFI::VariadicInvoker, and passing it as the function pointer argument:
+There may be situations where the callback function is another C function in the library.  There are two ways to get a Ruby object representing the C function so that it can be passed as a function pointer argument:
+
+* You can save the return value of @attach_function@, which is an FFI::VariadicInvoker or FFI::Function.
+* You can call FFI::Library#ffi_libraries to get an array of FFI::DynamicLibrary objects representing native libraries, choose the correct one, and then call FFI::DynamicLibrary#find_function to get a FFI::Symbol representing the function.  This is more complicated but might be appropriate if you are using an FFI wrapper written by someone else and it is not easy to modify it.
 
 <pre><code>module LibWrap
   extend FFI::Library
@@ -58,6 +61,8 @@ There may be situations where the callback function is another C function in the
 end
 
 LibWrap.do_work(..., LibWrap::Completer)
+
+LibWrap.do_work(..., LibWrap.ffi_libraries[0].find_function('completer'))
 </pre></code>
 
 h3. GIL
