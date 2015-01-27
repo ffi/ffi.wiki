@@ -70,6 +70,27 @@ struct[:data] = Struct2.new
 struct[:data][:age] = 27
 ```
 
+h3. Pointers to Functions
+
+Some libraries have factory functions that return structures containing pointers to other functions in the library. Instead of modeling these pointers using the normal @:pointer@ type, you can simply create an anonymous callback type using the @callback()@ method.
+
+```ruby
+class FunctionTable < FFI::Struct
+  layout :function1, callback([:pointer, :int], :void)  # A pointer to a function that takes a pointer and an integer
+end
+
+attach_function :factory, [], :FunctionTable.by_ref
+```
+
+Then, once the factory function has filled in the pointers, you can call them using the regular @call()@ method.
+
+```ruby
+vtable = factory()        # Creates and returns a new structure
+
+# Call the function that the library provided
+vtable[:function1].call(my_pointer, my_integer)
+```
+
 h3. Char arrays
 
 from C
