@@ -59,6 +59,7 @@
 * [rinku-ffi](https://rubygems.org/gems/rinku-ffi)
 * [rio-ffi](https://rubygems.org/gems/rio-ffi)
 * [rltk](https://rubygems.org/gems/rltk)
+* [ropencv](https://rubygems.org/gems/ropencv)
 * [rrd-ffi](https://github.com/morellon/rrd-ffi)
 * [ruby-sdl-ffi](https://github.com/rubygame/ruby-sdl-ffi/)
 * [ruby-tls](https://github.com/cotag/ruby-tls)
@@ -69,6 +70,7 @@
 * [chromaprint](https://rubygems.org/gems/chromaprint)
 * [rtmidi](http://rubygems.org/gems/rtmidi)
 * [yajl-ffi](https://rubygems.org/gems/yajl-ffi)
+
 
 ## GitHub
 * [activevlc](https://github.com/elthariel/activevlc)
@@ -99,6 +101,7 @@
 * [ragweed (Scriptable Win32/Linux/OSX debugger)](https://github.com/tduehr/ragweed)
 * [RDF::Raptor](https://github.com/bendiken/rdf-raptor)
 * [RLTK](https://github.com/chriswailes/rltk)
+* [ropencv](https://github.com/d-alex/ropencv)
 * [rrd-ffi](https://github.com/morellon/rrd-ffi)
 * [Rubygame](http://rubygame.org/)
 * [ruby-gsl-ng](https://github.com/v01d/ruby-gsl-ng)
