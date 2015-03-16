@@ -40,7 +40,7 @@ rc = HelloWin.message_box nil, 'Hello Windows!', 'FFI on Windows', 1
 puts "Return code: #{rc}" 
 ```
 
-Using the Windows API is almost as easy as the previous example.  Typically you need to tell FFI what Windows library to search via the `ffi_lib` method and tell FFI to use the [stdcall](http://en.wikipedia.org/wiki/Stdcall calling) convention used by the Windows API.  The `ffi_convention` method tells FFI what calling convention to use.
+Using the Windows API is almost as easy as the previous example.  Typically you need to tell FFI what Windows library to search via the `ffi_lib` method and tell FFI to use the [stdcall](https://en.wikipedia.org/wiki/X86_calling_conventions#stdcall) convention used by the Windows API.  The `ffi_convention` method tells FFI what calling convention to use.
 
 You also need to ensure that you attach the correctly named function to your Ruby module.  For all functions that take string arguments, the Windows API provides "short name" macros that expand to function names with a suffix indicating ASCII or Unicode.  ANSI versions are suffixed with a "A", and Unicode versions are suffixed with a "W".
 
