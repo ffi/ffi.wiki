@@ -99,7 +99,7 @@
 * [OpenCV-FFI](https://github.com/amarburg/opencv-ffi) and extensions [OpenCV-FFI-Ext](http://github.com/amarburg/opencv-ffi-ext), [OpenCV-FFI-FAST](http://github.com/amarburg/opencv-ffi-fast)
 * [pulseaudio-ffi-ruby](https://github.com/saepia/pulseaudio-ffi-ruby)
 * [ragweed (Scriptable Win32/Linux/OSX debugger)](https://github.com/tduehr/ragweed)
-* [RDF::Raptor](https://github.com/bendiken/rdf-raptor)
+* [RDF::Raptor](https://github.com/ruby-rdf/rdf-raptor)
 * [RLTK](https://github.com/chriswailes/rltk)
 * [ropencv](https://github.com/d-alex/ropencv)
 * [rrd-ffi](https://github.com/morellon/rrd-ffi)
