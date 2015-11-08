@@ -64,6 +64,7 @@
 * [rrd-ffi](https://github.com/morellon/rrd-ffi)
 * [ruby-sdl-ffi](https://github.com/rubygame/ruby-sdl-ffi/)
 * [ruby-tls](https://github.com/cotag/ruby-tls)
+* [ruby-xz](https://rubygems.org/gems/ruby-xz)
 * [sane-ffi](https://rubygems.org/gems/sane-ffi)
 * [smi-ffi](https://rubygems.org/gems/smi-ffi)
 * [sqlanywhere-ffi](https://rubygems.org/gems/sqlanywhere-ffi)
