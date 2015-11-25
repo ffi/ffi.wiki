@@ -14,8 +14,9 @@ h1. Help
 * [[Loading Libraries]] - Tips on using `ffi_lib`.
 * [[Enums]] - Using enums with FFI
 * [[Structs]] - Using structs with FFI
+* [[Pointers]] - Using pointers (including Strings) with FFI
 * [[Types]] - A list of the supported types (like @:int@, etc.)
-* [[Binary Data]] - Handling binary data with FFI
+* [[Binary Data]] - Handling binary data (e.g. Ruby Strings of Encoding::BINARY) with FFI
 
 h1. Initiatives
 
