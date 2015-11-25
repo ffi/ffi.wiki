@@ -1,43 +1,53 @@
 This page contains a canonical list of type symbols recognized by <tt>attach_function</tt> and <tt>Struct#layout</tt>
 
-h2. Types 
+h2. Types
 
-* @:char@ - 8-bit character
-* @:uchar@ - 8-bit unsigned character
-* @:int8@ - 8-bit signed integer
-* @:uint8@ - 8-bit unsigned integer
-* @:short@ - 16-bit signed integer
-* @:ushort@ - 16-bit unsigned integer
-* @:int16@ - 16-bit signed integer
-* @:uint16@ - 16-bit unsigned integer
-* @:int@ - 32-bit signed integer
-* @:uint@ - 32-bit unsigned integer
-* @:int32@ - 32-bit signed integer
-* @:uint32@ - 32-bit unsigned integer
-* @:long@ - <tt>long int</tt> - platform-specific size [1]
-* @:ulong@ - <tt>unsigned long int</tt> - platform-specific size
-* @:int64@ - 64-bit signed integer
-* @:uint64@ - 64-bit unsigned integer
-* @:long_long@ - 64-bit signed integer
-* @:ulong_long@ - 64-bit unsigned integer
-* @:float@ - 32-bit floating point
-* @:double@ - 64-bit floating point (double-precision)
-* @:pointer@ - pointer - platform-specific size
-* @:string@ - C-style (NULL-terminated) character string. NOTE: If the function modifies the string buffer use @:pointer@ instead. That is, @:string@ should be considered to be @const char *@. (In fact, MRI will let you modify a @:string@ in place, but jruby will not, so this usage is not portable)
-* @:bool@ - (?? 1 byte in C++)
-* @:size_t@ - size_t from stddef.h - platform-dependent size
-* @:in_addr_t@ - 32-bit address in network byte order _(FFI >= 1.0.8)_
-* @:in_port_t@ - 16-bit port in network byte order _(FFI >= 1.0.8)_
-* [[Enums]] - You can use an enum group (or its symbol) as a type
+The following types can be used as arguments and return types:
+
+|_.Symbol|_.Description|_.Expected/returned type from FFI|_.Notes|
+|@:char@|8-bit character|Integer||
+|@:uchar@|8-bit unsigned character|Integer||
+|@:int8@|8-bit signed integer|Integer||
+|@:uint8@|8-bit unsigned integer|Integer||
+|@:short@|16-bit signed integer|Integer||
+|@:ushort@|16-bit unsigned integer|Integer||
+|@:int16@|16-bit signed integer|Integer||
+|@:uint16@|16-bit unsigned integer|Integer||
+|@:int@|signed integer |Integer|platform specific size|
+|@:uint@|unsigned integer |Integer|platform specific size|
+|@:int32@|32-bit signed integer|Integer||
+|@:uint32@|32-bit unsigned integer|Integer||
+|@:long@|<tt>long int</tt>|Integer|platform-specific size|
+|@:ulong@|<tt>unsigned long int</tt>|Integer|platform-specific size|
+|@:int64@|64-bit signed integer|Integer||
+|@:uint64@|64-bit unsigned integer|Integer||
+|@:long_long@|64-bit signed integer|Integer||
+|@:ulong_long@|64-bit unsigned integer|Integer||
+|@:float@|32-bit floating point|Integer||
+|@:double@|64-bit floating point (double-precision)|Integer||
+|@:pointer@|pointer|Integer|platform-specific size|
+|@:string@| C-style (NULL-terminated) character string.|String|If the function modifies the string buffer use @:pointer@ instead. That is, @:string@ should be considered to be @const char *@. (In fact, MRI will let you modify a @:string@ in place, but JRuby will not, so this usage is not portable)|
+|@:bool@|boolean|@true@/@false@||
+|@:size_t@|@size_t@ from stddef.h|platform-dependent size|
+|@:in_addr_t@|32-bit address in network byte order|Integer|_(FFI >= 1.0.8)_|
+|@:in_port_t@|16-bit port in network byte order|Integer|_(FFI >= 1.0.8)_|
+|[[Enums]]|your own custom enum group (or its symbol) as a type|Symbol/Integer||
 
 For function return type only:
-* @:void@ - For functions that return nothing (return type <tt>void</tt>).
+
+|_.Symbol|_.Description|_.Returned type from FFI|_.Notes|
+|@:void@|return type @void@|Pointer|for functions that return nothing|
+|@:strptr@|Ruby String and a Pointer to C memory|Array (e.g. @["foo", ptr]@)|useful to free the memory from within Ruby|
 
 For function argument type only:
-* @:buffer_in@ - Similar to @:pointer@, but optimized for Buffers that the function can only read (not write).
-* @:buffer_out@ - Similar to @:pointer@, but optimized for Buffers that the function can only write (not read).
-* @:buffer_inout@ - Similar to @:pointer@, but may be optimized for Buffers.
-* @:varargs@ - see [[examples]] for an example
+
+|_.Symbol|_.Description|_.Expected by FFI|_.Notes|
+|@:buffer_in@|Similar to @:pointer@, but optimized for Buffers that the function can only read (not write).|Pointer||
+|@:buffer_out@|Similar to @:pointer@, but optimized for Buffers that the function can only write (not read).|Pointer||
+|@:buffer_inout@|Similar to @:pointer@, but may be optimized for Buffers.|Pointer||
+|@:varargs@|variadic arguments|anything|see [[examples]]|
+
+h3. More Types
 
 Apparently there are "most types":http://github.com/ffi/ffi/issues#issue/24 available as well. For a full list see @lib/ffi/platform/<your platform>/types.conf@ _(FFI >= 1.0.8)_
 
