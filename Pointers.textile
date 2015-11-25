@@ -161,7 +161,7 @@ end
 
 As you can see, we're not explicitly freeing the pointer here. There's no need to manually free it here. It'll be freed as soon as p_input goes out of scope and is GC'd.
 
-h4. Fresh Strings
+h5. Fresh Strings
 
 If you want to access the memory as a String (every time), you can use @:strptr@ as a convenience:
 
