@@ -1,26 +1,39 @@
-Consider the following ruby code. 
+Consider the following Ruby code:
 
 ```ruby
 string1 = "Hello world"
-string2 = File.open("data.txt", "r").read
-string3 = File.open("image.jpg","rb").read
+string2 = File.read("data.txt", "r")
+string3 = File.read("image.jpg", "rb")
 ```
 
-Every string variable has a class of String yet the data stored in string3 is binary image data rather than text data. 
+All three string variable are of class String, yet the data stored in `string3`
+is binary image data rather than text data.
 
-At the Ruby level we not not care about this because Ruby abstracts that all away however when using FFI how to pass this data to and from C libraries suddenly becomes very important. 
+Check it for yourself using the `String#encoding` method. `string1` uses the
+`__ENCODING__` of the source file, which is most likely `Encoding::UTF_8`.
+`string2` uses the `Encoding::default_external` encoding, which is most likely
+`Encoding::UTF_8` as well. But `string3` uses `Encoding::ASCII_8BIT` (a.k.a.
+Encoding::BINARY).
+
+At the Ruby level we not not care about this because Ruby abstracts that all
+away. However, when using FFI, how to pass this data to and from C libraries
+suddenly becomes very important.
 
 ## Passing binary data
 
-If a ruby string contains binary data then you cannot use the following 
+If a Ruby string contains binary data, then you cannot use the following:
 
 ```ruby
   attach_function :example_function, [:string], :int
 ```
 
-The reason being that FFI converts a ruby string into a C-Style null terminated string, this will cause trouble if your binary data contains a null byte (and chances are that it will).
+The reason being that FFI converts a Ruby string into a C style
+(null-terminated) string. This will cause trouble if your binary data contains
+a null byte (and chances are that it will).
 
-When dealing with binary data most C code will use memory buffers. The following example shows how a file would be read into memory for use in a "convert" function in a C program.
+When dealing with binary data, most C code will use memory buffers. The
+following example shows how a file would be read into memory for use in a
+`convert()` function in a C program:
 
 ```c
   char                *inputName = "cat.jpg";
@@ -38,7 +51,7 @@ When dealing with binary data most C code will use memory buffers. The following
   
   // Return to the beginning of the file and set the buffer size
   fseek(inputFile, 0, SEEK_SET);
-  picBuf = new unsigned char[picBufSize]
+  picBuf = malloc(picBufSize * sizeof(unsigned char));
 
   // Read the data and close the file
   fread(picBuf, 1, picBufSize, inputFile)
@@ -47,9 +60,14 @@ When dealing with binary data most C code will use memory buffers. The following
   // Now do something with the picBuf
   // The signature for this function is int convert(void *picBuf, unsigned int picBufSize);
   result = convert(picBuf, picBufSize)
+
+  // ...
+
+  free(picBuf);
 ```
 
-If we want to use the convert function from FFI then we will need to pass in the binary data directly. To do this we need to do the following
+If we want to use the `convert()` function from FFI, then we will need to pass
+in the binary data directly. To do this, we need to do the following:
 
 ```ruby
 module ExampleLib
@@ -60,7 +78,10 @@ module ExampleLib
 end
 ```
 
-We need to pass in a pointer to the beginning of the memory and the size of the allocation.
+As you can see, we've attached the function `convert()` with a `:pointer` argument.
+
+Now we need to pass in a pointer to the beginning of the memory and the size of
+the allocation. We can do this as follows:
 
 ```ruby
 module ExampleLib
@@ -73,14 +94,15 @@ module ExampleLib
   #
   # data contains the binary data to be converted.
   def self.convert_image(data)
-    memBuf = FFI::MemoryPointer.new(:char, data.size) # Create a memory pointer sized to the data
-    memBuf.put_bytes(0, data)                         # Insert the actual data
-    convert(memBuf, data.size)                        # Call the actual C function
+    memBuf = FFI::MemoryPointer.new(:char, data.bytesize) # Allocate memory sized to the data
+    memBuf.put_bytes(0, data)                             # Insert the data
+    convert(memBuf, data.size)                            # Call the C function
   end
 end
 
-data = File.open("cat.jpg","rb").read
+data = File.read("cat.jpg", "rb")
 ExampleLib.convert_image(data)
 ```
 
-Note that because this is binary data `put_bytes` must be used.
+Note that, because this is binary data (possibly containing null bytes),
+`MemoryPointer#put_bytes` must be used instead of `MemoryPointer#put_string`.
