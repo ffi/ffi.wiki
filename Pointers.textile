@@ -1,19 +1,16 @@
-Traditionally with pointers you'll have a method, like <code>attach_function :GetForeGroundWindow, [  ], :pointer</code>
-What this returns to you is a pointer that, probably, some other library is managing.  You don't need to release this pointer or anything.
+Traditionally with pointers you'll have a method, like <code>attach_function :GetForegroundWindow, [  ], :pointer</code> What this returns to you is a pointer that, probably, some other library is managing.  You don't need to release this pointer or anything.
 
-To create your own pointer, do something like <code>ptr = MemoryPointer.new(4) # 4 bytes worth of memory</code>
-It will be freed when it is GC'ed or you call free.
+To create your own pointer, do something like <code>ptr = MemoryPointer.new(4) 4 bytes worth of memory</code> It will be freed when it is GC'ed or you call @#free@.
 
-<code>ptr.address</code> is the address it points at.
-To copy some other pointer, it's <code>another_ptr = ptr</code>
+<code>ptr.address</code> is the address it points at.  To copy some other pointer, it's <code>another_ptr = ptr</code>
 
-A pointer is merely a Fixnum that holds a native memory address, so there is no need to do anything special to "copy" a pointer - just assign it to a like you would any other  Fixnum.  Think of "Pointer" as "fixnum with methods to read/write the native memory at the address".
+A pointer is merely a Fixnum that holds a native memory address. Think of "Pointer" as "fixnum with methods to read/write the native memory at the address".
 
 h3. Handing off memory to external libraries
 
 Some situations will require allocating native memory and handing off that buffer to an external library. The external library then handles the lifecycle of that buffer including eventually freeing it.
 
-Wrap libc and use its malloc and free functions to allocate and free native memory.
+Wrap libc and use its @malloc()@ and @free()@ functions to allocate and free native memory.
 
 ```ruby
 module LibC
@@ -34,10 +31,10 @@ module LibC
 end # module LibC
 ```
 
-In the ruby code, calls to these functions will return FFI::Pointers. Use the methods defined on FFI::Pointer to move data from ruby memory to native memory.
+In the Ruby code, calls to these functions will return instances of @FFI::Pointer@. Use the methods defined on @FFI::Pointer@ to move data from Ruby memory to native memory.
 
 ```ruby
-foo = "a ruby string"
+foo = "a Ruby string"
 bar = 3.14159
 baz = [1, 2, 3, 4, 5]
 
@@ -57,11 +54,12 @@ h3. MemoryPointer
 
 The @FFI::MemoryPointer@ class allocates native memory with automatic garbage collection as a sweetener. When a MemoryPointer goes out of scope, the memory is freed up as part of the garbage collection process.
 
-The MemoryPointer constructor takes 3 arguments: @size@, @count@ and @clear@. The @size@ argument is a "symbol type":http://wiki.github.com/ffi/ffi/types that determines the number of bytes to allocate. The @size@ argument can also be any object that responds to @size@ in which case it will allocate that specific number of bytes. The @count@ argument is a multiplier for size; it will allocate @size * count@ bytes of memory. Lastly, the @clear@ argument tells the memory allocator to zero/initialize the memory when true, skip initialization when false.
+The MemoryPointer constructor takes 3 arguments: @size@, @count@ and @clear@.  The @size@ argument is a "symbol type":http://wiki.github.com/ffi/ffi/types that determines the number of bytes to allocate. The @size@ argument can also be any object that responds to @#size@ in which case it will allocate that specific number of bytes. The @count@ argument is a multiplier for size; it will allocate @size * count@ bytes of memory. Lastly, the @clear@ argument tells the memory allocator to zero/initialize the memory when true, skip initialization when false.
 
-The block form of MemoryPointer is also useful for automatically freeing the pointer when finished.
+The block form of MemoryPointer is also useful for automatically freeing the pointer when finished, as follows:
 
 ```ruby
+baz = [ 5, 2, 88, 92, 32, 1291 ]
 FFI::MemoryPointer.new(:int, baz.size) do |p|
   p.write_array_of_int(baz)
   C.DoSomethingWithArrayOfInt(p)
@@ -70,9 +68,140 @@ end
 
 h4. String pointer
 
-a pointer into a ruby string:
+a pointer into a Ruby string:
 
 @FFI::MemoryPointer.from_string('some string')@
+
+h4. Fresh Memory
+
+Some C libraries will return you a pointer to "fresh" memory. That means you're responsible for freeing that memory after you're finished with it. Such a library ("foo") might have the following interface:
+
+```c
+// Encodes data of length data_size. The caller is responsible for destroying
+// the return value using foo_free() when finished with it.
+char * foo_encode (const byte *data, size_t data_size);
+
+// Frees a pointer returned by foo_encode().
+void foo_free (char * data);
+```
+
+So @foo_encode()@ takes a pointer to some data, and a length of that data. It'll do s
+
+A very basic way to release the memory after being done with it this is:
+
+```ruby
+module Foo
+  # Module with native functions of libfoo.
+  module FFI
+    extend FFI::Library
+    ffi_lib 'libfoo'
+    attach_function :foo_encode, [:pointer, :size_t], :pointer # returns fresh memory
+    attach_function :foo_free, [ :pointer ], :void             # frees memory
+  end
+end
+
+# ...
+
+begin
+  p_input = FFI::MemoryPointer.from_string("input")
+  p_out = Foo::FFI.foo_encode(p_input, p_input.size)
+
+  # with p_out, we can:
+  #   * get a Ruby string from it, when needed:
+  #       puts p_out.read_string
+  #   * pass it to another C function
+  #   * use it to free the memory
+
+ensure # make sure this block is called, no matter what
+
+  # free it, if p_out still holds a pointer
+  Foo::FFI.free(p_out) if p_out 
+end
+```
+
+Pretty straight-forward, but not very clean. We're explicitly freeing the memory here, and we had to put it in an @ensure@ block to be sure it'll be freed.  But it's a bit cumbersome to do it this way. In Ruby, we're not used to worry about these things, because there's the Garbage Collector.
+
+What if we want to keep the pointer around for longer, maybe to pass it to another C function later (outside of this block)? We want to be sure that the memory eventually gets freed, to avoid a memory leak. This should happen when our reference to it (like @p_out@) goes out of scope, because that's the point where we won't have access to that memory anymore.
+
+To do this, we can use @FFI::AutoPointer@ by inheriting from it and defining our custom release strategy as the @release@ class method:
+
+```ruby
+module Foo
+  # Module with native functions of libfoo.
+  module FFI
+    extend FFI::Library
+    ffi_lib 'libfoo'
+    attach_function :foo_encode, [:pointer, :size_t], :pointer # returns fresh memory
+    attach_function :foo_free, [ :pointer ], :void             # frees memory
+
+    # Used to automatically free memory using the foo_free() function.
+    class AutoPointer < ::FFI::AutoPointer
+      # This method will be called by FFI::AutoPointer::DefaultReleaser.
+      def self.release(ptr)
+        FFI.foo_free(ptr)
+      end
+    end
+  end
+end
+
+# ...
+
+begin
+  p_input = FFI::MemoryPointer.from_string("input")
+
+  # wrap result in a Foo::FFI::AutoPointer
+  p_out = Foo::FFI::AutoPointer.new(    
+            Foo::FFI.foo_encode(p_input, p_input.size))
+
+  # ...
+end
+
+# p_input is out of scope here, so it gets GC'd soon ...
+```
+
+As you can see, we're not explicitly freeing the pointer here. There's no need to manually free it here. It'll be freed as soon as p_input goes out of scope and is GC'd.
+
+h4. Fresh Strings
+
+If you want to access the memory as a String (every time), you can use @:strptr@ as a convenience:
+
+```ruby
+module Foo
+  # Module with native functions of libfoo.
+  module FFI
+    extend FFI::Library
+    ffi_lib 'libfoo'
+    attach_function :foo_encode, [:pointer, :size_t], :strptr # return String AND Pointer
+    attach_function :foo_free, [ :pointer ], :void
+
+    # Used to automatically free memory using the foo_free() function.
+    class AutoPointer < ::FFI::AutoPointer
+      # This method will be called by FFI::AutoPointer::DefaultReleaser.
+      def self.release(ptr)
+        FFI.foo_free(ptr)
+      end
+    end
+  end
+end
+
+# ...
+
+p_input = FFI::MemoryPointer.from_string("input")
+
+# call foo_encode() and get a String and a Pointer back
+string_out, p_out = Foo::FFI.foo_encode(p_input, p_input.size)
+
+# wrap pointer in a Foo::FFI::AutoPointer
+p_out = Foo::FFI::AutoPointer.new(p_out)
+
+puts "encoded string: #{string_out}"
+
+# ...
+```
+
+This way, you don't have to call @#read_string@ before having access to the Ruby string.
+
+Beware that the returned String might have the wrong encoding set. Use @String#force_encoding@. See [[Binary Data]] as well.
 
 h4. Reference
 
