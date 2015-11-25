@@ -1,10 +1,11 @@
-This page contains some real-world(ish) examples of Ruby-FFI usage. It will generally present the C interface, along with the Ruby code to call the C code.
+This page contains some real-world(ish) examples of Ruby-FFI usage. It will
+generally present the C interface, along with the Ruby code to call the C code.
 
 There are some other examples in [the repository](http://github.com/ffi/ffi/tree/master/samples).
 
 ## <a name="common"></a>Common Usage
 
-Let's imagine a C library interface like the following. Note that we are not accessing the SomeObject's data members yet, so we're treating it as an opaque object -- that is, a pointer to a memory block that the application passes into other API calls, but doesn't operate on directly.
+Let's imagine a C library interface like the following:
 
 C interface:
 
@@ -17,7 +18,7 @@ double               calculate_something_else(double c, struct SomeObject* obj);
 void                 free_object(void* pointer_to_memory);
 ```
 
-C application code:
+A possible C application might use this library as follows:
 
 ```c
 #include "mylibrary.h"
@@ -42,7 +43,11 @@ int main()
 }
 ```
 
-Ruby FFI wrapper:
+ Note that the code does not access the SomeObject's data members, but rather
+ treats it as an opaque object -- that is, a pointer to a memory block that the
+ application passes into other API calls, but doesn't operate on directly.
+
+Now let's attach the library code to a Ruby FFI wrapper:
 
 ```ruby
 # mylibrary.rb
@@ -57,7 +62,7 @@ module MyLibrary
 end
 ```
 
-Ruby Application code:
+And then the same application logic, but this time in Ruby:
 
 ```ruby
 require 'ffi'
@@ -78,7 +83,7 @@ puts "calculated #{d}"
 
 ### Note about NULL Values
 
-Note that you can pass a NULL pointer by passing <tt>nil</tt>, as follows:
+Note that you can pass a NULL pointer by passing `nil`, as follows:
 
 C code:
 
@@ -135,7 +140,7 @@ And here's the same sample usage translated into Ruby code:
 
 ## Strings as Output Parameters
 
-More on output Parameters, Here are examples of methods which return a single string, and an 
+More on output Parameters: Here are examples of methods which return a single string, and an 
 array of strings. They were based on wrapping the [Augeas](http://www.augeas.net) library.
 
 ### Single String
