@@ -123,7 +123,7 @@ Pretty straight-forward, but not very clean. We're explicitly freeing the memory
 
 What if we want to keep the pointer around for longer, maybe to pass it to another C function later (outside of this block)? We want to be sure that the memory eventually gets freed, to avoid a memory leak. This should happen when our reference to it (like @p_out@) goes out of scope, because that's the point where we won't have access to that memory anymore.
 
-To do this, we can use @FFI::AutoPointer@ by inheriting from it and defining our custom release strategy as the @release@ class method:
+To do this, we can wrap our pointer in an instance of @FFI::AutoPointer@ along with our custom release strategy as a @Method@ object:
 
 ```ruby
 module Foo
@@ -133,7 +133,31 @@ module Foo
     ffi_lib 'libfoo'
     attach_function :foo_encode, [:pointer, :size_t], :pointer # returns fresh memory
     attach_function :foo_free, [ :pointer ], :void             # frees memory
+  end
+end
 
+# ...
+
+begin
+  p_input = FFI::MemoryPointer.from_string("input")
+
+  # wrap result in a Foo::FFI::AutoPointer
+  p_out = FFI::AutoPointer.new(Foo::FFI.foo_encode(p_input, p_input.size),
+            Foo::FFI.method(:foo_free))
+
+  # ...
+end
+
+# p_input is out of scope here, so it gets GC'd soon ...
+```
+
+As you can see, we're not explicitly freeing the pointer here. There's no need to manually free it here. It'll be freed as soon as p_input goes out of scope and is GC'd.
+
+As an alternative, we could have inherited from @FFI::AutoPointer@ and specified our custom release strategy in its @release@ class method:
+
+```ruby
+module Foo
+  module FFI
     # Used to automatically free memory using the foo_free() function.
     class AutoPointer < ::FFI::AutoPointer
       # This method will be called by FFI::AutoPointer::DefaultReleaser.
@@ -145,21 +169,10 @@ module Foo
 end
 
 # ...
-
-begin
-  p_input = FFI::MemoryPointer.from_string("input")
-
-  # wrap result in a Foo::FFI::AutoPointer
-  p_out = Foo::FFI::AutoPointer.new(    
-            Foo::FFI.foo_encode(p_input, p_input.size))
-
-  # ...
-end
-
-# p_input is out of scope here, so it gets GC'd soon ...
+p_out = Foo::FFI::AutoPointer.new(p_out)
 ```
 
-As you can see, we're not explicitly freeing the pointer here. There's no need to manually free it here. It'll be freed as soon as p_input goes out of scope and is GC'd.
+Whatever suits your needs. But providing a @Method@ object is the preferred way.
 
 h5. Fresh Strings
 
@@ -173,14 +186,6 @@ module Foo
     ffi_lib 'libfoo'
     attach_function :foo_encode, [:pointer, :size_t], :strptr # return String AND Pointer
     attach_function :foo_free, [ :pointer ], :void
-
-    # Used to automatically free memory using the foo_free() function.
-    class AutoPointer < ::FFI::AutoPointer
-      # This method will be called by FFI::AutoPointer::DefaultReleaser.
-      def self.release(ptr)
-        FFI.foo_free(ptr)
-      end
-    end
   end
 end
 
@@ -192,7 +197,7 @@ p_input = FFI::MemoryPointer.from_string("input")
 string_out, p_out = Foo::FFI.foo_encode(p_input, p_input.size)
 
 # wrap pointer in a Foo::FFI::AutoPointer
-p_out = Foo::FFI::AutoPointer.new(p_out)
+p_out = FFI::AutoPointer.new(p_out, Foo::FFI.method(:foo_free))
 
 puts "encoded string: #{string_out}"
 
