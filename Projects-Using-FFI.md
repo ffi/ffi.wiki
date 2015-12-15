@@ -2,6 +2,7 @@
 
 * [cb-ffi-proj4](https://rubygems.org/gems/cb-ffi-proj4)
 * [chipmunk-ffi](https://rubygems.org/gems/chipmunk-ffi)
+* [czmq-ffi-gen](https://rubygems.org/gems/czmq-ffi-gen)
 * [dnet-ffi](https://github.com/emonti/dnet-ffi/tarball/master)
 * [ffi-aspell](https://rubygems.org/gems/ffi-aspell)
 * [ffi-chm](https://rubygems.org/gems/ffi-chm)
