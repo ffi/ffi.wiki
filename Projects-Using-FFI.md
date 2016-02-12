@@ -73,7 +73,7 @@
 * [chromaprint](https://rubygems.org/gems/chromaprint)
 * [rtmidi](http://rubygems.org/gems/rtmidi)
 * [yajl-ffi](https://rubygems.org/gems/yajl-ffi)
-
+* [xxtea-ruby](https://rubygems.org/gems/xxtea-ruby)
 
 ## GitHub
 * [activevlc](https://github.com/elthariel/activevlc)
@@ -127,3 +127,4 @@
 * [x11 (Xlib wrapper)](https://github.com/meh/ruby-x11)
 * [chromaprint](https://github.com/TMXCredit/chromaprint)
 * [rtmidi](https://github.com/adamjmurray/ruby-rtmidi)
+* [xxtea-ruby](https://github.com/xxtea/xxtea-ruby)
