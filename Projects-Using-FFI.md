@@ -78,6 +78,7 @@
 ## GitHub
 * [activevlc](https://github.com/elthariel/activevlc)
 * [alsa-rawmidi](https://github.com/arirusso/alsa-rawmidi)
+* [clipboard](https://github.com/janlelis/clipboard/)
 * [chipmunk-ffi](https://github.com/shawn42/chipmunk-ffi)
 * [Dia](https://github.com/robgleeson/dia)
 * [ffi-allegro](https://github.com/galdor/ffi-allegro)
@@ -123,6 +124,7 @@
 * [spread_client](https://github.com/tlossen/spread_client)
 * [virtualbox](https://github.com/mitchellh/virtualbox)
 * [Win](https://github.com/arvicco/win)
+* [wcswidth](https://github.com/janlelis/wcswidth-ruby)
 * [Wrapper for SAP Netweaver RFC SDK](https://github.com/mydoghasworms/nwrfc)
 * [x11 (Xlib wrapper)](https://github.com/meh/ruby-x11)
 * [chromaprint](https://github.com/TMXCredit/chromaprint)
