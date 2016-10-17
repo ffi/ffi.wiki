@@ -130,3 +130,4 @@
 * [chromaprint](https://github.com/TMXCredit/chromaprint)
 * [rtmidi](https://github.com/adamjmurray/ruby-rtmidi)
 * [xxtea-ruby](https://github.com/xxtea/xxtea-ruby)
+* [z3](https://github.com/taw/z3)
