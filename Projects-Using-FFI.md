@@ -10,6 +10,7 @@
 * [ffi-efl](https://github.com/jeremyz/ffi-efl)
 * [ffi-extra](https://rubygems.org/gems/ffi-extra)
 * [ffi-geos](https://rubygems.org/gems/ffi-geos)
+* [ffi-gphoto2](https://github.com/zaeleus/ffi-gphoto2)
 * [ffi-hunspell](https://rubygems.org/gems/ffi-hunspell)
 * [ffi-icu](https://rubygems.org/gems/ffi-icu)
 * [ffi-inline](https://rubygems.org/gems/ffi-inline)
