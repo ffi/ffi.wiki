@@ -66,6 +66,37 @@ FFI::MemoryPointer.new(:int, baz.size) do |p|
 end
 ```
 
+h4. Passing by reference
+
+Since C can only return 1 value, most C APIs take pointers to output locations which they will write to.
+For an example, let's call the C-function:
+```C
+void wrap_value(int *x) {
+  *x = (*x + 1) % 31337;
+}
+```
+
+Since this function treats <code>int *x</code> as equivalent to <code>int x[1]</code>, this
+situation can be handled by defining a 1-element array (as in the last section) or, alternately
+by defining a 1-element structure,
+
+```ruby
+class IntPtr < FFI::Struct
+    layout  :value, :int
+end
+module ValueSetter
+    extend FFI::Library
+    ffi_lib '/usr/local/lib/set_value.so'
+
+    attach_function :set_value, [IntPtr], :void
+end
+
+xptr = IntPtr.new
+xptr[:value] = 42
+ValueSetter::set_value(xptr)
+puts xptr[:value]
+```
+
 h4. String pointer
 
 a pointer into a Ruby string:
