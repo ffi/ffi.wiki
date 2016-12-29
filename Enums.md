@@ -185,3 +185,54 @@ p Week.is_monday(2) # This also works
 p Week.is_tuesday(:tuesday) # This works
 p Week.is_tuesday(3) # This also works
 ```
+
+### Enums as constants
+
+Sometimes your enums may be assigned values and could represent individual bits to be set by being OR'd (`|`) together.  This presents a problem, because FFI normally attempts to resolve enums as Symbols in Ruby-land, which don't like to behave as Integers.
+
+This helper method allows you to reference enum values as virtual constants.
+
+```ruby
+module ExampleLibrary
+  # . . .
+
+  # our example enums, which are bitwise values
+  enum :VariousBits, [
+    :ONE_BIT,     0x01,
+    :TWO_BIT,     0x02,
+    :FOUR_BIT,    0x04,
+    :EIGHT_BIT,   0x08,
+    :SIXTEEN_BIT, 0x10
+  ]
+
+  # Allows enums to be used as virtual constants.  This gets invoked whenever
+  # the "fake" constant is encountered.  It's a little slower, however, since
+  # we rely on Ruby catching it.
+  def ExampleLibrary.const_missing( sym )
+    # look up the value of the symbol via FFI's method to do so
+    value = enum_value( sym )
+
+    # if no such enum exists, raise an exception using the default
+    # behavior of this method
+    return super unless value
+
+    # return the value of the enum
+    value
+  end
+end
+```
+
+You can then make use of this new feature like so:
+
+```ruby
+class ExampleHelper
+  # . . .
+
+  # A constant representing all bits set
+  ALL_BITS = ExampleLibrary::ONE_BIT |
+             ExampleLibrary::TWO_BIT |
+             ExampleLibrary::FOUR_BIT |
+             ExampleLibrary::EIGHT_BIT |
+             ExampleLibrary::SIXTEEN_BIT
+end
+```
