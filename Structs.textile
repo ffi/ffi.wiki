@@ -50,6 +50,22 @@ Calling <code>cast_to_complex_struct</code> and passing it a blob of memory will
   my_struct[:value2] = my_struct[:value1] * my_struct[:value3]
 ```
 
+h3. Nested Structs
+
+It's possible to nest structs within one another by direct reference.  Simply use the name of the struct type you wish to nest within another.  If instead you need a *pointer* to a struct of that type, use the next section, "Nested pointers" for more information.
+
+```ruby
+class InnerStruct < FFI::Struct
+  layout :messageLength,  :uint32,
+         :pMessage,       :string
+end
+
+class OuterStruct < FFI::Struct
+  layout :value,  :uint32,
+         :inner,  InnerStruct  # this sets up our inner struct!
+end
+```
+
 h3. Nested pointers
 
 You can define nested pointers to structs within structs using FFI::Struct's `.ptr` method:
@@ -235,6 +251,47 @@ msghdr.msg_iov = iov
 msghdr.msg_iovlen = iovlen
 ```
 
+h4. Simpler struct arrays
+
+An easier way to handle arrays of structs is to use a single memory pointer.
+
+```ruby
+class SomeStruct < FFI::Struct
+  # . . .
+end
+
+# where length is the size of the array
+ary = FFI::MemoryPointer.new( :uchar, SomeStruct.size() * length )
+```
+
+This can be passed directly into a C-function and will have the requisite memory allocated to it to contain all instances of the struct you're using.
+
+To read out of it again, simply do the following:
+
+```ruby
+# determine the length of the data
+bytes = SomeStruct.size()
+
+# read a struct from a single index; this requires two steps:
+# 1. first we declare the container pointer.
+# 2. then we cast it.
+data = ary.slice( bytes * index, bytes )
+instance_of_somestruct = SomeStruct.new( data )
+```
+
+If you would rather read the entirety of the pointer as a ruby Array, you can instead do this:
+
+```ruby
+# determine the length of the data
+bytes = SomeStruct.size()
+
+# create an array
+instances_of_somestruct = Array.new( ary.size / bytes ){|index|
+  # set this index to the new SomeStruct instance
+  SomeStruct.new( ary.slice( index * bytes, bytes ) )
+}
+```
+
 h3. Gotchas
 
 multidimentional arrays aren't yet "fully supported":http://github.com/ffi/ffi/issues/#issue/18
@@ -244,3 +301,30 @@ any type of class descendancy/hierarchy is not supported, at least it appears to
 h3. Helpers
 
 Currently structs only allow access "like a Hash" via @instance[:member]@.  If you desire methods for access, you can use ffi swig, or nice-ffi or "roll your own":https://github.com/ffi/ffi/issues/107
+
+h4. Helper example via "method_missing" builtin
+
+You can make a simple helper method to access struct members as if they were created with `attr_accessor` with the following code, which exploits the `method_missing()` builtin method for most Ruby objects:
+
+```ruby
+class FFI::Struct
+
+  # Use the symbol passed from the method for accessing the analogous field.
+  # This method can also take a &block, but we would not use it.
+  def method_missing( sym, *args )
+    # convert symbol to a string to allow regex checks
+    str = sym.to_s
+    
+    # derive the member's symbolic name
+    member = str.match( /^([a-z0-9_]+)/i )[1].to_sym
+
+    # raise an exception via the default behavior if that symbol isn't a member!
+    super unless members.include? member
+
+    # this ternary checks for the presence of an equals sign (=) to indicate an
+    # assignment operation and changes which method we invoke and whether or not
+    # to send the splatted arguments as well.
+    (str =~ /=$/) ? send( :[]=, member, *args ) : send( :[], member )
+  end
+end
+```
