@@ -1,5 +1,8 @@
 h1. Introduction
 
+FFI stands for [Foreign Function Interface](https://en.wikipedia.org/wiki/Foreign_function_interface). 
+This project is ruby-ffi, an FFI implementation for [Ruby](https://en.wikipedia.org/wiki/Ruby_%28programming_language%29).
+
 * [[Why use FFI]] - Some good reasons to start playing with Ruby-FFI
 * [[Core Concepts]] - Fundamental high-level FFI concepts
 * [[Basic usage]] - Basic usage concept examples underlying Ruby-FFI
