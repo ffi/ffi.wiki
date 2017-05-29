@@ -61,7 +61,7 @@ Here below there is a partial list of the types supported by FFI. For a more exh
 
 Assuming you have a C library that looks like this, where the function takes a struct as an argument by value:
 
-````c
+```c
 typedef struct _WHAT {
   int d;
 } WHAT;
