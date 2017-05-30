@@ -4,6 +4,7 @@
 * [chipmunk-ffi](https://rubygems.org/gems/chipmunk-ffi)
 * [czmq-ffi-gen](https://rubygems.org/gems/czmq-ffi-gen)
 * [dnet-ffi](https://github.com/emonti/dnet-ffi/tarball/master)
+* [faster_path](https://github.com/danielpclark/faster_path)
 * [ffi-aspell](https://rubygems.org/gems/ffi-aspell)
 * [ffi-chm](https://rubygems.org/gems/ffi-chm)
 * [ffi-coremidi](https://rubygems.org/gems/ffi-coremidi)
