@@ -292,6 +292,51 @@ instances_of_somestruct = Array.new( ary.size / bytes ){|index|
 }
 ```
 
+h4. Getting Pointers to Struct Fields
+
+Some functions need the address of a field to be passed as an argument. There is no built-in method for returning a field's address. Luckily we can mimic this behavior by using a `FFI::Pointer` and a field offset.
+
+```c
+ struct in_addr {
+    uint32_t s_addr; // that's a 32-bit int (4 bytes)
+ };
+
+ struct sockaddr_in {
+    short int          sin_family;  // Address family, AF_INET
+    unsigned short int sin_port;    // Port number
+    struct in_addr     sin_addr;    // Internet address
+    unsigned char      sin_zero[8]; // Same size as struct sockaddr
+ };
+
+ char* result;
+ char ip_string[INET_ADDRSTRLEN];
+ struct sockaddr_in sa;      // pretend this is loaded with something
+
+ result = inet_ntop(AF_INET, &(sa.sin_addr), ip_string, INET_ADDRSTRLEN);
+
+```
+
+Translating this to Ruby is fairly straightforward.
+
+```ruby
+    class SockAddrInStruct < FFI::Struct
+      layout :sin_len, :uint8,
+        :sin_family, :sa_family_t,
+        :sin_port, :ushort,
+        :sin_addr, :uint32,
+        :sin_zero, [:uint8, 8]
+    end
+
+ attach_function :inet_ntop, [:int, :pointer, :pointer, :int], :string, :blocking => true
+
+ ip_string = FFI::MemoryPointer.new(:uint8, INET_ADDRSTRLEN)
+
+ sa = SockAddrInStruct.new # pretend this is loaded with something
+ field_ptr = FFI::Pointer.new(:uint8, sa.pointer.address + sa.offset_of(:sin_addr))
+
+ result = inet_ntop(AF_INET, field_ptr, ip_string, INET_ADDRSTRLEN);
+```
+
 h3. Gotchas
 
 multidimentional arrays aren't yet "fully supported":http://github.com/ffi/ffi/issues/#issue/18
