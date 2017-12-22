@@ -319,13 +319,13 @@ Some functions need the address of a field to be passed as an argument. There is
 Translating this to Ruby is fairly straightforward.
 
 ```ruby
-    class SockAddrInStruct < FFI::Struct
-      layout :sin_len, :uint8,
-        :sin_family, :sa_family_t,
-        :sin_port, :ushort,
-        :sin_addr, :uint32,
-        :sin_zero, [:uint8, 8]
-    end
+ class SockAddrInStruct < FFI::Struct
+   layout :sin_len, :uint8,
+     :sin_family, :sa_family_t,
+     :sin_port, :ushort,
+     :sin_addr, :uint32,
+     :sin_zero, [:uint8, 8]
+ end
 
  attach_function :inet_ntop, [:int, :pointer, :pointer, :int], :string, :blocking => true
 
