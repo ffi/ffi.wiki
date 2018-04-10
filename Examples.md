@@ -183,6 +183,8 @@ And the sample usage of this would be:
     end
 ```
 
+With `*W` family of winapi functions you need to use `#read_bytes(len * 2)` (because `#read_string` stops on first `\x00`).
+
 ### Array of Strings 
 
 Assume the following method:
