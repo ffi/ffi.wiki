@@ -326,7 +326,7 @@ There's a potential pitfall when using FFI::ManagedStruct, which is that you may
 
 However, as soon as <tt>obj2</tt> goes out of scope, that underlying memory ''will'' be freed, despite the fact that the find_first_match() cache still has a pointer to it, leading to a probable segfault and FAIL. That's bad.
 
-I've found it useful to define two Ruby classes, one inherited from ManagedStruct, for managing oject lifetimes, and one inherited from Struct, used for typecasting pointers.
+I've found it useful to define two Ruby classes, one inherited from ManagedStruct, for managing object lifetimes, and one inherited from Struct, used for typecasting pointers.
 
 Here's an example of this:
 
