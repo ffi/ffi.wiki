@@ -83,6 +83,7 @@
 * [alsa-rawmidi](https://github.com/arirusso/alsa-rawmidi)
 * [clipboard](https://github.com/janlelis/clipboard/)
 * [chipmunk-ffi](https://github.com/shawn42/chipmunk-ffi)
+* [delcom-ffi](https://gist.github.com/mqu/6351df5f8918ec6b0dab)
 * [Dia](https://github.com/robgleeson/dia)
 * [ffi-allegro](https://github.com/galdor/ffi-allegro)
 * [ffi-coremidi](https://github.com/arirusso/ffi-coremidi)
