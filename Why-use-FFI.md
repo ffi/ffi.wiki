@@ -6,7 +6,7 @@ You don't need a compiler installed on your system to be able to run FFI extensi
 
 ##  An FFI extension is multi-platform and multi-implementation
 
-An FFI extension works without changes on Ruby, JRuby, and any other Ruby VM that supports FFI.
+An FFI extension works without changes on Ruby, JRuby, TruffleRuby, and any other Ruby VM that supports FFI.
 
 ##  An FFI extension is easy to read
 
