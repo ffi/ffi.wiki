@@ -41,7 +41,7 @@ How do you make sure your code will use the correct offsets on any platform?
 
 h2. The Solution: Struct Generator
 
-FFI comes with some clever code (originating with the Rubinius project) to calculate these offsets at build-time (not at runtime!).
+FFI comes with some clever code (originating with the Rubinius project) to calculate these offsets at build-time (not at runtime!) and to retrieve constant values from header files.
 
 Struct Generator machine-generates C code to access the data members, compiles it, and analyzes its output to determine each member's offset.
 
@@ -49,6 +49,13 @@ First step: write your FFI struct template to a file named <tt>object.rb.ffi</tt
 
 ```ruby
 module MyLibrary
+  @@@
+  constants do |c|
+    c.include "my_library.h"  # the C header file
+    c.const :LIB_VERNUM      # the C constant
+  end
+  @@@
+
   class MyObject < FFI::Struct # note this can be also be used with FFI::ManagedStruct
     @@@
     struct do |s|
@@ -89,6 +96,7 @@ The result will be a file, "my_object.rb" that looks like this (on 32-bit):
 
 ```ruby
 module MyLibrary
+  LIB_VERNUM = 4784
   class MyObject < FFI::Struct # note this can be also be used with FFI::ManagedStruct
     layout :app_data, :pointer, 0,
            :next, :pointer, 4,
