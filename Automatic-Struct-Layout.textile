@@ -45,7 +45,7 @@ FFI comes with some clever code (originating with the Rubinius project) to calcu
 
 Struct Generator machine-generates C code to access the data members, compiles it, and analyzes its output to determine each member's offset.
 
-First step: write your FFI struct template to a file named <tt>object.rb.ffi</tt>.
+First step: write your FFI struct template to a file named <tt>my_object.rb.ffi</tt>.
 
 ```ruby
 module MyLibrary
