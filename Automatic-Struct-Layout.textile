@@ -51,8 +51,9 @@ First step: write your FFI struct template to a file named <tt>object.rb.ffi</tt
 module MyLibrary
   @@@
   constants do |c|
-    c.include "my_library.h"  # the C header file
-    c.const :LIB_VERNUM      # the C constant
+    c.include "my_library.h"  # the C header file which defines required constants
+    c.const :LIB_VER_MAJOR    # the C constant to be defined
+    c.const :LIB_VER_MINOR
   end
   @@@
 
@@ -96,7 +97,8 @@ The result will be a file, "my_object.rb" that looks like this (on 32-bit):
 
 ```ruby
 module MyLibrary
-  LIB_VERNUM = 4784
+  LIB_VER_MAJOR = 3
+  LIB_VER_MINOR = 1
   class MyObject < FFI::Struct # note this can be also be used with FFI::ManagedStruct
     layout :app_data, :pointer, 0,
            :next, :pointer, 4,
