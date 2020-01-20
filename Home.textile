@@ -27,6 +27,7 @@ h1. Reference
 h1. Help
 
 * "Mailing list":http://groups.google.com/group/ruby-ffi - Ask for support here!
+* [[Using ruby ffi on Os X with mixed architectures, universal binaries]]
 
 h1. Initiatives
 
