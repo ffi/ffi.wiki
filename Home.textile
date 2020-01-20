@@ -31,6 +31,5 @@ h1. Help
 
 h1. Initiatives
 
-* [[Presentations]]
 * [[Proposal for standard 1.0 API]] - consolidating the lessons learned
 * [[Projects Using FFI]] - A list of projects using FFI
