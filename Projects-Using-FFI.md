@@ -101,6 +101,7 @@
 * [libjack-ffi-ruby](https://github.com/saepia/libjack-ffi-ruby)
 * [libnotify](https://github.com/splattael/libnotify)
 * [libtls](https://github.com/mike-burns/libtls.rb)
+* [libucl](https://github.com/jbox-web/ucl)
 * [libusb for Ruby](https://github.com/larskanis/libusb)
 * [midi-winmm](https://github.com/arirusso/midi-winmm)
 * [NiceFFI](https://github.com/jacius/nice-ffi/)
