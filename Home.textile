@@ -17,7 +17,6 @@ h1. Reference
 * [[Types]] - A list of the supported types (like @:int@, etc.)
 * [[Enums]] - Using enums with FFI
 * [[Structs]] - Using structs with FFI
-* [[Automatic Struct Layout]]
 * [[Pointers]] - Using pointers (including Strings) with FFI
 * [[Binary Data]] - Handling binary data (e.g. Ruby Strings of Encoding::BINARY) with FFI
 * [[Callbacks]]
