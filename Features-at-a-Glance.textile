@@ -1,7 +1,7 @@
 h3{color:#008800}. Currently Supported Features
 
 * multi-platform (e.g. - Linux, OSX, Windows)
-* multi-implementation (e.g. - MRI, JRuby, others)
+* multi-implementation (e.g. - MRI, JRuby, TruffleRuby, others)
 * nested structs, unions, callbacks, and arrays as struct field members
 * structs and unions can be passed and returned by value or by reference
 * variadic parameters
