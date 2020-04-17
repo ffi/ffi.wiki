@@ -373,3 +373,7 @@ class FFI::Struct
   end
 end
 ```
+
+h3. Platform dependent offsets of struct members
+
+Offsets of struct members are calculated based on the value types. There is a deprecated way to define offsets explicit by using [[Automatic Struct Layout]].
