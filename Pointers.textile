@@ -1,6 +1,6 @@
 Traditionally with pointers you'll have a method, like <code>attach_function :GetForegroundWindow, [  ], :pointer</code> What this returns to you is a pointer that, probably, some other library is managing.  You don't need to release this pointer or anything.
 
-To create your own pointer, do something like <code>ptr = MemoryPointer.new(4) 4 bytes worth of memory</code> It will be freed when it is GC'ed or you call @#free@.
+To create your own pointer, do something like <code>ptr = MemoryPointer.new(4) 4 bytes worth of memory</code> It will be freed when the pointer object is GC'ed or you call @ptr.free@.
 
 <code>ptr.address</code> is the address it points at.  To copy some other pointer, it's <code>another_ptr = ptr</code>
 
