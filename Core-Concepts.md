@@ -94,26 +94,15 @@ No, not all C code that you'll integrate with will behave this poorly. Stash thi
 
 ### Using malloc/free
 
-The FFI library has a special library wrapper for libc across all major platforms.
+The FFI library provides `FFI::MemoryPointer` to allocate heap memory.
+To use the memory independently of the Ruby runtime, `FFI::Pointer#autorelease=` can be set to false.
+That way the memory is not freed by the Ruby runtime, even when the Pointer object is garbage collected.
+This is sometimes necessary for libraries that take a memory buffer as an argument and then expect to manage that buffer's lifecycle.
 
 ```ruby
-module LibC
-  extend FFI::Library
-  ffi_lib FFI::Library::LIBC
-
-  # call #attach_function to attach to malloc, free, memcpy, bcopy, etc.
-  # For example
-  # attach_function :malloc, [:size_t], :pointer
-  # attach_function :free, [:pointer], :void
-end
-```
-
-It is possible to use `attach_function` to wrap up `malloc` and `free` for doing memory management completely independently of the Ruby runtime. This is sometimes necessary for libraries that take a memory buffer as an argument and then expect to manage that buffer's lifecycle.
-
-```ruby
-
-# the call to LibC.malloc will return an instance of FFI::Pointer
-buffer = LibC.malloc 1000
-buffer.write_array_of_int(my_array)
+buffer = FFI::MemoryPointer.from_string("buffer content")
+buffer.autorelease = false
 SomeLib.function_that_will_manage_buffer(buffer)
 ```
+
+It's still possible to free the buffer manually by calling `FFI::Pointer#free`, when it's no longer in use by the library.
