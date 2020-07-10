@@ -31,19 +31,14 @@ FFI has a number of useful components. Investing the time to understand FFI's co
 
 ## <a name="memory"></a>Memory Management
 
-As mentioned earlier, FFI plays multiple roles in your Ruby environment. It provides an API used by your Ruby code. It provides infrastructure code unique to each supported Ruby implementation, and at the lowest level, it provides a gateway to interfacing with your system's native capabilities.  But with that combination of high-level and low-level power, you need to be aware of the implications to your Ruby code.
+When you're writing Ruby code you usually don't think about memory management. It's just taken care of for most of your use cases. However, when you're leveraging FFI, even though you're still developing in Ruby, you have to begin thinking more about these low-level issues.
 
-One such consideration is memory management. When you're writing Ruby code you usually don't think about memory management. It's just taken care of for most of your use cases. However, when you're leveraging FFI, even though you're still developing in Ruby, you have to begin thinking more about these low-level issues.
+Ruby has the concept of object references and garbage collection. In contrast C libraries have pointers and manual allocation and deallocation of memory. So you have to take care, that objects which provide memory referenced by a pointer, stays valid until the pointer is no longer used by the library. So you have to keep references to these objects, even when they are no longer used by your ruby code.
 
-As a result of FFI supporting multiple Ruby implementations, you may also need to consider the memory management capabilities of a specific Ruby implementation. For example, in a Ruby implementation such as JRuby which uses a copying/moving [garbage collector](http://en.wikipedia.org/wiki/Garbage_collection_%28computer_science%29) (GC) there are two types of heap memory - Ruby heap, and native heap with the Ruby heap being managed by the Ruby implementations GC.
-
-<span class="todo" style="color:#990000;background-color:#ffe6e6">TODO</span> concrete rules-of-thumb to payoff the above intro
-
-* Every FFI instance lives on the heap; there is no concept of a C stack in FFI. Instances live either on the native heap (objects like `FFI::MemoryPointer` and other `Pointer` instances) or the Ruby heap (everything else).
 
 ### String Memory Allocation
 
-One often overlooked memory management consideration occurs when you try to integrate with C functions that keep a reference to a Ruby allocated string rather than making their own copy of the string's contents.  Take the following rogueware snippet which occurs more often than we'd like to admit:
+One often overlooked memory management consideration occurs when you try to integrate with C functions that keep a reference to a Ruby allocated string rather than making their own copy of the string's contents. Take the following rogueware snippet which occurs more often than we'd like to admit:
 
 ```c
 static char* my_name;
@@ -53,11 +48,16 @@ void bad_set_my_name(char* name) {
 }
 ```
 
-This code assumes that its `my_name` reference to the Ruby string will remain valid during the time it's needed. This poor assumption can complicate your Ruby code attempting to use this C function.
+Mapped to ruby like so:
+```ruby
+module Bar
+  attach_function :bad_set_my_name, [ :string ], :void
+end
+```
 
-What happens if the Ruby string is garbage collected or otherwise moved in memory, resulting in the memory address held by `my_name` no longer pointing to the string?
+This code assumes that its `my_name` reference to the Ruby string will remain valid during the time it's needed. So you have to store the ruby String object, that is passed to the C function, in a variable, that stays valid until `my_name` is no longer in use. Usually this is either a constant or an instance variable of a Ruby object, that has the same lifetime as the loaded library. If the Ruby object is not stored in a long enough living variable, the memory address held by `my_name` is no longer pointing to the string.
 
-In MRI, and Ruby implementations with similar memory management semantics, as long as you keep a hard reference to the Ruby allocated string (e.g. - use a class variable or constant), the string is kept alive, and you can call the C function like:
+This is a safe call to the C function:
 
 ```ruby
 module Foo
@@ -66,9 +66,7 @@ module Foo
 end
 ```
 
-But the above will fail in JRuby because in JRuby, Ruby strings live in Java heap memory. During garbage collection these Ruby strings can be moved around making it impossible to guarantee that the memory address stored by the native C function still points to the Ruby string that the C function expects.
-
-To solve this issue, your Ruby code should manually copy the Ruby string to native memory, pass the pointer to that string to the C function instead of passing a raw string, and finally, update your original `attach_function` signature to use the pointer rather than the original string.  For example:
+If the string to be passed contains null bytes or the string data is modified on either the C or the Ruby side, you should copy the Ruby string to native memory. Then pass the pointer to that buffer to the C function instead of passing a raw string, and finally, update your original `attach_function` signature to use the `:pointer` rather than the original `:string`.  For example:
 
 ```ruby
 # proper use of the bad C function from Ruby
@@ -77,20 +75,11 @@ module Foo
   Bar.bad_set_my_name(NAME)
 end
 
-# old Ruby integration code
-module Bar
-  attach_function :bad_set_my_name, [ :string ], :void
-end
-
-# new Ruby integration code 
+# new Ruby mapping
 module Bar
   attach_function :bad_set_my_name, [ :pointer ], :void
 end
 ```
-
-So should your Ruby code always manually copy string to native memory?
-
-No, not all C code that you'll integrate with will behave this poorly. Stash this low-level consideration away for a rainy day and follow the sagely advice of that well known Rubyist Yogi Berra, "Don't do it until you need to do it."
 
 ### Using malloc/free
 
