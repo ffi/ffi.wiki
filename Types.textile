@@ -26,7 +26,7 @@ The following types can be used as arguments and return types:
 |@:float@|32-bit floating point|Integer||
 |@:double@|64-bit floating point (double-precision)|Integer||
 |@:pointer@|pointer|Integer|platform-specific size|
-|@:string@| C-style (NULL-terminated) character string.|String|If the function modifies the string buffer use @:pointer@ instead. That is, @:string@ should be considered to be @const char *@. (In fact, MRI will let you modify a @:string@ in place, but JRuby will not, so this usage is not portable)|
+|@:string@| C-style (NULL-terminated) character string.|String|If the function modifies the string buffer use @:pointer@ instead. That is, @:string@ should be considered to be @const char *@. Also the Ruby string must not be changed as long as it's accessed by the library.|
 |@:bool@|boolean|@true@/@false@||
 |@:size_t@|@size_t@ from stddef.h|platform-dependent size|
 |@:in_addr_t@|32-bit address in network byte order|Integer|_(FFI >= 1.0.8)_|
