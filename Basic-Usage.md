@@ -59,32 +59,8 @@ Here below there is a partial list of the types supported by FFI. For a more exh
 * `:float` and `:double`
 * `:string` - C string, NULL terminated.
 * `:pointer` - a C pointer
-
-## Passing structs as value parameters to functions
-
-Assuming you have a C library that looks like this, where the function takes a struct as an argument by value:
-
-```c
-typedef struct _WHAT {
-  int d;
-} WHAT;
-
-int doit(WHAT w) {
-  printf("%d\n", w.d);
-  return w.d;
-}
-```
-
-The resulting FFI wrapper code for the function should look like this:
-
-```ruby
-class WHAT < FFI::Struct
-  layout :d, :int
-end
-attach_function 'doit', [ WHAT.by_value ], :int
-```
-
-[StackOverflow Question Relating to this](http://stackoverflow.com/questions/8982393/how-to-wrap-function-in-ruby-ffi-method-that-takes-struct-as-argument/8990201#8990201)
+* struct by value -> see [chapter Structs](https://github.com/ffi/ffi/wiki/Structs)
+* struct by pointer -> see [chapter Structs](https://github.com/ffi/ffi/wiki/Structs)
 
 ## External links
 
