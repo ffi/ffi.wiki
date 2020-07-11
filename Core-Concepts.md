@@ -42,7 +42,7 @@ In other words: A pointer on C level to a Ruby object is not considered an objec
 
 ### String Memory Allocation
 
-One often overlooked memory management consideration occurs when you try to integrate with C functions that keep a reference to a Ruby allocated string rather than making their own copy of the string's contents. Take the following rogueware snippet which occurs more often than we'd like to admit:
+One such memory management consideration occurs when you try to integrate with C functions that keep a reference to a Ruby allocated string rather than making their own copy of the string's contents. Take the following rogueware snippet which occurs more often than we'd like to admit:
 
 ```c
 static char* my_name;
