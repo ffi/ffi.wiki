@@ -43,7 +43,7 @@ attach_function 'doit_by_value', [ WHAT.by_value ], :int
 attach_function 'doit_by_ptr', [ WHAT.by_ptr ], :int
 ```
 
-[StackOverflow Question Relating to this](http://stackoverflow.com/questions/8982393/how-to-wrap-function-in-ruby-ffi-method-that-takes-struct-as-argument/8990201#8990201)
+"StackOverflow Question Relating to this":http://stackoverflow.com/questions/8982393/how-to-wrap-function-in-ruby-ffi-method-that-takes-struct-as-argument/8990201#8990201
 
 
 h3. When allocated
