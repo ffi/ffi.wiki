@@ -16,14 +16,14 @@ module LibWrap
   extend FFI::Library
   ffi_lib "some_lib.so"
   callback :completion_function, [:pointer, :long, :uint8], :void
-  attach_function :do_work, [:pointer, :completion_function], :int
+  attach_function :do_work, [:completion_function], :int
 
   Callback = Proc.new do |buf_ptr, count, code|
     # finish up
   end
 end
 
-LibWrap.do_work(..., LibWrap::Callback)
+LibWrap.do_work(LibWrap::Callback)
 ```
 
 Upon execution of the callback by the C API, the FFI library unwraps the Proc to see if an "FFI::Function":http://www.rubydoc.info/github/ffi/ffi/FFI/Function has been allocated for it. If it finds one, it invokes the FFI::Function immediately. If no FFI::Function is found, it allocates an FFI::Function and invokes it.
@@ -36,15 +36,14 @@ You can save a little work and gain a little flexibility by defining your callba
 module LibWrap
   extend FFI::Library
   ffi_lib "some_lib.so"
-  callback :completion_function, [:pointer, :long, :uint8], :void
-  attach_function :do_work, [:pointer, :completion_function], :int
+  attach_function :do_work, [:pointer], :int
 
   Callback = FFI::Function.new(:void, [:pointer, :long, :uint8]) do |buf_ptr, count, code|
     # finish up
   end
 end
 
-LibWrap.do_work(..., LibWrap::Callback)
+LibWrap.do_work(LibWrap::Callback)
 ```
 
 h3. C callback
@@ -58,59 +57,61 @@ There may be situations where the callback function is another C function in the
 module LibWrap
   extend FFI::Library
   ffi_lib "some_lib.so"
-  callback :completion_function, [:pointer, :long, :uint8], :void
-  attach_function :do_work, [:pointer, :completion_function], :int
+  attach_function :do_work, [:pointer], :int
 
   Completer = attach_function :completer, [:pointer, :long, :uint8], :void
 end
 
-LibWrap.do_work(..., LibWrap::Completer)
+LibWrap.do_work(LibWrap::Completer)
 
-LibWrap.do_work(..., LibWrap.ffi_libraries[0].find_function('completer'))
+LibWrap.do_work(LibWrap.ffi_libraries[0].find_function('completer'))
 ```
 
 h3. GIL
 
-There may be situations where the callback function is another C function in the library. In this case it may not make any sense to retain the Ruby GIL when there is no need to protect the Ruby runtime from a thread race. Releasing the GIL will allow the Ruby runtime to (potentially) schedule another thread to run and complete more work. Luckily, FFI::Function allows us to optionally release the GIL by marking the callback as blocking. This setting only affects Ruby-to-native calls; it has no effect for native-to-Ruby calls.
+By default all calls to C functions block other Ruby threads to be executed.
+This is no problem, if the function is fast and doesn't wait for external resources.
+However if the function waits for IO or does some extensive computation, it's desirable that other Ruby threads continue to run.
 
-When using a Proc @callback@ setup, the GIL is *always* retained. 
+Releasing the GIL will allow the Ruby runtime to (potentially) schedule another thread to run and complete more work while the C function is still running.
+Luckily, FFI::Function allows us to optionally release the GIL by marking the callback as @blocking: true@.
+This setting only affects Ruby-to-native calls; it has no effect for native-to-Ruby calls.
 
 ```ruby
 module LibWrap
   extend FFI::Library
   ffi_lib "some_lib.so"
 
-  attach_function :do_work, [:pointer, :pointer], :int
-
-  Callback = FFI::Function.new(:void, [:pointer, :long, :uint8], 
-                               :blocking => true) do |buf_ptr, count, code|
-    # finish up
-  end
+  attach_function :long_running_function, [], :int, blocking: true
 end
 ```
 
-Looking at the code path for each kind of setup can shed some light on what's happening under the covers.
+Looking at the code path for both kinds of setup can shed some light on what's happening under the covers.
 
-h4. FFI::Function, :blocking => true, Ruby to native method call
+h4. FFI::Function, @blocking: false@, Ruby to native method call
+
+<pre>
+Ruby ->
+  FFI stub for parameter conversion ->  
+  call native function ->
+  FFI stub for result conversion ->
+Ruby
+</pre>
+
+h4. FFI::Function, @blocking: true@, Ruby to native method call
 
 <pre>
 Ruby -> FFI stub for parameter conversion -> 
-  release GIL -> call native function -> 
-  reacquire GIL -> FFI stub for result conversion -> Ruby
+  release GIL ->
+  call native function -> 
+  reacquire GIL ->
+  FFI stub for result conversion ->
+Ruby
 </pre>
-
-h4. FFI::Function, :blocking => true, native method to Ruby
-
-<pre>
-Ruby -> FFI stub for parameter conversion ->  
-  call native function -> FFI stub for result conversion -> Ruby
-</pre>
-
-(The code path remains the same in this situation for @:blocking => false@ too.)
 
 h4. Callback Proc
 
-Regardless of the direction of the call (native to Ruby or Ruby to native), callback Procs always follow the same code path.
+Callback Procs always follow this code path.
 
 <pre>
 Ruby -> FFI callback stub ->
