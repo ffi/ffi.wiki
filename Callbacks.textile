@@ -101,7 +101,8 @@ Ruby
 h4. FFI::Function, @blocking: true@, Ruby to native method call
 
 <pre>
-Ruby -> FFI stub for parameter conversion -> 
+Ruby -> 
+  FFI stub for parameter conversion -> 
   release GIL ->
   call native function -> 
   reacquire GIL ->
