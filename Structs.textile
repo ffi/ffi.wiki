@@ -1,6 +1,6 @@
 h3. an example
 
-This struct (meant to mirror a C struct), has a single value, named "value", of type "double"
+This "@FFI::Struct@":https://www.rubydoc.info/github/ffi/ffi/FFI/Struct (meant to mirror a C struct), has a single value, named "value", of type "double"
 
 ```ruby
   class SimpleStruct < FFI::Struct
@@ -14,7 +14,7 @@ This struct (meant to mirror a C struct), has a single value, named "value", of 
 
 h3. When allocated
 
-When you call @Struct.new@, it allocs an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it.   Memory is "zeroed out" when it is first allocated, unless you pass in your own Pointer or specify it to not clear memory ("additional notes":http://groups.google.com/group/ruby-ffi/browse_thread/thread/509f727c52cb337).  If you pass it a Pointer it basically uses that as its base instead of allocating anything.
+When you call @FFI::Struct.new@, it allocates an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it.   Memory is "zeroed out" when it is first allocated, unless you pass in your own Pointer or specify it to not clear memory ("additional notes":http://groups.google.com/group/ruby-ffi/browse_thread/thread/509f727c52cb337).  If you pass it a Pointer it basically uses that as its base instead of allocating anything.
 
 ```ruby
   # Pass false as a 3rd argument to skip memory initialization
@@ -68,7 +68,7 @@ end
 
 h3. Nested pointers
 
-You can define nested pointers to structs within structs using FFI::Struct's `.ptr` method:
+You can define nested pointers to structs within structs using "@FFI::Struct.ptr@":https://www.rubydoc.info/github/ffi/ffi/FFI/Struct#ptr-class_method method. It's important to keep in mind, that each object stored in a pointer reference needs to stored in a ruby variable, so that it isn't garbage collected until the struct is no longer accessed. See "Core Concepts":https://github.com/ffi/ffi/wiki/Core-Concepts#memory-management for more description about memory management.
 
 ```ruby
 class Struct2 < FFI::Struct
@@ -80,21 +80,32 @@ class Struct1 < FFI::Struct
     :data, Struct2.ptr
 end
 
-# you need to initialize the inner struct, unless a C library does it for you
 struct = Struct1.new
-struct[:data] = Struct2.new
+struct2 = Struct2.new
+struct[:data] = struct2
+struct[:data][:age] = 27
+```
+
+Don't reference the inner Struct2 object by a pointer only! The ruby garbage collector doesn't know about it and could free the memory behind Struct2 before the data has been processed. So this is dangerous:
+```ruby
+struct = Struct1.new
+struct[:data] = Struct2.new  # Struct2.new object could be GC'ed immediately!
 struct[:data][:age] = 27
 ```
 
 h3. Pointers to Functions
 
-Some libraries have factory functions that return structures containing pointers to other functions in the library. Instead of modeling these pointers using the normal @:pointer@ type, you can simply create an anonymous callback type using the @callback()@ method.
+Some libraries have factory functions that return structures containing pointers to other functions in the library. Instead of modeling these pointers using the normal @:pointer@ type, you can simply create an anonymous or named callback type using the @callback@ method.
 
 ```ruby
 class FunctionTable < FFI::Struct
-  layout :function1, callback([:pointer, :int], :void)  # A pointer to a function that takes a pointer and an integer
+  layout :function1, callback([:pointer, :int], :void)  # A pointer to an anonymous function that takes a pointer and an integer
+
+  # or more verbose with a named callback:
+  layout :function1, :completion_function  # A pointer to the named callback function
 end
 
+callback :completion_function, [:pointer, :long, :uint8], :void  # define a named callback
 attach_function :factory, [], :FunctionTable.by_ref
 ```
 
@@ -145,7 +156,7 @@ or
 
 h3. custom packed structs
 
-By default, ffi will assume the structs you mentioned are to be packed "like normal for your system" -- if this is not the case, as in if you use @#pragma pack@ in msvc, or __attribute__((__packed__)) on gcc, then you'll need to specify the struct packing boundary.
+By default, ffi will assume the structs you mentioned are to be packed "like normal for your system" -- if this is not the case, as in if you use @#pragma pack@ in msvc, or @__attribute__((__packed__))@ on gcc, then you'll need to specify the struct packing boundary.
 
 ```ruby
 class CustomPacked < FFI::Struct
