@@ -12,6 +12,40 @@ This "@FFI::Struct@":https://www.rubydoc.info/github/ffi/ffi/FFI/Struct (meant t
   a[:value] = 32 # sets its internal value to 32
 ```
 
+
+h3. Passing structs as value or pointer parameters to functions
+
+Assuming you have a C library that looks like this, where the function takes a struct as an argument by value:
+
+```c
+typedef struct _WHAT {
+  int d;
+} WHAT;
+
+int doit_by_value(WHAT w) {
+  printf("%d\n", w.d);
+  return w.d;
+}
+
+int doit_by_ptr(WHAT *w) {
+  printf("%d\n", w->d);
+  return w->d;
+}
+```
+
+The resulting FFI wrapper code for the function should look like this:
+
+```ruby
+class WHAT < FFI::Struct
+  layout :d, :int
+end
+attach_function 'doit_by_value', [ WHAT.by_value ], :int
+attach_function 'doit_by_ptr', [ WHAT.by_ptr ], :int
+```
+
+[StackOverflow Question Relating to this](http://stackoverflow.com/questions/8982393/how-to-wrap-function-in-ruby-ffi-method-that-takes-struct-as-argument/8990201#8990201)
+
+
 h3. When allocated
 
 When you call @FFI::Struct.new@, it allocates an "internal bytes" worth of memory right then.  When you then do a set, like @struct[:member] = 3@, the bits within that struct are set right then.  The inverse is also true; @x = struct[:member]@ does a read from the raw memory (and translation into a ruby object), each time you access it.   Memory is "zeroed out" when it is first allocated, unless you pass in your own Pointer or specify it to not clear memory ("additional notes":http://groups.google.com/group/ruby-ffi/browse_thread/thread/509f727c52cb337).  If you pass it a Pointer it basically uses that as its base instead of allocating anything.
