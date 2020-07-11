@@ -84,12 +84,14 @@ end
 ### Using malloc/free
 
 The FFI library provides `FFI::MemoryPointer` to allocate heap memory.
-To use the memory independently of the Ruby runtime, `FFI::Pointer#autorelease=` can be set to false.
-That way the memory is not freed by the Ruby runtime, even when the Pointer object is garbage collected.
+To use the memory independently of the Ruby object lifetime, `FFI::Pointer#autorelease=` can be set to false.
+Then it can be used like `malloc()` in C.
+So the memory is not freed by the Ruby runtime, even when the Pointer object is garbage collected.
 This is sometimes necessary for libraries that take a memory buffer as an argument and then expect to manage that buffer's lifecycle.
 
 ```ruby
-buffer = FFI::MemoryPointer.from_string("buffer content")
+buffer = FFI::MemoryPointer.from_string("content")  # Allocate 8 byte of memory to put string into plus zero termination
+buffer = FFI::MemoryPointer.new(8)                  # Alternatively allocate 8 byte of memory and fill with zeros
 buffer.autorelease = false
 SomeLib.function_that_will_manage_buffer(buffer)
 ```
