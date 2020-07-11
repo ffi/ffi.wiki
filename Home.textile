@@ -19,7 +19,7 @@ h1. Reference
 * [[Structs]] - Using structs with FFI
 * [[Pointers]] - Using pointers (including Strings) with FFI
 * [[Binary Data]] - Handling binary data (e.g. Ruby Strings of Encoding::BINARY) with FFI
-* [[Callbacks]]
+* [[Callbacks]] - Using function pointers to call Ruby code from C
 * [[Functions with multiple signatures]]
 * "rdoc":http://rdoc.info/projects/ffi/ffi - detailed documentation here
 
