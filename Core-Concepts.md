@@ -33,7 +33,7 @@ FFI has a number of useful components. Investing the time to understand FFI's co
 
 When you're writing Ruby code you usually don't think about memory management. It's just taken care of for most of your use cases. However, when you're leveraging FFI, even though you're still developing in Ruby, you have to begin thinking more about these low-level issues.
 
-Ruby has the concept of object references and garbage collection. In contrast C libraries have pointers and manual allocation and deallocation of memory. So you have to take care, that objects which provide memory referenced by a pointer, stays valid until the pointer is no longer used by the library. So you have to keep references to these objects, even when they are no longer used by your ruby code.
+Ruby has the concept of object references and garbage collection. In contrast C libraries have pointers and manual allocation and deallocation of memory. So you have to take care, that objects which provide memory referenced by a pointer, stays valid until the pointer is no longer used by the library. Therefore you have to keep references to these objects, even when they are no longer used by your ruby code.
 
 So any use of `:pointer`, `:string`, `:buffer_in`, `:buffer_out` or `:buffer_inout` must be backed by keeping a reference in ruby.
 This is true for function arguments, pointer references in FFI::Struct as well as function pointers (callbacks).
