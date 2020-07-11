@@ -35,6 +35,9 @@ When you're writing Ruby code you usually don't think about memory management. I
 
 Ruby has the concept of object references and garbage collection. In contrast C libraries have pointers and manual allocation and deallocation of memory. So you have to take care, that objects which provide memory referenced by a pointer, stays valid until the pointer is no longer used by the library. So you have to keep references to these objects, even when they are no longer used by your ruby code.
 
+So any use of `:pointer`, `:string`, `:buffer_in`, `:buffer_out` or `:buffer_inout` must be backed by keeping a reference in ruby.
+This is true for function arguments, pointer references in FFI::Struct as well as function pointers (callbacks).
+
 
 ### String Memory Allocation
 
