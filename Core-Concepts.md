@@ -10,24 +10,19 @@ Using FFI, you can use native libraries from Ruby without writing a single line 
 
 As great as this sounds, you just know there's something missing.  Your spidey sense is right again.
 
-As FFI is effectively a bridge between the multiple worlds of Ruby implementations and multiple platform types, you might suffer a bit of cognitive dissonance trying to pull all the pieces together.  When we develop in Ruby we tend to think in higher level terms, and don't so much concern ourselves with the lower level issues.
+As FFI is effectively a bridge between the multiple worlds of Ruby implementations and multiple platform types, you might suffer a bit of cognitive dissonance trying to pull all the pieces together.
+When we develop in Ruby we tend to think in higher level terms, and don't so much concern ourselves with the lower level issues.
+While FFI allows us to stay firmly rooted in Ruby, we also have to start thinking in lower level terms.
 
-While FFI allows us to stay firmly rooted in Ruby, we also have to start thinking in lower level terms.  To do so, it's good to have a high level picture of where FFI fits in.
-
-#### Figure 1 - Overall FFI Architecture
-![Arch](http://ffi.github.com/static/images/ffi_arch.png "Arch")
-
-#### Figure 2 - FFI Cross Ruby Distro Usage
-![CrossImpl](http://ffi.github.com/static/images/ffi_ximpl.png "CrossImpl")
 
 ## <a name="core"></a>Core Components
 
 FFI has a number of useful components. Investing the time to understand FFI's components and capabilities will pay off as you begin using FFI. That said, it's nice to have an idea which components you should look at first. Understanding the following core modules and classes is a great way to start getting FFI's capabilities:
 
-* `FFI::Library` - along with `require 'ffi'`, this module brings FFI's powerful native library interfacing capabilities into your Ruby code as a DSL. Typically you extend your custom module with this one, specify the native libraries and their calling conventions, prototype the native library's functions and structs in Ruby, and then start using the native library's API from Ruby.  
-* `FFI::Pointer` - wraps native memory allocated by a third party library. It provides a number of methods for transferring data from unmanaged native memory to Ruby-managed native memory (`FFI::MemoryPointer`). The native memory wrapped by this class is not freed during garbage collection runs.
-* `FFI::MemoryPointer` - allows for Ruby code to allocate native memory and pass it to non-Ruby libraries. Lifecycle management (allocation and deallocation) are handled by this class, so when it gets garbage collected the native memory is also freed.
-* `FFI::Struct` and `FFI::Union`
+* [`FFI::Library`](https://www.rubydoc.info/github/ffi/ffi/FFI/Library) - along with `require 'ffi'`, this module brings FFI's powerful native library interfacing capabilities into your Ruby code as a DSL. Typically you extend your custom module with this one, specify the native libraries and their calling conventions, prototype the native library's functions and structs in Ruby, and then start using the native library's API from Ruby.  
+* [`FFI::Pointer`](https://www.rubydoc.info/github/ffi/ffi/FFI/Pointer) - wraps native memory allocated by a third party library. It provides a number of methods for transferring data from unmanaged native memory to Ruby-managed native memory (`FFI::MemoryPointer`). The native memory wrapped by this class is not freed during garbage collection runs.
+* [`FFI::MemoryPointer`](https://www.rubydoc.info/github/ffi/ffi/FFI/Library) - allows for Ruby code to allocate native memory and pass it to non-Ruby libraries. Lifecycle management (allocation and deallocation) are handled by this class, so when it gets garbage collected the native memory is also freed.
+* [`FFI::Struct`](https://www.rubydoc.info/github/ffi/ffi/FFI/Struct) and [`FFI::Union`](https://www.rubydoc.info/github/ffi/ffi/FFI/Union)
 
 ## <a name="memory"></a>Memory Management
 
@@ -36,7 +31,7 @@ When you're writing Ruby code you usually don't think about memory management. I
 Ruby has the concept of object references and garbage collection. In contrast C libraries have pointers and manual allocation and deallocation of memory. So you have to take care, that objects which provide memory referenced by a pointer, stays valid until the pointer is no longer used by the library. Therefore you have to keep references to these objects, even when they are no longer used by your ruby code.
 
 So any use of `:pointer`, `:string`, `:buffer_in`, `:buffer_out` or `:buffer_inout` must be backed by keeping a reference in ruby.
-This is true for function arguments, pointer references in FFI::Struct as well as function pointers (callbacks).
+This is true for function arguments, pointer references in [FFI::Struct](https://github.com/ffi/ffi/wiki/Structs) as well as function pointers ([callbacks](https://github.com/ffi/ffi/wiki/Callbacks)).
 In other words: A pointer on C level to a Ruby object is not considered an object reference by the Ruby runtime and is therefore not sufficient to protect the object from being garbage collected.
 
 
@@ -87,7 +82,7 @@ end
 
 ### Using malloc/free
 
-The FFI library provides `FFI::MemoryPointer` to allocate heap memory.
+The FFI library provides [`FFI::MemoryPointer`](https://www.rubydoc.info/github/ffi/ffi/FFI/MemoryPointer) to allocate heap memory.
 To use the memory independently of the Ruby object lifetime, `FFI::Pointer#autorelease=` can be set to false.
 Then it can be used like `malloc()` in C.
 So the memory is not freed by the Ruby runtime, even when the Pointer object is garbage collected.
