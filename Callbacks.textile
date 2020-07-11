@@ -69,13 +69,11 @@ LibWrap.do_work(LibWrap.ffi_libraries[0].find_function('completer'))
 
 h3. GIL
 
-By default all calls to C functions block other Ruby threads to be executed.
-This is no problem, if the function is fast and doesn't wait for external resources.
-However if the function waits for IO or does some extensive computation, it's desirable that other Ruby threads continue to run.
+MRI/CRuby implementation uses a global lock called GIL or GVL. It is locked whenever Ruby code is executed. It needs to be released to allow true parallel processing. But if the GIL is released, no Ruby code can be executed.
 
-Releasing the GIL will allow the Ruby runtime to (potentially) schedule another thread to run and complete more work while the C function is still running.
-Luckily, FFI::Function allows us to optionally release the GIL by marking the callback as @blocking: true@.
-This setting only affects Ruby-to-native calls; it has no effect for native-to-Ruby calls.
+By default all calls to C functions keep the GIL locked and therefore block other Ruby threads to be executed. This is no problem, if the function is fast and doesn't wait for external resources. However if the function waits for IO or does some extensive computation, it's desirable that other Ruby threads continue to run.
+
+Releasing the GIL will allow the Ruby runtime to (potentially) schedule another thread to run while the C function is still running. Luckily, FFI::Function allows us to optionally release the GIL by marking the callback as @blocking: true@. This setting only affects Ruby-to-native calls; it has no effect for native-to-Ruby calls.
 
 ```ruby
 module LibWrap
