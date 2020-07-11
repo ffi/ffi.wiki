@@ -20,7 +20,10 @@ Hello.puts("Hello, World")
 
 The interesting part above is the `attach_function` call.  It requests that a C function named `puts` which takes a :string argument and returns an :int, be attached to the Hello module.
 
-The `attach_function` method locates the C function in a specific external library (i.e. <tt>libc</tt> in the example).  To use it, you need to supply the name of the function to load, the parameter types the function takes, and the return type of the function. 
+The `attach_function` method locates the C function in a specific external library (i.e. <tt>libc</tt> in the example).  To use it, you need to supply the name of the function to load, the parameter types the function takes, and the return type of the function.
+
+Long running C functions should be declared as blocking functions by adding `blocking: true` to `attach_function` as in the following example. See the [Callback chapter](https://github.com/ffi/ffi/wiki/Callbacks#gil) for a discussion of the impact of `blocking: true`.
+
 
 ## Hello, Windows using FFI
 
@@ -33,7 +36,7 @@ module HelloWin
   ffi_lib 'user32'
   ffi_convention :stdcall
 
-  attach_function :message_box, :MessageBoxA,[ :pointer, :string, :string, :uint ], :int
+  attach_function :message_box, :MessageBoxA,[ :pointer, :string, :string, :uint ], :int, blocking: true
 end
 
 rc = HelloWin.message_box nil, 'Hello Windows!', 'FFI on Windows', 1
