@@ -127,9 +127,12 @@ Ruby -> FFI callback stub ->
     release GIL
 
   else # not a Ruby-owned thread
-    bundle up FFI data
-    pass to Ruby callback processing thread
-    wait for signal from callback processing thread
+    start a new ruby thread
+    bundle up FFI data and pass it to the new thread
+    call Ruby on this dedicated thread
+    bundle up Ruby result and pass it to the origin thread
+    terminate the ruby thread
+
   end
 -> native code
 </pre>
