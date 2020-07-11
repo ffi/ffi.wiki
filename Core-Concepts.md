@@ -37,7 +37,7 @@ Ruby has the concept of object references and garbage collection. In contrast C 
 
 So any use of `:pointer`, `:string`, `:buffer_in`, `:buffer_out` or `:buffer_inout` must be backed by keeping a reference in ruby.
 This is true for function arguments, pointer references in FFI::Struct as well as function pointers (callbacks).
-In other words: A pointer on C level to a Ruby object is not considered as an object reference by the Ruby runtime and is therefore not sufficient to protect the object from being garbage collected.
+In other words: A pointer on C level to a Ruby object is not considered an object reference by the Ruby runtime and is therefore not sufficient to protect the object from being garbage collected.
 
 
 ### String Memory Allocation
