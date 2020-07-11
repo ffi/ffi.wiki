@@ -129,7 +129,9 @@ Ruby -> FFI callback stub ->
   else # not a Ruby-owned thread
     start a new ruby thread
     bundle up FFI data and pass it to the new thread
+    convert parameters to Ruby
     call Ruby on this dedicated thread
+    convert results to native
     bundle up Ruby result and pass it to the origin thread
     terminate the ruby thread
 
