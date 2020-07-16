@@ -21,7 +21,7 @@ FFI has a number of useful components. Investing the time to understand FFI's co
 
 * [`FFI::Library`](https://www.rubydoc.info/github/ffi/ffi/FFI/Library) - along with `require 'ffi'`, this module brings FFI's powerful native library interfacing capabilities into your Ruby code as a DSL. Typically you extend your custom module with this one, specify the native libraries and their calling conventions, prototype the native library's functions and structs in Ruby, and then start using the native library's API from Ruby.  
 * [`FFI::Pointer`](https://www.rubydoc.info/github/ffi/ffi/FFI/Pointer) - wraps native memory allocated by a third party library. It provides a number of methods for transferring data from unmanaged native memory to Ruby-managed native memory (`FFI::MemoryPointer`). The native memory wrapped by this class is not freed during garbage collection runs.
-* [`FFI::MemoryPointer`](https://www.rubydoc.info/github/ffi/ffi/FFI/Library) - allows for Ruby code to allocate native memory and pass it to non-Ruby libraries. Lifecycle management (allocation and deallocation) are handled by this class, so when it gets garbage collected the native memory is also freed.
+* [`FFI::MemoryPointer`](https://www.rubydoc.info/github/ffi/ffi/FFI/MemoryPointer) - allows for Ruby code to allocate native memory and pass it to non-Ruby libraries. Lifecycle management (allocation and deallocation) are handled by this class, so when it gets garbage collected the native memory is also freed.
 * [`FFI::Struct`](https://www.rubydoc.info/github/ffi/ffi/FFI/Struct) and [`FFI::Union`](https://www.rubydoc.info/github/ffi/ffi/FFI/Union)
 
 ## <a name="memory"></a>Memory Management
