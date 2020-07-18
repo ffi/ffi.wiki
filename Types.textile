@@ -23,8 +23,8 @@ The following types can be used as arguments and return types:
 |@:uint64@|64-bit unsigned integer|Integer||
 |@:long_long@|64-bit signed integer|Integer||
 |@:ulong_long@|64-bit unsigned integer|Integer||
-|@:float@|32-bit floating point|Integer||
-|@:double@|64-bit floating point (double-precision)|Integer||
+|@:float@|32-bit floating point|Float||
+|@:double@|64-bit floating point (double-precision)|Float||
 |@:pointer@|pointer with platform-specific size|out: "FFI::Pointer":https://www.rubydoc.info/github/ffi/ffi/FFI/Pointer <br/> in: "FFI::Pointer":https://www.rubydoc.info/github/ffi/ffi/FFI/Pointer, String, Integer|Data may contain zero bytes and may not be zero-terminated. Strings can be passed directly to C, but should be considered read only on both Ruby and C side.|
 |@:string@| C-style (NULL-terminated) character string.|String|@:string@ should be considered to be @const char *@ and the Ruby string must not be changed as long as it's accessed by the library. If the string buffer shall be modified from C or Ruby side, use @:pointer@ and "FFI::MemoryPointer":https://www.rubydoc.info/github/ffi/ffi/FFI/MemoryPointer instead.|
 |@:bool@|boolean|@true@/@false@||
