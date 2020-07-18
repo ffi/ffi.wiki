@@ -50,7 +50,7 @@ h3. More Types
 
 Most common C types like @:size_t@ , @:uint32_t@ and @:in_addr_t@ are predefined. For a full list see @lib/ffi/platform/<your platform>/types.conf@ in the git repository.
 
-Furthermore it's possible to define own types. This is particular useful to distinguish between different @:pointer@ types like so:
+Furthermore it's possible to define your own types. This is particular useful to distinguish between different @:pointer@ types like so:
 ```ruby
   typedef :pointer, :libusb_device_handle
   attach_function 'libusb_reset_device', [:libusb_device_handle], :int  
