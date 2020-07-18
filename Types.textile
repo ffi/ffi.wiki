@@ -44,7 +44,7 @@ For function argument type only:
 |@:buffer_inout@|Similar to @:pointer@, but may be optimized for Buffers.|"FFI::Pointer":https://www.rubydoc.info/github/ffi/ffi/FFI/Pointer||
 |@:varargs@|variadic arguments|anything|see [[examples]]|
 
-See also [[Core-Concepts]] for details about memory management of :pointer, :string and :buffer types.
+See also [[Core-Concepts]] for details about the memory management of :pointer, :string and :buffer types.
 
 h3. More Types
 
