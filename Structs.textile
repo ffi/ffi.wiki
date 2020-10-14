@@ -1,4 +1,4 @@
-h3. an example
+h3. An example
 
 This "@FFI::Struct@":https://www.rubydoc.info/github/ffi/ffi/FFI/Struct (meant to mirror a C struct), has a single value, named "value", of type "double"
 
