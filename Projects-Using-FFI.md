@@ -76,6 +76,7 @@
 * [chromaprint](https://rubygems.org/gems/chromaprint)
 * [rtmidi](http://rubygems.org/gems/rtmidi)
 * [yajl-ffi](https://rubygems.org/gems/yajl-ffi)
+* [xlsx_drone](https://github.com/damian-m-g/xlsx_drone_rb)
 * [xxtea-ruby](https://rubygems.org/gems/xxtea-ruby)
 
 ## GitHub
