@@ -57,7 +57,7 @@ When you call @FFI::Struct.new@, it allocates an "internal bytes" worth of memor
 
 ```ruby
   # Pass false as a 3rd argument to skip memory initialization
-  pointer = FFI::MemoryPointer.new :byte, SimpleStruct.size, false
+  pointer = FFI::MemoryPointer.new :char, SimpleStruct.size, false
   a = SimpleStruct.new pointer
 ```
 
