@@ -54,7 +54,7 @@ h3. MemoryPointer
 
 The @FFI::MemoryPointer@ class allocates native memory with automatic garbage collection as a sweetener. When a MemoryPointer goes out of scope, the memory is freed up as part of the garbage collection process.
 
-The MemoryPointer constructor takes 3 arguments: @size@, @count@ and @clear@.  The @size@ argument is a "symbol type":http://wiki.github.com/ffi/ffi/types that determines the number of bytes to allocate. The @size@ argument can also be any object that responds to @#size@ in which case it will allocate that specific number of bytes. The @count@ argument is a multiplier for size; it will allocate @size * count@ bytes of memory. Lastly, the @clear@ argument tells the memory allocator to zero/initialize the memory when true, skip initialization when false.
+The MemoryPointer constructor takes 3 arguments: @size@, @count@ and @clear@.  The @size@ argument is a "symbol type":http://github.com/ffi/ffi/wiki/types that determines the number of bytes to allocate. The @size@ argument can also be any object that responds to @#size@ in which case it will allocate that specific number of bytes. The @count@ argument is a multiplier for size; it will allocate @size * count@ bytes of memory. Lastly, the @clear@ argument tells the memory allocator to zero/initialize the memory when true, skip initialization when false.
 
 The block form of MemoryPointer is also useful for automatically freeing the pointer when finished, as follows:
 
