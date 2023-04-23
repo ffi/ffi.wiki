@@ -389,7 +389,7 @@ Translating this to Ruby is fairly straightforward.
 
 h3. Gotchas
 
-multidimentional arrays aren't yet "fully supported":http://github.com/ffi/ffi/issues/#issue/18
+multidimentional arrays aren't yet "fully supported":https://github.com/ffi/ffi/issues/18
 
 any type of class descendancy/hierarchy is not supported, at least it appears to not be.
 
