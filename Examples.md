@@ -214,7 +214,7 @@ And the sample usage of this would be:
             raise SystemCallError.new("Matching path expression '#{path}' failed")
         else
             strPtr = ptr.read_pointer()
-            strPtr.null? ? [] : ptr.get_array_of_string(0, len).compact
+            strPtr.null? ? [] : strPtr.get_array_of_string(0, len).compact
         end
     end 
 ```
