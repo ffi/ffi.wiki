@@ -139,12 +139,13 @@ Some libraries have factory functions that return structures containing pointers
 ```ruby
 class FunctionTable < FFI::Struct
   layout :function1, callback([:pointer, :int], :void)  # A pointer to an anonymous function that takes a pointer and an integer
-
-  # or more verbose with a named callback:
+end
+# or more verbose with a named callback:
+callback :completion_function, [:pointer, :long, :uint8], :void  # define a named callback
+class FunctionTable < FFI::Struct
   layout :function1, :completion_function  # A pointer to the named callback function
 end
-
-callback :completion_function, [:pointer, :long, :uint8], :void  # define a named callback
+# usage
 attach_function :factory, [], :FunctionTable.by_ref
 ```
 
