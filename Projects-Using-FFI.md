@@ -49,6 +49,7 @@
 * [libuv](https://github.com/cotag/libuv)
 * [lucy-ffi](https://rubygems.org/gems/lucy-ffi)
 * [lzma-ffi](https://rubygems.org/gems/lzma-ffi)
+* [memory_locker](https://rubygems.org/gems/memory_locker)
 * [ngramdistance-ffi](https://rubygems.org/gems/ngramdistance-ffi)
 * [nice-ffi](https://rubygems.org/gems/nice-ffi)
 * [nis-ffi](https://rubygems.org/gems/nis-ffi)
