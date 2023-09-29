@@ -84,7 +84,7 @@ After qsort 1, 2, 3
 After ractor termination 1, 2, 3
 ```
 
-when freezing the `FFI::Pointer` the memory behind it can no longer be written by Ruby methods.
+When freezing the `FFI::Pointer` the memory behind it can no longer be written by Ruby methods.
 It is read-only now and throws a `invalid memory write at address=0xxx` error when tried to write.
 A frozen pointer is directly shared between ractors and no copy is made.
 
