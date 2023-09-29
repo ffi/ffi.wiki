@@ -1,7 +1,7 @@
 # [Ractor](https://ruby-doc.org/3.2.2/Ractor.html) - Ruby’s Actor-like concurrent abstraction
 
 [Ractor](https://ruby-doc.org/3.2.2/Ractor.html) is designed to provide a parallel execution feature of Ruby without thread-safety concerns.
-The Ractor support in FFI allows libraries and applications to use C code in a Ractor context.
+The Ractor support in FFI allows libraries and applications to use native / C code in a Ractor context.
 Usually only little effort is necessary to enable this feature for a given library.
 
 ## Requirements
