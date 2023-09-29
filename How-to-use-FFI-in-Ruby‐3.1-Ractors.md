@@ -72,7 +72,7 @@ You see the pointer is different between the main-Ractor and the new Ractor.
 This is because passing a non-frozen `FFI::Pointer` to a Ractor creates a copy of that memory.
 The memory outside of the Ractor is still unchanged as show in the last output line.
 
-If you uncomment the line with make_shareable and freezing the `FFI::pointer` that way, the output changes to:
+If you uncomment the line with `make_shareable` and freeze the `FFI::pointer` that way, the output changes to:
 ```
 main  -ptr=#<FFI::MemoryPointer address=0x000055804f0674d0 size=12>
 ractor-ptr=#<FFI::MemoryPointer address=0x000055804f0674d0 size=12>
