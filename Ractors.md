@@ -1,6 +1,8 @@
 # [Ractor](https://ruby-doc.org/3.2.2/Ractor.html) - Ruby’s Actor-like concurrent abstraction
 
 [Ractor](https://ruby-doc.org/3.2.2/Ractor.html) is designed to provide a parallel execution feature of Ruby without thread-safety concerns.
+The Ractor support in FFI allows libraries and applications to use C code in a Ractor context.
+Usually only little effort es necessary to enable this feature.
 
 ## Requirements
 * Ractor support was introduced in ffi-1.16.0.
@@ -97,7 +99,8 @@ In the new Ractor the memory values are sorted by `qsort` using the ruby callbac
 Since the memory is not copied between Ractors, also the outer memory is sorted by the new Ractor.
 This is a violation of the principle of isolation of Ractor, but shows that the isolation of Ractor is not enforced to low level C libraries, but only to ruby objects.
 A frozen/write protected memory pointer should not be written by a C function.
-Such use cases should be avoided as it can lead to all kinds of side effects that Ractor is made to prevent.
+Such use cases should be avoided as it can lead to side effects that Ractor is made to prevent.
+Usually it's better to create, read and write memory from a single Ractor only and transfer ruby objects between Ractors.
 
 ## Features with regard to Ractors
 
