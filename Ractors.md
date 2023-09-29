@@ -2,7 +2,7 @@
 
 [Ractor](https://ruby-doc.org/3.2.2/Ractor.html) is designed to provide a parallel execution feature of Ruby without thread-safety concerns.
 The Ractor support in FFI allows libraries and applications to use C code in a Ractor context.
-Usually only little effort es necessary to enable this feature.
+Usually only little effort is necessary to enable this feature.
 
 ## Requirements
 * Ractor support was introduced in ffi-1.16.0.
