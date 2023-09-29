@@ -1,3 +1,7 @@
+# [Ractor](https://ruby-doc.org/3.2.2/Ractor.html) - Ruby’s Actor-like concurrent abstraction
+
+[Ractor](https://ruby-doc.org/3.2.2/Ractor.html) is designed to provide a parallel execution feature of Ruby without thread-safety concerns.
+
 ## Requirements
 * Ractor support was introduced in ffi-1.16.0.
 * It requires CRuby version 3.1 and up.
