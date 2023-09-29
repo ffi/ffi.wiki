@@ -19,7 +19,7 @@ end.take
 ```
 
 Calling `freeze` after all function, callback, typedef, struct and enum definitions is important to make the module usable in non-main Ractors.
-It might be possible to use the module to some extend in non-main Ractors without freezing it, but that use case is not supported and might be not stable.
+It might be possible to use the module to some extend in non-main Ractors without freezing it, but that use case is not supported and might not be stable.
 
 ## More complex usage
 
