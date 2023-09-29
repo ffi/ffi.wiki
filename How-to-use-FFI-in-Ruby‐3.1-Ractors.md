@@ -84,12 +84,14 @@ After qsort 1, 2, 3
 After ractor termination 1, 2, 3
 ```
 
-After freezing the `FFI::Pointer` the memory behind it can no longer be written by Ruby methods.
+when freezing the `FFI::Pointer` the memory behind it can no longer be written by Ruby methods.
 It is read-only now and throws a `invalid memory write at address=0xxx` error when tried to write.
-Then the memory values are sorted by `qsort` using the ruby callback like above.
+A frozen pointer is directly shared between ractors and no copy is made.
+
+In the new Ractor the memory values are sorted by `qsort` using the ruby callback like in the output above.
 
 Since the memory is not copied between Ractors, also the outer memory is sorted by the new Ractor.
-This is a violation of the isolation principle of Ractor, but shows that the isolation of Ractor is not enforced to low level C libraries, but only to ruby objects.
+This is a violation of the principle of isolation of Ractor, but shows that the isolation of Ractor is not enforced to low level C libraries, but only to ruby objects.
 A frozen/write protected memory pointer should not be written by a C function.
 Such use cases should be avoided as it can lead to all kinds of side effects that Ractor is made to prevent.
 
