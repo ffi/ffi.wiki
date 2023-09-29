@@ -18,7 +18,7 @@ Ractor.new do
 end.take
 ```
 
-Calling `freeze` after all function, callback, typedef, Struct and enum definitions is important to make the module usable in non-main Ractors.
+Calling `freeze` after all function, callback, typedef, struct and enum definitions is important to make the module usable in non-main Ractors.
 It might be possible to use the module to some extend in non-main Ractors without freezing it, but that use case is not supported and might be not stable.
 
 ## More complex usage
