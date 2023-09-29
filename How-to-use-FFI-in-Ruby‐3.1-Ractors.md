@@ -24,7 +24,7 @@ It might be possible to use the module to some extend in non-main Ractors withou
 ## More complex usage
 
 A more complex example of using FFI in Ractor is using C `qsort` function.
-It creates a memory block with space for 3 values of type `int32` fills this memory.
+It creates a memory block with space for 3 values of type `int32` and fills this memory.
 Then it sorts the values by using a ruby block and prints the sorted values afterwards.
 
 ```ruby
