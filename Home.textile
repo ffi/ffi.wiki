@@ -21,7 +21,7 @@ h1. Reference
 * [[Binary Data]] - Handling binary data (e.g. Ruby Strings of Encoding::BINARY) with FFI
 * [[Callbacks]] - Using function pointers to call Ruby code from C
 * [[Functions with multiple signatures]]
-* [[Ractor]] - Using FFI in Ractors of Ruby-3.1+
+* [[How to use FFI in Ruby Ractors]] - Using FFI in Ractors of Ruby-3.1+
 * "rdoc":https://rubydoc.info/gems/ffi/ - *detailed documentation here*
 
 h1. Help
