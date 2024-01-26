@@ -60,4 +60,4 @@ There are even more nice possibilities to map values:
 * Mapping of structs with optional type safety
 * Definition of your own data converters
 
-See "this blog post":https://www.varvet.com/blog/advanced-topics-in-ruby-ffi/ for more information.
+See "this blog post":https://web.archive.org/web/20190109043851/https://www.varvet.com/blog/advanced-topics-in-ruby-ffi/ for more information.
