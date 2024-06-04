@@ -116,5 +116,5 @@ Usually it's better to create, read and write memory from a single Ractor only a
 * In a Ractor it's impossible to:
   * create new `FFI::Library` based modules
   * create new `FFI::Struct` definitions
-  * use custom global typedefs
+  * use custom global typedefs (custom typedefs must be defined for each Ractor)
   * use non-frozen `FFI::Library` based modules
