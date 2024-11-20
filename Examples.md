@@ -319,8 +319,9 @@ There's a potential pitfall when using FFI::ManagedStruct, which is that you may
 
 ```ruby
   obj_ptr2 = FFI::MemoryPointer.new :pointer
+  // int find_first_match(char* name, struct SomeObject** found_object) ;
   nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
-  obj2 = MyLibrary::SomeObject.new(obj_ptr2) # wrap ruby object around C pointer
+  obj2 = MyLibrary::SomeObject.new(obj_ptr2.read_pointer) # wrap ruby object around C pointer
   puts obj2[:name] # => 'foobar'
 ```
 
@@ -365,7 +366,7 @@ begin
 
   obj_ptr2 = FFI::MemoryPointer.new :pointer
   nfound = MyLibrary.find_first_match("foobar", obj_ptr2)
-  obj2 = MyLibrary::SomeObjectCast.new(obj_ptr2) # NOTE: use of typecast class
+  obj2 = MyLibrary::SomeObjectCast.new(obj_ptr2.read_pointer) # NOTE: use of typecast class
   puts obj2[:name] # => 'foobar'
 end
 # obj1 and obj2 are now both out-of-scope. however, free_object() will
