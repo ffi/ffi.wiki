@@ -124,6 +124,7 @@
 * [ruby-llvm](https://github.com/jvoorhis/ruby-llvm)
 * [ruby-player](https://github.com/flipback/ruby-player)
 * [ruby-portaudio](https://github.com/jvoorhis/ruby-portaudio)
+* [ruby-vips](https://github.com/libvips/ruby-vips)
 * [rubypython](http://rubypython.rubyforge.org/)
 * [Ruby-SDL-FFI](https://github.com/jacius/ruby-sdl-ffi/)
 * [rufus-tokyo](https://github.com/jmettraux/rufus-tokyo)
