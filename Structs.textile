@@ -146,7 +146,7 @@ class FunctionTable < FFI::Struct
   layout :function1, :completion_function  # A pointer to the named callback function
 end
 # usage
-attach_function :factory, [], :FunctionTable.by_ref
+attach_function :factory, [], FunctionTable.by_ref
 ```
 
 Then, once the factory function has filled in the pointers, you can call them using the regular @call()@ method.
