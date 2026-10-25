@@ -13,7 +13,7 @@ This project is ruby-ffi, an FFI implementation for "Ruby":https://en.wikipedia.
 
 h1. Reference
 
-* [[Loading Libraries]] - Tips on using `ffi_lib`, see also [[Using Multiple and Alternate Libraries]]
+* [[Loading Libraries]] - Tips on using `ffi_lib`
 * [[Types]] - A list of the supported types (like @:int@, etc.)
 * [[Enums]] - Using enums with FFI
 * [[Structs]] - Using structs with FFI
