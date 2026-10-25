@@ -1,9 +1,42 @@
-## Alternate Names
+## Using three libraries
 
-When loading a library with alternate file names an Array can be provided. It is tried from left to right until a library was successfully loaded:
+Passed an argument list of library names ffi_lib will try and load *all* the libraries or fail.
 
 ```ruby
-ffi_lib ['foo', FFI::LibraryPath.new('foo', abi_number: 2), 'foo-1.2']
+require 'ffi'
+
+module MultiLibrary
+  extend FFI::Library
+  ffi_lib 'one', 'two', 'three'
+end
+```
+
+## Using one of three alternate libraries
+
+Passed an array of library names ffi_lib will use the first library it successfully loads (from left to right) or fail if none can be loaded.
+
+```ruby
+require 'ffi'
+
+module NCurses
+  extend FFI::Library
+  ffi_lib ['ncurses', FFI::LibraryPath.new('ncurses', abi_number: 5), 'XCurses']
+end
+```
+
+See below for a description of `FFI::LibraryPath`.
+
+## Using three libraries and one of two alternate libraries
+
+Unless libraries *one*, *two*, and *three* and one of either *var1* or *var2* can all be loaded the ffi_lib method will fail.
+
+```ruby
+require 'ffi'
+
+module MultiLibrary
+  extend FFI::Library
+  ffi_lib 'one', 'two', 'three', ['var1', 'var2']
+end
 ```
 
 ## Library vs. development packages
